@@ -2578,7 +2578,7 @@ main { width:min(1280px,calc(100% - 36px)); }
   <section class="section" id="leaderboard">
     <nav class="rdl-list-tabs" aria-label="Leaderboard sections">
       <a href="#leaderboard" aria-current="page">Main List</a>
-      <a href="#playerLeaderboard">Player Rankings</a>
+      <a href="#playerLeaderboard" id="rdlPlayerTab">Player Rankings</a>
     </nav>
     <div class="board leaderboard-board">
       <div class="board-top leaderboard-top">
@@ -5474,6 +5474,19 @@ submissionForm.addEventListener("submit", async event => {
 });
 
 loadRecords();
+
+document.getElementById("rdlPlayerTab")?.addEventListener("click", event => {
+  event.preventDefault();
+  const wasOpen = document.body.classList.contains("players-open");
+  document.body.classList.remove("account-open", "submit-open", "about-open");
+  document.body.classList.toggle("players-open", !wasOpen);
+  document.body.style.overflow = wasOpen ? "" : "hidden";
+  if (!wasOpen) {
+    document.getElementById("playerLeaderboard")?.scrollTo({ top: 0, behavior: "instant" });
+  } else {
+    document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
 </script>
 <script src="https://www.google.com/recaptcha/api.js?onload=onRdlRecaptchaLoaded&render=explicit" async defer></script>
 
