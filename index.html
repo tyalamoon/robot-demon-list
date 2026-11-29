@@ -2207,6 +2207,332 @@ body.players-open .player-leaderboard-close { display: grid; place-items: center
   outline-color: rgba(231, 189, 98, .2);
 }
 
+
+/* RDL 2.0 — EVODL-inspired layout, retaining RDL's own identity and behavior. */
+:root {
+  --background:#f3f5f9;
+  --surface:#ffffff;
+  --surface-light:#f7f8fb;
+  --border:#dfe3eb;
+  --gold:#c38b24;
+  --gold-light:#e4b958;
+  --text:#252b36;
+  --muted:#707989;
+  --green:#238454;
+  --red:#c94c4c;
+}
+body {
+  background:#f3f5f9;
+  color:var(--text);
+  font-family:Montserrat,Arial,Helvetica,sans-serif;
+}
+.site-header {
+  position:relative;
+  z-index:20;
+  background:#fff;
+  border-bottom:1px solid #e3e6ed;
+  box-shadow:0 2px 12px rgba(28,38,58,.045);
+}
+.nav-inner {
+  width:min(1280px,calc(100% - 36px));
+  min-height:74px;
+  gap:26px;
+}
+.brand { margin-left:0; color:#252b36; }
+.brand-icon { border-color:#d7b66e; }
+.brand-text { font-size:14px; letter-spacing:1.2px; }
+.main-nav { justify-content:flex-end; gap:8px; }
+.main-nav a {
+  padding:9px 13px;
+  border:1px solid transparent;
+  border-radius:5px;
+  background:transparent;
+  color:#515968;
+  font-size:13px;
+  font-weight:700;
+}
+.main-nav a:hover {
+  border-color:#e8eaf0;
+  background:#f5f6f9;
+  color:#202632;
+}
+.main-nav .nav-submit {
+  border-color:#d4a84e;
+  background:#f5e8c9;
+  color:#5b4214;
+}
+.main-nav .nav-submit:hover { background:#eedcae; color:#4c3710; }
+main { width:min(1280px,calc(100% - 36px)); }
+#leaderboard {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 276px;
+  align-items:start;
+  gap:18px;
+  margin-top:28px;
+}
+#leaderboard .rdl-list-tabs {
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  min-height:48px;
+  overflow:hidden;
+  border:1px solid #dfe3eb;
+  border-radius:5px;
+  background:#fff;
+  box-shadow:0 2px 8px rgba(28,38,58,.035);
+}
+.rdl-list-tabs a {
+  display:flex;
+  flex:1;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:10px 14px;
+  border-right:1px solid #e8eaf0;
+  color:#465064;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+  transition:background .15s,color .15s;
+}
+.rdl-list-tabs a:last-child { border-right:0; }
+.rdl-list-tabs a:hover,.rdl-list-tabs a[aria-current="page"] {
+  background:#f7f1e4;
+  color:#795617;
+}
+#leaderboard > .leaderboard-board {
+  grid-column:1;
+  grid-row:2;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid #dfe3eb;
+  border-radius:5px;
+  background:#fff;
+  box-shadow:0 3px 14px rgba(28,38,58,.045);
+}
+.leaderboard-top {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:16px;
+  padding:26px 22px 22px;
+  border-bottom:1px solid #e7eaf0;
+  background:#fff;
+}
+.leaderboard-heading { text-align:center; }
+.leaderboard-kicker {
+  color:#a57925;
+  font-size:10px;
+  letter-spacing:2px;
+}
+.leaderboard-heading h2 {
+  margin:5px 0 4px;
+  color:#343b49;
+  font-size:clamp(25px,3vw,34px);
+  letter-spacing:-.7px;
+}
+.leaderboard-heading h2 span { color:#b5832d; }
+.leaderboard-heading p { margin:5px 0 0; color:#7a8290; font-size:13px; }
+.leaderboard-top .board-tools {
+  display:block;
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
+}
+.leaderboard-search-label {
+  display:block;
+  margin-bottom:6px;
+  color:#687181;
+  font-size:11px;
+  font-weight:700;
+}
+.leaderboard-top .search-field {
+  width:100%;
+  min-height:44px;
+  border:1px solid #cfd5df;
+  border-radius:5px;
+  background:#fff;
+  color:#2b3240;
+  font-size:13px;
+}
+.leaderboard-top .search-field::placeholder { color:#9299a5; }
+#levels {
+  display:grid;
+  gap:12px;
+  min-height:110px;
+  padding:14px;
+  background:#f7f8fb;
+}
+#levels .level {
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 92px 108px;
+  align-items:center;
+  gap:14px;
+  margin:0;
+  padding:13px;
+  border:1px solid #e0e4eb;
+  border-radius:4px;
+  background:#fff;
+  box-shadow:0 1px 3px rgba(25,35,55,.035);
+}
+#levels .level:hover {
+  border-color:#d8bd83;
+  background:#fffdf8;
+  box-shadow:0 3px 10px rgba(25,35,55,.06);
+}
+#levels .level .rank {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  border:1px solid #e5e8ee;
+  border-radius:4px;
+  background:#f7f8fa;
+  color:#657083;
+  font-size:13px;
+}
+#levels .level .rank.top-three {
+  border-color:#e5d1a7;
+  background:#fbf4e5;
+  color:#986b1e;
+}
+#levels .level .level-info { gap:13px; }
+#levels .level .thumbnail {
+  width:142px;
+  height:80px;
+  flex:0 0 142px;
+  overflow:hidden;
+  border:1px solid #dfe3eb;
+  border-radius:3px;
+  background:#edf0f5;
+  color:#8b744b;
+}
+#levels .level .thumbnail img { width:100%; height:100%; object-fit:cover; }
+#levels .level .level-name {
+  color:#303746;
+  font-size:16px;
+  font-weight:800;
+}
+#levels .level:hover .level-name { color:#93691f; }
+#levels .level .creator { color:#788191; font-size:11px; }
+#levels .level .percent-badge {
+  justify-self:start;
+  border:1px solid #dcebdd;
+  border-radius:4px;
+  background:#f0f8f1;
+  color:#277446;
+  font-size:11px;
+}
+#levels .level .level-score {
+  align-items:flex-end;
+  padding-top:0;
+  border-top:0;
+}
+#levels .level .proof-link { color:#a77b2d; }
+#levels .level .approved-label { color:#27804d; }
+#levels .empty {
+  border:1px dashed #d8dde6;
+  border-radius:4px;
+  background:#fff;
+  color:#626d7e;
+}
+.rdl-sidebar { grid-column:2; grid-row:2; display:grid; gap:14px; }
+.rdl-side-card {
+  padding:18px;
+  border:1px solid #dfe3eb;
+  border-radius:5px;
+  background:#fff;
+  box-shadow:0 2px 9px rgba(28,38,58,.035);
+}
+.rdl-side-card h3 {
+  margin:0 0 10px;
+  padding-bottom:10px;
+  border-bottom:1px solid #e6e9ef;
+  color:#3b4351;
+  font-size:17px;
+  text-align:center;
+}
+.rdl-side-card p {
+  margin:0;
+  color:#778091;
+  font-size:12px;
+  line-height:1.6;
+  text-align:center;
+}
+.rdl-side-links { display:grid; gap:7px; margin-top:13px; }
+.rdl-side-links a,.rdl-side-links button {
+  display:block;
+  width:100%;
+  padding:9px 10px;
+  border:1px solid #e5e8ee;
+  border-radius:4px;
+  background:#f8f9fb;
+  color:#4d586a;
+  font:700 12px Montserrat,Arial,sans-serif;
+  text-align:left;
+  text-decoration:none;
+  cursor:pointer;
+}
+.rdl-side-links a:hover,.rdl-side-links button:hover {
+  border-color:#dec58f;
+  background:#fbf6eb;
+  color:#805c1e;
+}
+#playerLeaderboard .board,.account-card,.admin-panel {
+  border-color:#dfe3eb;
+  border-radius:5px;
+  background:#fff;
+  color:#303746;
+  box-shadow:0 2px 10px rgba(28,38,58,.035);
+}
+#playerLeaderboard .board-top { background:#fff; border-color:#e7eaf0; }
+#playerLeaderboard .board-title { color:#343b49; }
+.field {
+  border-color:#d5dae3;
+  border-radius:4px;
+  background:#fff;
+  color:#303746;
+}
+.field::placeholder { color:#939aa6; }
+.button { border-radius:4px; }
+.button-primary { color:#fff; }
+.site-footer { background:#fff; border-color:#e0e4eb; }
+.footer-inner { color:#788191; }
+@media (max-width:980px) {
+  #leaderboard { grid-template-columns:minmax(0,1fr) 245px; gap:12px; }
+  #levels .level { grid-template-columns:38px minmax(0,1fr) 84px 94px; gap:10px; }
+  #levels .level .thumbnail { width:116px; height:68px; flex-basis:116px; }
+}
+@media (max-width:760px) {
+  #leaderboard { display:flex; flex-direction:column; }
+  #leaderboard .rdl-list-tabs,#leaderboard > .leaderboard-board,.rdl-sidebar { width:100%; }
+  .rdl-sidebar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #levels .level { grid-template-columns:34px minmax(0,1fr); gap:8px; padding:10px; }
+  #levels .level .rank { grid-row:1 / span 3; }
+  #levels .level .level-info { grid-column:2; }
+  #levels .level .percent-badge { grid-column:2; }
+  #levels .level .level-score { grid-column:2; align-items:flex-start; }
+}
+@media (max-width:520px) {
+  .nav-inner { width:calc(100% - 24px); gap:12px; }
+  .brand-text { font-size:11px; letter-spacing:.6px; }
+  .brand-icon { width:34px; height:34px; flex-basis:34px; }
+  .main-nav { justify-content:flex-start; }
+  .main-nav a { padding:7px 8px; font-size:11px; }
+  main { width:calc(100% - 20px); }
+  #leaderboard { margin-top:16px; }
+  .rdl-list-tabs a { padding:9px 5px; font-size:11px; }
+  .leaderboard-top { padding:20px 14px; }
+  #levels { padding:9px; }
+  #levels .level .thumbnail { width:94px; height:58px; flex-basis:94px; }
+  #levels .level .level-name { font-size:13px; }
+  #levels .level .creator { font-size:10px; }
+  .rdl-sidebar { grid-template-columns:1fr; }
+}
+
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2250,6 +2576,10 @@ body.players-open .player-leaderboard-close { display: grid; place-items: center
 
 <main id="home">
   <section class="section" id="leaderboard">
+    <nav class="rdl-list-tabs" aria-label="Leaderboard sections">
+      <a href="#leaderboard" aria-current="page">Main List</a>
+      <a href="#playerLeaderboard" id="rdlPlayerTab">Player Rankings</a>
+    </nav>
     <div class="board leaderboard-board">
       <div class="board-top leaderboard-top">
         <div class="leaderboard-heading">
@@ -2269,6 +2599,21 @@ body.players-open .player-leaderboard-close { display: grid; place-items: center
         </div>
       </div>
     </div>
+    <aside class="rdl-sidebar" aria-label="Robot Demon List information">
+      <section class="rdl-side-card">
+        <h3>About RDL</h3>
+        <p>A community-run leaderboard for Geometry Dash robot challenges. Approved completions appear here after review.</p>
+      </section>
+      <section class="rdl-side-card">
+        <h3>Quick Links</h3>
+        <p>Explore player rankings or contribute a record to the list.</p>
+        <div class="rdl-side-links">
+          <a href="#playerLeaderboard">Player Rankings</a>
+          <a href="#account">Your RDL Account</a>
+          <button type="button" data-contribute-choice="record">Submit a Record</button>
+        </div>
+      </section>
+    </aside>
   </section>
 
   <section class="section" id="playerLeaderboard">
@@ -5129,6 +5474,19 @@ submissionForm.addEventListener("submit", async event => {
 });
 
 loadRecords();
+
+document.getElementById("rdlPlayerTab")?.addEventListener("click", event => {
+  event.preventDefault();
+  const wasOpen = document.body.classList.contains("players-open");
+  document.body.classList.remove("account-open", "submit-open", "about-open");
+  document.body.classList.toggle("players-open", !wasOpen);
+  document.body.style.overflow = wasOpen ? "" : "hidden";
+  if (!wasOpen) {
+    document.getElementById("playerLeaderboard")?.scrollTo({ top: 0, behavior: "instant" });
+  } else {
+    document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
 </script>
 <script src="https://www.google.com/recaptcha/api.js?onload=onRdlRecaptchaLoaded&render=explicit" async defer></script>
 
