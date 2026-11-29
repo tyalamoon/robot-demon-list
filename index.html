@@ -2533,6 +2533,332 @@ main { width:min(1280px,calc(100% - 36px)); }
   .rdl-sidebar { grid-template-columns:1fr; }
 }
 
+
+/* RDL x EVODL: structure follows the reference's centered 70/30 two-column layout.
+   Colors and typography remain RDL's own. */
+:root {
+  --rdl-page:#f4f6fa;
+  --rdl-panel:#ffffff;
+  --rdl-border:#dfe4ed;
+  --rdl-ink:#283246;
+  --rdl-muted:#6d788b;
+  --rdl-blue:#4269c9;
+  --rdl-blue-soft:#edf2ff;
+}
+html,body { overflow-x:hidden; }
+body {
+  background:var(--rdl-page);
+  color:var(--rdl-ink);
+}
+#home { width:100%; }
+#leaderboard {
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  width:min(1092px,calc(100% - 20px));
+  margin:12px auto 34px;
+}
+.rdl-list-tabs {
+  order:0;
+  display:flex;
+  width:100%;
+  gap:0;
+  margin:0 0 0;
+  padding:0;
+  border:1px solid var(--rdl-border);
+  border-bottom:0;
+  border-radius:4px 4px 0 0;
+  overflow:hidden;
+  background:#fff;
+}
+.rdl-list-tabs button {
+  flex:1 1 0;
+  min-height:46px;
+  padding:8px 12px;
+  border:0;
+  border-right:1px solid var(--rdl-border);
+  border-radius:0;
+  background:#fff;
+  color:#4d5a70;
+  font:700 13px Arial,Helvetica,sans-serif;
+  cursor:pointer;
+}
+.rdl-list-tabs button:last-child { border-right:0; }
+.rdl-list-tabs button span {
+  margin-left:5px;
+  color:#8993a4;
+  font-size:11px;
+  font-weight:500;
+}
+.rdl-list-tabs button:hover,.rdl-list-tabs button.active {
+  background:var(--rdl-blue-soft);
+  color:var(--rdl-blue);
+  box-shadow:inset 0 -3px 0 var(--rdl-blue);
+}
+#leaderboard > .leaderboard-board {
+  order:1;
+  width:70%;
+  max-width:70%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+#leaderboard {
+  display:grid;
+  grid-template-columns:minmax(0,7fr) minmax(250px,3fr);
+  column-gap:0;
+  align-items:start;
+}
+#leaderboard .rdl-list-tabs { grid-column:1 / -1; }
+#leaderboard > .leaderboard-board { grid-column:1; grid-row:2; }
+#leaderboard > .rdl-sidebar { grid-column:2; grid-row:2; }
+.leaderboard-top {
+  display:block;
+  margin:0 10px 18px;
+  padding:20px 20px 18px;
+  border:1px solid var(--rdl-border);
+  border-radius:3px;
+  background:#fff;
+  text-align:center;
+}
+.leaderboard-heading { text-align:center; }
+.leaderboard-kicker {
+  color:var(--rdl-blue);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.6px;
+}
+.leaderboard-heading h2 {
+  margin:4px 0;
+  color:#26334a;
+  font-size:26px;
+  line-height:1.25;
+}
+.leaderboard-heading h2 span { color:var(--rdl-blue); }
+.leaderboard-heading p { margin:5px 0 12px; color:var(--rdl-muted); font-size:12px; }
+.leaderboard-top .board-tools {
+  display:block;
+  width:100%;
+  max-width:none;
+  margin:0;
+  text-align:left;
+}
+.leaderboard-search-label {
+  display:block;
+  margin:0 0 5px;
+  color:#667187;
+  font-size:11px;
+  font-weight:700;
+}
+.leaderboard-top .search-field {
+  width:100%;
+  min-height:42px;
+  padding:9px 12px;
+  border:1px solid #cfd6e2;
+  border-radius:2px;
+  background:#fff;
+  color:#26334a;
+  font-size:13px;
+}
+#levels { display:grid; gap:0; padding:0 10px; }
+#levels .level {
+  display:flex;
+  align-items:stretch;
+  gap:0;
+  min-height:112px;
+  margin:0 0 12px;
+  padding:0;
+  overflow:hidden;
+  border:1px solid var(--rdl-border);
+  border-radius:3px;
+  background:#fff;
+  box-shadow:none;
+  cursor:pointer;
+}
+#levels .level:hover {
+  border-color:#aabbe6;
+  background:#fff;
+  box-shadow:0 2px 9px rgba(43,75,145,.08);
+}
+#levels .level .rank {
+  display:flex;
+  flex:0 0 52px;
+  align-items:center;
+  justify-content:center;
+  width:52px;
+  min-height:100%;
+  border:0;
+  border-right:1px solid #e8ebf1;
+  border-radius:0;
+  background:#f7f8fb;
+  color:#56647b;
+  font-size:14px;
+  font-weight:800;
+}
+#levels .level .rank.top-three {
+  background:#edf2ff;
+  color:#315bb7;
+}
+#levels .level .level-info {
+  display:flex;
+  flex:1 1 auto;
+  min-width:0;
+  align-items:center;
+  gap:0;
+}
+#levels .level .thumbnail {
+  display:flex;
+  flex:0 0 30%;
+  align-items:center;
+  justify-content:center;
+  width:30%;
+  min-height:110px;
+  max-height:130px;
+  overflow:hidden;
+  border:0;
+  border-right:1px solid #e8ebf1;
+  border-radius:0;
+  background:linear-gradient(135deg,#dfe6f5,#eef1f7);
+  color:#526b9e;
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-decoration:none;
+}
+#levels .level .thumbnail img { width:100%; height:100%; object-fit:cover; }
+#levels .level .level-details {
+  min-width:0;
+  padding:12px 16px;
+}
+#levels .level .level-name {
+  color:#2c3a54;
+  font-size:16px;
+  font-weight:800;
+  line-height:1.35;
+}
+#levels .level .level-meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 7px;
+  margin-top:5px;
+  color:#68758a;
+  font-size:11px;
+}
+#levels .level .creator-byline,#levels .level .verified-byline { color:#68758a; }
+#levels .level .level-score {
+  display:flex;
+  flex:0 0 auto;
+  align-items:flex-end;
+  justify-content:center;
+  gap:6px;
+  padding:8px;
+  border:0;
+}
+#levels .level .proof-link {
+  color:#4167bf;
+  font-size:10px;
+  font-weight:700;
+}
+#levels .empty {
+  margin:0 10px 12px;
+  border:1px solid var(--rdl-border);
+  border-radius:3px;
+  background:#fff;
+  color:#68758a;
+}
+.rdl-sidebar {
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  min-width:0;
+  padding:0 10px 0 0;
+}
+.rdl-side-card {
+  margin:0 0 12px;
+  padding:16px 14px;
+  border:1px solid var(--rdl-border);
+  border-radius:3px;
+  background:#fff;
+  box-shadow:none;
+}
+.rdl-side-card h3 {
+  margin:0 0 10px;
+  padding:0 0 9px;
+  border-bottom:1px solid #e5e9f0;
+  color:#35445f;
+  font-size:16px;
+  font-weight:800;
+  text-align:center;
+}
+.rdl-side-card p {
+  margin:8px 3px 12px;
+  color:#68758a;
+  font-size:11px;
+  line-height:1.45;
+  text-align:center;
+}
+.rdl-staff-list {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.rdl-staff-list li { display:grid; grid-template-columns:8px auto; column-gap:7px; align-items:center; color:#34435e; font-size:12px; }
+.rdl-staff-list li small { grid-column:2; color:#8a94a5; font-size:10px; }
+.rdl-staff-dot { width:7px; height:7px; border-radius:50%; background:var(--rdl-blue); }
+.rdl-staff-empty {
+  padding:10px;
+  border:1px dashed #d9deea;
+  color:#8a94a5;
+  font-size:11px;
+  text-align:center;
+}
+.rdl-side-links { display:grid; gap:7px; margin-top:10px; }
+.rdl-side-links a,.rdl-side-links button {
+  display:block;
+  width:100%;
+  padding:9px 10px;
+  border:1px solid #dfe4ed;
+  border-radius:2px;
+  background:#f8f9fc;
+  color:#465675;
+  font:700 11px Arial,Helvetica,sans-serif;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+}
+.rdl-side-links a:hover,.rdl-side-links button:hover { border-color:#aabbe6; background:#edf2ff; color:#315bb7; }
+#playerLeaderboard .board,.account-card,.admin-panel { border-color:var(--rdl-border); border-radius:3px; }
+.field { border-radius:2px; }
+@media (max-width:1071px) {
+  #leaderboard { grid-template-columns:minmax(0,1fr); }
+  #leaderboard > .leaderboard-board,#leaderboard > .rdl-sidebar { grid-column:1; max-width:100%; width:100%; }
+  #leaderboard > .rdl-sidebar { grid-row:3; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:0 10px; }
+}
+@media (max-width:767px) {
+  #leaderboard { width:100%; margin-top:8px; }
+  .rdl-list-tabs button { padding:8px 5px; font-size:11px; }
+  .rdl-list-tabs button span { display:block; margin:2px 0 0; }
+  .leaderboard-top { margin:0 8px 12px; padding:16px 12px; }
+  .leaderboard-heading h2 { font-size:22px; }
+  #levels { padding:0 8px; }
+  #levels .level { min-height:95px; }
+  #levels .level .rank { flex-basis:38px; width:38px; font-size:12px; }
+  #levels .level .thumbnail { flex-basis:34%; width:34%; min-height:94px; }
+  #levels .level .level-details { padding:9px 10px; }
+  #levels .level .level-name { font-size:13px; }
+  #levels .level .level-meta { font-size:10px; }
+  #leaderboard > .rdl-sidebar { grid-template-columns:1fr; padding:0 8px; }
+}
+
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2577,15 +2903,16 @@ main { width:min(1280px,calc(100% - 36px)); }
 <main id="home">
   <section class="section" id="leaderboard">
     <nav class="rdl-list-tabs" aria-label="Leaderboard sections">
-      <a href="#leaderboard" aria-current="page">Main List</a>
-      <a href="#playerLeaderboard" id="rdlPlayerTab">Player Rankings</a>
+      <button type="button" class="active" data-rdl-section="main" aria-pressed="true">Main List <span>1–75</span></button>
+      <button type="button" data-rdl-section="extended" aria-pressed="false">Extended List <span>76–150</span></button>
+      <button type="button" data-rdl-section="legacy" aria-pressed="false">Legacy List <span>151+</span></button>
     </nav>
     <div class="board leaderboard-board">
       <div class="board-top leaderboard-top">
         <div class="leaderboard-heading">
-          <span class="leaderboard-kicker">ROBOT DEMON LIST</span>
-          <h2>Level <span>Leaderboard</span></h2>
-          <p>Explore the hardest robot challenges and their verified records.</p>
+          <span class="leaderboard-kicker">GEOMETRY DASH · ROBOT CHALLENGES</span>
+          <h2>Robot Demon <span>List</span></h2>
+          <p>The hardest robot challenges, ranked by the RDL community.</p>
         </div>
         <div class="board-tools">
           <label class="leaderboard-search-label" for="search">Find a level...</label>
@@ -2600,17 +2927,25 @@ main { width:min(1280px,calc(100% - 36px)); }
       </div>
     </div>
     <aside class="rdl-sidebar" aria-label="Robot Demon List information">
-      <section class="rdl-side-card">
-        <h3>About RDL</h3>
-        <p>A community-run leaderboard for Geometry Dash robot challenges. Approved completions appear here after review.</p>
+      <section class="rdl-side-card rdl-staff-card">
+        <h3>List Editors</h3>
+        <p>Contact the RDL team about list placements, corrections or site issues.</p>
+        <ul class="rdl-staff-list">
+          <li><span class="rdl-staff-dot"></span><strong>TyalaMoon</strong><small>Owner · List administrator</small></li>
+        </ul>
+      </section>
+      <section class="rdl-side-card rdl-staff-card">
+        <h3>List Helpers</h3>
+        <p>Community members who help players with records and list questions.</p>
+        <div class="rdl-staff-empty">Helper roster coming soon.</div>
       </section>
       <section class="rdl-side-card">
-        <h3>Quick Links</h3>
-        <p>Explore player rankings or contribute a record to the list.</p>
+        <h3>Guidelines</h3>
+        <p>Only legitimate completions with clear proof can be approved. Every submission is reviewed.</p>
         <div class="rdl-side-links">
-          <a href="#playerLeaderboard">Player Rankings</a>
-          <a href="#account">Your RDL Account</a>
           <button type="button" data-contribute-choice="record">Submit a Record</button>
+          <a href="#playerLeaderboard" id="rdlPlayerTab">Player Stats Viewer</a>
+          <a href="#account">RDL Account</a>
         </div>
       </section>
     </aside>
@@ -4946,9 +5281,24 @@ document.getElementById("levelModalSubmit").addEventListener("click", () => {
   document.getElementById("submit")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
+let activeRdlSection = "main";
+
+document.querySelectorAll("[data-rdl-section]").forEach(button => {
+  button.addEventListener("click", () => {
+    activeRdlSection = button.dataset.rdlSection || "main";
+    document.querySelectorAll("[data-rdl-section]").forEach(tab => {
+      const active = tab === button;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-pressed", String(active));
+    });
+    renderLeaderboard();
+  });
+});
+
 function renderLeaderboard() {
   renderPlayerPointsLeaderboard();
   const query = searchInput.value.trim().toLowerCase();
+  const displayRanks = getDisplayRanks(records);
   const catalogLevelNames = new Set(
     records
       .filter(isRdlLevelCatalogEntry)
@@ -4960,6 +5310,11 @@ function renderLeaderboard() {
     // Keep one public card for a catalogued level. Its detail panel groups any
     // real player records, so the level does not appear twice after first clears.
     if (!isRdlLevelCatalogEntry(record) && catalogLevelNames.has(levelKey)) return false;
+    const rank = Number(displayRanks.get(record.id));
+    if (!Number.isFinite(rank)) return false;
+    if (activeRdlSection === "main" && (rank < 1 || rank > 75)) return false;
+    if (activeRdlSection === "extended" && (rank < 76 || rank > 150)) return false;
+    if (activeRdlSection === "legacy" && rank < 151) return false;
     const player = String(record.player_name || "").toLowerCase();
     const level = String(record.level_name || "").toLowerCase();
     return player.includes(query) || level.includes(query);
@@ -4988,8 +5343,6 @@ function renderLeaderboard() {
   }
 
   // Assigned ranks remain fixed when a visitor searches the leaderboard.
-  const displayRanks = getDisplayRanks(records);
-
   filteredRecords.forEach(record => {
     const row = makeElement("article", "level");
     const displayedRank = displayRanks.get(record.id) || "—";
