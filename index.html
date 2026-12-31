@@ -1975,6 +1975,55 @@ body.players-open #playerProfileBackdrop {z-index:1400}
   #playerLeaderboard .player-standing-head {font-size:10px}
   .standing-note {padding:12px 16px}
 }
+
+/* Record submission */
+body.record-submit-open #submit #recordSubmissionCard {width:min(700px,100%);border:0;border-top:4px solid var(--accent)}
+#recordSubmissionCard .record-submit-header {padding:12px 24px}
+#recordSubmissionCard #recordTitle {display:flex;align-items:center;gap:12px;font-size:22px;outline:none}
+#recordTitle svg {color:var(--accent)}
+#submit #submissionForm {display:block;padding:0}
+#submissionForm .run-block {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 24px;border-bottom:1px solid var(--rule)}
+#submissionForm .run-grid,#submissionForm .discord-link-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:center}
+#submissionForm .run-setup {grid-template-columns:1.35fr 1fr 1fr}
+#submissionForm .run-proof {grid-template-columns:minmax(0,1fr) 145px}
+#submissionForm .discord-link-row {grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#submissionForm .form-group {gap:5px;margin:0}
+#submissionForm .field {width:100%;min-height:39px;padding:8px 11px;font-size:14px}
+#submissionForm .run-find {position:relative;font-weight:400}
+#submissionForm .run-find svg {position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--sub)}
+#submissionForm #submissionLevelSearch {padding-left:36px}
+#submissionForm small {font-size:12px;line-height:1.45}
+#submissionForm #submissionLinkDiscordButton {font-size:13px;min-height:39px;padding:8px 13px}
+#submissionForm #submissionLinkDiscordButton:disabled {background:none;border:none;color:var(--ok);opacity:1;cursor:default}
+#submissionForm #discordName:read-only {background:var(--wash);font-weight:550}
+#runNotes summary {font-weight:600;cursor:pointer;font-size:13px;color:var(--accent);padding:3px 0}
+#runNotes summary span {color:var(--sub);font-weight:400}
+#runNotes .form-group {margin-top:12px}
+#runNotes summary:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#submissionForm .run-footer {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--wash);padding:16px 24px}
+#submissionForm .record-submit-actions {display:flex;align-items:center;gap:8px;margin:0 0 0 auto}
+#submissionForm .record-submit-actions .button {width:auto;padding:10px 16px}
+#submissionForm #rdlRecaptcha {min-height:78px;max-width:100%}
+#submissionForm #formMessage.visible {padding:14px 24px;margin:0;border:none;border-top:1px solid var(--rule);border-radius:0}
+@media(max-width:680px) {
+  #recordSubmissionCard .record-submit-header {padding:10px 15px}
+  #recordSubmissionCard #recordTitle {font-size:20px}
+  #submissionForm .run-block,#submissionForm .run-footer {padding:14px}
+  #submissionForm .run-grid {gap:10px}
+  #submissionForm .field {font-size:16px;padding:9px 7px}
+  #submissionForm .run-proof {grid-template-columns:minmax(0,1fr) 115px}
+  #submissionForm .run-setup {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #submissionForm .run-setup > :first-child {grid-column:1/-1}
+  #submissionForm .run-footer {justify-content:center}
+  #submissionForm .record-submit-actions {width:100%}
+  #submissionForm #submitButton {flex:1}
+}
+@media(max-width:460px){
+  #submissionForm .level-choice,#submissionForm .run-proof {grid-template-columns:minmax(0,1fr)}
+  #submissionForm .discord-link-row {gap:5px}
+  #submissionForm #submissionLinkDiscordButton {padding:9px 8px}
+}
+@media(max-width:370px){#submissionForm #rdlRecaptcha {zoom:.82}}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2186,112 +2235,111 @@ body.players-open #playerProfileBackdrop {z-index:1400}
         <button class="button" id="contributeBackButton" type="button">Back to options</button>
       </form>
     </div>
-    <div class="submit-card record-submit-card" id="recordSubmissionCard" hidden>
+    <div class="submit-card record-submit-card" id="recordSubmissionCard" role="dialog" aria-modal="true" aria-labelledby="recordTitle" hidden>
       <header class="record-submit-header">
-        <div>
-          <h2>Submit <span>Record</span></h2>
-        </div>
+        <h2 id="recordTitle"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>Submit a record</h2>
         <button class="level-modal-close" id="closeRecordSubmission" type="button" aria-label="Close submit record form">×</button>
       </header>
-
       <form class="submit-form" id="submissionForm">
-        <div class="form-group">
-          <label for="submissionLevelSearch">Level *</label>
-          <input class="field" id="submissionLevelSearch" type="search" placeholder="Search level..." autocomplete="off">
-          <select class="field" id="submissionLevel" name="level_name" required>
-            <option value="">-- Select level --</option>
-          </select>
-          <small id="submissionMinimumHint">Select level to see minimum record percent.</small>
-        </div>
-
-        <div class="form-row">
+        <div class="run-block">
           <div class="form-group">
-            <label for="submissionList">List *</label>
+            <label for="submissionLevel">Level</label>
+            <div class="run-grid level-choice">
+              <label class="run-find" id="runFind">
+                <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+                <input class="field" id="submissionLevelSearch" type="search" aria-label="Filter levels" placeholder="Search levels" autocomplete="off">
+              </label>
+              <select class="field" id="submissionLevel" name="level_name" aria-describedby="submissionMinimumHint" required>
+                <option value="">Choose a level</option>
+              </select>
+            </div>
+            <small id="submissionMinimumHint" aria-live="polite"></small>
+          </div>
+          <div class="run-grid run-types">
+            <div class="form-group">
+            <label for="submissionList">List</label>
             <select class="field" id="submissionList" required>
               <option value="Classic" selected>Classic</option>
               <option value="Platformer">Platformer</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="submissionType">Submission Type *</label>
+            <div class="form-group">
+            <label for="submissionType">Submission type</label>
             <select class="field" id="submissionType" required>
               <option value="Record" selected>Record</option>
               <option value="Run">Run</option>
             </select>
           </div>
+            
+          </div>
         </div>
-
-        <div class="form-group">
-          <label for="proofUrl">Video Link *</label>
-          <input class="field" id="proofUrl" name="proof_url" type="url" placeholder="https://..." maxlength="2048" required>
-        </div>
-
-        <div class="form-group">
-          <label for="percent">Progress % *</label>
-          <input class="field" id="percent" name="percent" type="number" min="0" max="100" step="1" placeholder="e.g. 92" required>
-        </div>
-
-
-        <div class="form-group">
-          <label for="opinionOnRank">Opinion on Rank</label>
-          <input class="field" id="opinionOnRank" type="text" maxlength="300" placeholder="Optional opinion on the level's rank">
-        </div>
-
-        <div class="form-row">
+        <div class="run-block">
+          <div class="run-grid run-proof">
           <div class="form-group">
-            <label for="audioTracks">Audio Tracks *</label>
+          <label for="proofUrl">Video proof link</label>
+          <input class="field" id="proofUrl" name="proof_url" type="url" placeholder="https://youtu.be/…" maxlength="2048" required>
+        </div>
+          <div class="form-group">
+          <label for="percent">Progress (%)</label>
+          <input class="field" id="percent" name="percent" type="number" min="0" max="100" step="1" placeholder="0–100" required>
+        </div>
+          </div>
+          <div class="run-grid run-setup">
+            <div class="form-group">
+            <label for="audioTracks">Audio tracks</label>
             <select class="field" id="audioTracks" required>
-              <option value="">-- Select --</option>
+              <option value="">Choose audio</option>
               <option value="Allowed">Allowed</option>
               <option value="No added tracks">No added tracks</option>
               <option value="Not applicable">Not applicable</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="submissionPlatform">Platform *</label>
+            <div class="form-group">
+            <label for="submissionPlatform">Platform</label>
             <select class="field" id="submissionPlatform" required>
               <option value="PC" selected>PC</option>
               <option value="Mobile">Mobile</option>
               <option value="Other">Other</option>
             </select>
           </div>
-        </div>
-
-        <div class="form-group">
-          <label for="usedCbf">Used CBF? *</label>
+            <div class="form-group">
+          <label for="usedCbf">CBF used</label>
           <select class="field" id="usedCbf" required>
             <option value="No" selected>No</option>
             <option value="Yes">Yes</option>
           </select>
         </div>
-
-        <div class="form-group">
-          <label for="discordName">Discord *</label>
-          <div class="discord-link-row">
-            <input class="field" id="discordName" type="text" placeholder="Your Discord username" maxlength="80" required>
-            <button class="button" id="submissionLinkDiscordButton" type="button">Link Discord</button>
           </div>
-          <small id="submissionDiscordStatus">Optional verification: sign in to your RDL account and link Discord to show a verified badge. Unlinked submissions can still use a manually entered name.</small>
         </div>
-
-        <div class="form-group">
+        <div class="run-block">
+          <div class="form-group">
+            <label for="discordName">Discord username</label>
+            <div class="discord-link-row">
+              <input class="field" id="discordName" type="text" placeholder="Username" maxlength="80" required>
+              <button class="button" id="submissionLinkDiscordButton" type="button">Link Discord</button>
+            </div>
+            <small id="submissionDiscordStatus">Link Discord to verify your name, or enter it manually.</small>
+          </div>
+          <details id="runNotes">
+            <summary>Rank opinion and comments <span>(optional)</span></summary>
+            <div class="form-group">
+          <label for="opinionOnRank">Opinion on rank</label>
+          <input class="field" id="opinionOnRank" type="text" maxlength="300" placeholder="Where would you place this level?">
+        </div>
+            <div class="form-group">
           <label for="notes">Comments</label>
-          <textarea class="field" id="notes" name="notes" placeholder="Optional comments..." maxlength="1000"></textarea>
+          <textarea class="field" id="notes" name="notes" placeholder="Anything the reviewers should know?" maxlength="1000"></textarea>
         </div>
-
-        <div class="captcha-panel recaptcha-panel">
-          <div>
-            <strong>I'm not a robot</strong>
-            <p>Complete the CAPTCHA check before submitting your record.</p>
-          </div>
+          </details>
+        </div>
+        <div class="run-footer">
           <div id="rdlRecaptcha" class="g-recaptcha" data-sitekey="6LeFx_8tAAAAANR1ge-r-pzKPbZZm1cj8nL_CcbL"></div>
+          <div class="record-submit-actions">
+            <button class="button" id="cancelRecordSubmission" type="button">Cancel</button>
+            <button class="button button-primary" id="submitButton" type="submit">Submit record</button>
+          </div>
         </div>
-
         <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
-        <div class="record-submit-actions">
-          <button class="button button-primary" id="submitButton" type="submit">Submit Record</button>
-          <button class="button" id="cancelRecordSubmission" type="button">Cancel</button>
-        </div>
       </form>
     </div>
   </section>
@@ -3077,7 +3125,10 @@ function openRecordSubmission(levelName = "") {
   if (suggestion) suggestion.hidden = true;
   recordSubmissionCard.hidden = false;
   recordSubmissionCard.scrollTop = 0;
-  document.getElementById("submissionLevel")?.value && (document.getElementById("submissionLevel").value = "");
+  submissionLevelSearch.value = "";
+  submissionLevelSelect.value = "";
+  populateSubmissionLevels();
+  hideFormMessage();
   const levelSelect = document.getElementById("submissionLevel");
   if (levelSelect && levelName) {
     const match = Array.from(levelSelect.options).find(option => option.value.toLowerCase() === levelName.toLowerCase());
@@ -3086,7 +3137,8 @@ function openRecordSubmission(levelName = "") {
   document.body.style.overflow = "hidden";
   refreshSubmissionMinimum();
   if (window.grecaptcha?.reset && captchaWidgetId !== null) window.grecaptcha.reset(captchaWidgetId);
-  setTimeout(() => document.getElementById("submissionLevelSearch")?.focus(), 0);
+  document.getElementById("recordTitle").setAttribute("tabindex", "-1");
+  document.getElementById("recordTitle").focus({preventScroll:true});
 }
 
 function closeRecordSubmission() {
@@ -3505,14 +3557,11 @@ function renderDiscordLinkState(session) {
     }
   }
   if (submissionStatus) {
-    submissionStatus.textContent = currentDiscordIdentity
-      ? "Verified Discord linked: @" + details.username + ". Your submission will use this verified username."
-      : currentAuthUser
-        ? "Your Discord is not linked yet. Link it to verify your identity; manual names remain allowed for existing submission flow."
-        : "Sign in to your RDL account to link Discord and show a verified badge. Unlinked submissions can still use a manually entered name.";
+    submissionStatus.hidden = Boolean(currentDiscordIdentity && details.username);
+    submissionStatus.textContent = "Link Discord to verify your name, or enter it manually.";
   }
   if (submissionLinkButton) {
-    submissionLinkButton.textContent = currentDiscordIdentity ? "Discord verified" : "Link Discord";
+    submissionLinkButton.textContent = currentDiscordIdentity ? "✓ Verified" : "Link Discord";
     submissionLinkButton.disabled = Boolean(currentDiscordIdentity);
   }
 }
@@ -4884,11 +4933,12 @@ function populateSubmissionLevels(filter = "") {
   const query = String(filter || "").trim().toLowerCase();
   const names = Array.from(new Set(records.map(item => String(item.level_name || "").trim()).filter(Boolean)))
     .sort((a, b) => a.localeCompare(b));
-  submissionLevelSelect.replaceChildren(new Option("-- Select level --", ""));
-  names.filter(name => name.toLowerCase().includes(query)).forEach(name => {
+  const matched = names.filter(name => name.toLowerCase().includes(query));
+  submissionLevelSelect.replaceChildren(new Option(!names.length ? "No levels available" : !matched.length ? "No matches" : "Choose a level", ""));
+  matched.forEach(name => {
     submissionLevelSelect.add(new Option(name, name));
   });
-  if (names.includes(current) && names.filter(name => name.toLowerCase().includes(query)).includes(current)) {
+  if (matched.includes(current)) {
     submissionLevelSelect.value = current;
   }
   refreshSubmissionMinimum();
@@ -4915,19 +4965,19 @@ function refreshSubmissionMinimum() {
   }
 
   if (!name) {
-    submissionMinimumHint.textContent = "Select level to see minimum record percent. Runs are available only for Top 150 levels.";
+    submissionMinimumHint.textContent = "Runs are available for the top 150 levels.";
     return;
   }
   if (!levelRecords.length) {
-    submissionMinimumHint.textContent = "No approved records found for this level yet. Runs are available only for Top 150 levels.";
+    submissionMinimumHint.textContent = "No approved records found for this level yet. Runs require a top 150 level.";
     return;
   }
-  const minimum = Math.min(...levelRecords.map(item => Number(item.percent)).filter(value => Number.isFinite(value)));
+  const minimum = Math.min(...levelRecords.filter(item => !isRdlLevelCatalogEntry(item)).map(item => Number(item.percent)).filter(value => Number.isFinite(value)));
   const minimumText = Number.isFinite(minimum)
-    ? "Current lowest approved record: " + minimum + "%. This is informational."
-    : "No minimum record percentage is available for this level.";
+    ? "Lowest approved record: " + minimum + "%."
+    : "No approved runs yet.";
   submissionMinimumHint.textContent = minimumText + (isTop150
-    ? " Runs are available for this Top 150 level."
+    ? " Top 150 · Runs allowed."
     : " Runs are available only for Top 150 levels.");
 }
 
@@ -4992,6 +5042,7 @@ searchInput.addEventListener("input", renderLeaderboard);
 function showFormMessage(message, type) {
   formMessage.textContent = message;
   formMessage.className = "form-message visible " + type;
+  formMessage.scrollIntoView({block:"nearest"});
 }
 
 function hideFormMessage() {
@@ -5096,6 +5147,8 @@ submissionForm.addEventListener("submit", async event => {
     if (!data?.success) throw new Error(data?.error || "The submission service rejected the record.");
 
     submissionForm.reset();
+    document.getElementById("runNotes").open = false;
+    renderDiscordLinkState({user:currentAuthUser});
     document.getElementById("submissionList").value = "Classic";
     document.getElementById("submissionType").value = "Record";
     document.getElementById("submissionPlatform").value = "PC";
@@ -5114,7 +5167,7 @@ submissionForm.addEventListener("submit", async event => {
     );
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "Submit Record";
+    submitButton.textContent = "Submit record";
   }
 });
 
