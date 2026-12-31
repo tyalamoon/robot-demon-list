@@ -1848,6 +1848,52 @@ body.record-submit-open #submit .record-submit-card,body [class$="-suggest-dialo
   .entry h2 {margin-bottom:3px}
   .owner-tools .admin-delete-level {float:none;margin:6px 0 0}
 }
+
+/* Account profile */
+#accountProfileBackdrop [hidden],#profileMessage:empty {display:none!important}
+#accountProfileBackdrop .level-modal {width:min(640px,100%);border:0;scroll-padding-top:12px}
+.profile-banner {
+  display:flex;align-items:flex-start;justify-content:space-between;color:white;
+  background:#921d32 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='94'><path fill='%23ac2539' d='M0 0h640v94H0z'/><path fill='%23861b30' d='M0 64h104v30H0zM275 0h60v60h-60zM433 40h54v54h-54zM554 0h86v72h-86z'/><path fill='%23bf3345' d='M160 52h70v42h-70zM315 30h42v42h-42zM480 0h60v60h-60zM596 55h44v39h-44z'/><path fill='%23ce5965' d='M385 0h32v32h-32zM330 60h24v24h-24zM514 45h28v28h-28z'/><path fill='%236a1726' d='M403 54h42v40h-42zM535 5h37v37h-37z'/></svg>") right center/auto 100%;
+  height:94px;padding:13px 15px 0 26px
+}
+#accountProfileStatus {font-size:12px;line-height:32px;text-transform:uppercase;letter-spacing:1.45px;font-weight:700}
+#accountProfileBackdrop #accountProfileClose {color:white;background:#48101b66;border-radius:50%;width:32px;height:32px;flex-basis:32px;font-size:23px}
+#accountProfileBackdrop #accountProfileClose:hover {background:#48101b}
+#accountProfileBackdrop .level-modal-body {padding:0 26px 26px}
+#accountProfileBackdrop .profile-heading {display:grid;grid-template-columns:94px minmax(0,1fr) auto;align-items:center;gap:14px;padding:13px 0 22px}
+#accountProfileAvatar {width:94px;height:94px;border:4px solid var(--paper);margin-top:-49px;background:var(--wash);box-shadow:0 1px 5px #0002}
+#accountProfileName {font-size:25px;overflow-wrap:anywhere;line-height:1.15}
+#accountProfileIdentity {display:flex;gap:3px 10px;flex-wrap:wrap;font-size:12px;overflow-wrap:anywhere;margin:5px 0 0;color:var(--sub)}
+.discord-check {color:var(--ok);font-weight:600}
+#accountProfileBackdrop #editProfileButton {display:inline-flex;align-items:center;gap:7px;min-height:36px;font-size:13px;padding:8px 12px;width:auto}
+#accountProfileStats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;border-block:1px solid var(--rule);padding:17px 0}
+#accountProfileStats .profile-stat {padding:0 5px;border:none;border-radius:0;text-align:center;background:none}
+#accountProfileStats .profile-stat+.profile-stat {border-left:1px solid var(--rule)}
+#accountProfileStats strong {color:var(--ink);font-size:22px;font-variant-numeric:tabular-nums}
+#accountProfileStats .profile-stat:first-child strong {color:var(--accent)}
+#accountProfileStats span {font-size:12px;color:var(--sub)}
+.profile-best {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px dashed var(--rule);padding-top:14px;margin-top:17px}
+#accountProfileStats .profile-best strong {font-size:15px;text-align:right;overflow-wrap:anywhere}
+#accountProfileRecordsArea h3 {margin:22px 0 12px;font-size:17px}
+#accountProfileRecords .level-modal-record {background:none;border-bottom:1px dashed var(--rule);padding:10px 0;overflow-wrap:anywhere}
+#accountProfileRecords .proof-link {font-size:13px;font-weight:650;white-space:nowrap}
+.profile-empty {display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--wash);padding:14px 16px;color:var(--sub);font-size:13px}
+#accountProfileBackdrop .profile-empty .button {min-height:36px;padding:8px 13px;font-size:13px;white-space:nowrap}
+#accountProfileBackdrop #accountProfileEdit {background:none;margin:0;padding:20px 0 0}
+#accountProfileEdit .profile-edit-actions {margin-top:20px}
+#accountProfileSignedOut {margin:0 0 16px}
+@media(max-width:570px) {
+  #accountProfileBackdrop .level-modal-body {padding:0 16px 18px}
+  .profile-banner {padding:10px 12px 0 16px;height:84px;background-position:60% center}
+  #accountProfileBackdrop .profile-heading {grid-template-columns:1fr auto;gap:12px;padding:10px 0 17px}
+  #accountProfileAvatar {width:78px;height:78px;margin-top:-44px}
+  #accountProfileBackdrop .profile-heading-copy {grid-column:1/-1;grid-row:2}
+  #accountProfileBackdrop #editProfileButton {grid-column:2;grid-row:1}
+  #accountProfileName {font-size:22px}
+  #accountProfileStats strong {font-size:19px}
+  .profile-empty {flex-direction:column;text-align:center}
+}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2230,11 +2276,8 @@ body.record-submit-open #submit .record-submit-card,body [class$="-suggest-dialo
 
 <div class="level-modal-backdrop" id="accountProfileBackdrop" role="dialog" aria-modal="true" aria-labelledby="accountProfileName" aria-hidden="true">
   <section class="level-modal">
-    <header class="level-modal-top">
-      <div>
-        <div class="level-modal-kicker">RDL profile</div>
-        <div class="level-modal-points" id="accountProfileStatus">Loading profile…</div>
-      </div>
+    <header class="profile-banner">
+      <span id="accountProfileStatus">My profile</span>
       <button class="level-modal-close" id="accountProfileClose" type="button" aria-label="Close profile">×</button>
     </header>
     <div class="level-modal-body">
@@ -2244,15 +2287,16 @@ body.record-submit-open #submit .record-submit-card,body [class$="-suggest-dialo
           <h2 class="level-modal-title" id="accountProfileName">Your profile</h2>
           <div class="level-modal-creators" id="accountProfileIdentity"></div>
         </div>
+        <button type="button" class="button" id="editProfileButton" aria-controls="accountProfileEdit" aria-expanded="false" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4"/></svg>Edit profile</button>
       </div>
-      <p class="profile-help" id="accountProfileSignedOut">Sign in through Account to view your verified RDL profile, records, and points.</p>
+      <p class="profile-help" id="accountProfileSignedOut">Sign in to see your records and points.</p>
+      <button id="profileLogin" type="button" class="button button-primary">Sign in</button>
       <div class="profile-stat-grid" id="accountProfileStats" hidden></div>
       <div id="accountProfileRecordsArea" hidden>
         <h3>Approved records</h3>
         <div id="accountProfileRecords"></div>
       </div>
       <div class="profile-edit" id="accountProfileEdit" hidden>
-        <h3>Edit profile</h3>
         <div class="form-group">
           <label for="profileDisplayName">Display name</label>
           <input class="field" id="profileDisplayName" type="text" maxlength="80" autocomplete="nickname" placeholder="Your display name">
@@ -2263,10 +2307,10 @@ body.record-submit-open #submit .record-submit-card,body [class$="-suggest-dialo
         </div>
         <div class="profile-edit-actions">
           <button class="button button-primary" id="saveProfileButton" type="button">Save profile</button>
-          <button class="button" id="editProfileButton" type="button">Edit profile</button>
+          <button class="button" type="button" id="cancelProfileEdit">Cancel</button>
         </div>
-        <div class="auth-message" id="profileMessage" role="status" aria-live="polite"></div>
       </div>
+      <div class="auth-message" id="profileMessage" role="status" aria-live="polite"></div>
     </div>
   </section>
 </div>
@@ -3081,7 +3125,7 @@ let discordAutoFilledSubmission = false;
 function profileDefaultAvatar(name) {
   const initial = (String(name || "R").trim().slice(0, 1).toUpperCase() || "R").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
   return "data:image/svg+xml," + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#16120a"/><circle cx="48" cy="48" r="45" fill="#242016" stroke="#e7bd62" stroke-width="2"/><text x="48" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#f3d98f">${initial}</text></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#a32037"/><text x="48" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#ffffff">${initial}</text></svg>`
   );
 }
 
@@ -3094,7 +3138,7 @@ function userProfileName(user) {
 function profileAvatarSource(user, name) {
   const metadata = user?.user_metadata || {};
   const discordData = getDiscordIdentity(user)?.identity_data || {};
-  return safeHttpUrl(String(discordData.avatar_url || metadata.avatar_url || metadata.picture || "")) || profileDefaultAvatar(name);
+  return safeHttpUrl(String(metadata.avatar_url || discordData.avatar_url || metadata.picture || "")) || profileDefaultAvatar(name);
 }
 
 function profileRecordNames(user, displayName) {
@@ -3104,6 +3148,25 @@ function profileRecordNames(user, displayName) {
     .map(value => String(value || "").trim().toLocaleLowerCase()).filter(Boolean));
 }
 
+const editProfile = document.getElementById("editProfileButton");
+const profileLogin = document.getElementById("profileLogin");
+function setProfileEditing(editing) {
+  accountProfileStatus.textContent = editing ? "Edit profile" : "My profile";
+  accountProfileEdit.hidden = !editing;
+  editProfile.hidden = editing || !currentAuthUser;
+  editProfile.setAttribute("aria-expanded", String(editing));
+  accountProfileStats.hidden = editing || !currentAuthUser;
+  accountProfileRecordsArea.hidden = editing || !currentAuthUser;
+  profileMessage.textContent = "";
+  if (editing) {
+    profileDisplayName.value = currentAuthUser.user_metadata?.display_name || userProfileName(currentAuthUser);
+    profileAvatarUrl.value = currentAuthUser.user_metadata?.avatar_url || "";
+    profileDisplayName.focus();
+  }
+}
+profileLogin.onclick = () => { closeAccountProfile(); accountNavLink.click(); };
+document.getElementById("cancelProfileEdit").onclick = () => { setProfileEditing(false); editProfile.focus(); };
+
 function refreshAccountProfile() {
   if (!accountProfileBackdrop) return;
   const user = currentAuthUser;
@@ -3112,36 +3175,35 @@ function refreshAccountProfile() {
   accountProfileAvatar.src = profileAvatarSource(user, name);
   accountProfileAvatar.onerror = () => { accountProfileAvatar.onerror = null; accountProfileAvatar.src = profileDefaultAvatar(name); };
   accountProfileName.textContent = signedIn ? name : "Your RDL profile";
-  accountProfileStatus.textContent = signedIn ? "Signed in" : "Sign in required";
+  accountProfileStatus.textContent = accountProfileEdit.hidden ? "My profile" : "Edit profile";
   accountProfileSignedOut.hidden = signedIn;
-  accountProfileStats.hidden = !signedIn;
-  accountProfileRecordsArea.hidden = !signedIn;
-  accountProfileEdit.hidden = !signedIn;
+  profileLogin.hidden = signedIn;
+  if (!signedIn || accountProfileEdit.hidden) setProfileEditing(false);
+  accountProfileIdentity.replaceChildren();
   if (!signedIn) {
-    accountProfileIdentity.textContent = "Your profile is ready when you are.";
     accountProfileStats.replaceChildren();
     accountProfileRecords.replaceChildren();
     return;
   }
 
   const discord = getDiscordIdentityDetails(currentDiscordIdentity);
-  accountProfileIdentity.textContent = discord.username
-    ? "Verified Discord: @" + discord.username
-    : (user.email || "RDL account");
-  profileDisplayName.value = String(user.user_metadata?.display_name || "");
-  profileAvatarUrl.value = safeHttpUrl(String(user.user_metadata?.avatar_url || "")) || "";
+  if (discord.username) {
+    const handle = discord.username.replace(/^@/, "").replace(/#0$/, "");
+    accountProfileIdentity.append(makeElement("span", "", "@" + handle), makeElement("span", "discord-check", "✓ Verified Discord"));
+  } else {
+    accountProfileIdentity.textContent = "RDL member";
+  }
   const nameSet = profileRecordNames(user, name);
   const ownRecords = records.filter(record => nameSet.has(String(record.player_name || "").trim().toLocaleLowerCase()) && !isRdlLevelCatalogEntry(record));
   const ranks = getDisplayRanks(records);
   ownRecords.sort((a, b) => (Number(ranks.get(a.id)) || Infinity) - (Number(ranks.get(b.id)) || Infinity));
-  const hardest = ownRecords[0];
+  const hardest = ownRecords.find(record => Number(record.percent) === 100);
   const completedLevels = new Set(ownRecords.filter(record => Number(record.percent) === 100).map(record => String(record.level_name || "").trim().toLocaleLowerCase()).filter(Boolean)).size;
   const points = ownRecords.reduce((total, record) => total + pointsForRank(ranks.get(record.id)), 0);
   const statItems = [
-    [hardest ? String(hardest.level_name || "Unknown level") + " · #" + (ranks.get(hardest.id) || "—") : "No verified completion yet", "Hardest verified completion"],
     [points.toFixed(2), "Points"],
-    [String(ownRecords.length), "Approved records"],
-    [String(completedLevels), "Completed levels"]
+    [String(ownRecords.length), "Records"],
+    [String(completedLevels), "Clears"]
   ];
   accountProfileStats.replaceChildren(...statItems.map(([value, label]) => {
     const item = makeElement("div", "profile-stat");
@@ -3149,8 +3211,17 @@ function refreshAccountProfile() {
     return item;
   }));
   accountProfileRecords.replaceChildren();
+  if (hardest) {
+    const best = makeElement("div", "profile-best");
+    best.append(makeElement("span", "", "Hardest completion"), makeElement("strong", "", "#" + (ranks.get(hardest.id) || "—") + " – " + hardest.level_name));
+    accountProfileStats.append(best);
+  }
   if (!ownRecords.length) {
-    accountProfileRecords.appendChild(makeElement("p", "level-modal-empty", "No approved records are linked to this account yet."));
+    const empty = makeElement("div", "profile-empty");
+    const submit = makeElement("button", "button button-primary", "Submit a record");
+    submit.onclick = () => { closeAccountProfile(); openRecordSubmission(); };
+    empty.append(makeElement("span", "", "No approved records yet."), submit);
+    accountProfileRecords.append(empty);
   } else {
     ownRecords.forEach(record => {
       const item = makeElement("div", "level-modal-record");
@@ -3169,10 +3240,12 @@ function refreshAccountProfile() {
 }
 
 function openAccountProfile() {
+  setProfileEditing(false);
   refreshAccountProfile();
   profileMessage.textContent = "";
   profileMessage.className = "auth-message";
   accountProfileBackdrop.classList.add("open");
+  accountProfileBackdrop.querySelector("section").scrollTop = 0;
   accountProfileBackdrop.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 }
@@ -3188,7 +3261,7 @@ document.getElementById("accountProfileClose")?.addEventListener("click", closeA
 accountProfileBackdrop?.addEventListener("click", event => { if (event.target === accountProfileBackdrop) closeAccountProfile(); });
 document.addEventListener("keydown", event => { if (event.key === "Escape" && accountProfileBackdrop?.classList.contains("open")) closeAccountProfile(); });
 
-document.getElementById("editProfileButton")?.addEventListener("click", () => profileDisplayName?.focus());
+editProfile.onclick = () => setProfileEditing(true);
 document.getElementById("saveProfileButton")?.addEventListener("click", async () => {
   if (!currentAuthUser) return;
   const displayName = profileDisplayName.value.trim();
@@ -3204,7 +3277,9 @@ document.getElementById("saveProfileButton")?.addEventListener("click", async ()
     const { data, error } = await rdlSupabase.auth.updateUser({ data: { ...currentAuthUser.user_metadata, display_name: displayName, avatar_url: avatarUrl } });
     if (error) throw error;
     currentAuthUser = data.user || currentAuthUser;
+    setProfileEditing(false);
     refreshAccountProfile();
+    editProfile.focus();
     profileMessage.textContent = "Profile saved.";
     profileMessage.className = "auth-message success";
   } catch (error) {
