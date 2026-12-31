@@ -33,7 +33,7 @@ begin
   end if;
   if new.status <> 'pending' then return new; end if;
   if tg_table_name = 'record_submissions' then
-    lines := string_to_array(replace(coalesce(new.notes,''), E'\\n', E'\n'), E'\n');
+    lines := string_to_array(replace(replace(coalesce(new.notes,''),chr(13),''),chr(92)||'n',chr(10)),chr(10));
     label := case when lines[2]='Submission type: Run' then 'Run' else 'Record' end;
     heading := new.level_name || ' · ' || case
       when label='Run' and lines[3] ~ '^Run range: [0-9]+-[0-9]+%$' then replace(substr(lines[3],12),'-','–')
