@@ -1672,6 +1672,101 @@ body::after {left:auto; right:0; transform:rotate(180deg)}
 #levels .first-level span {max-width:360px;line-height:1.6}
 #leaderboard .suggest-first {color:var(--accent);border:1px solid;padding:9px 22px;margin-top:12px;border-radius:3px}
 #leaderboard .suggest-first:hover {color:white;background:#ae2036}
+
+/* Dialogs use the same palette as the list. */
+:root {--wash:#f6f6f7;--veil:rgb(24 22 26 / 40%);--ok:#17693b}
+:root[data-theme=dark] {--wash:#191b20;--veil:rgb(0 0 0 / 65%);--ok:#81dba3}
+:is(#submit,#account,#playerLeaderboard,.level-modal-backdrop,.changelog-backdrop,[class$="-suggest-backdrop"]) {
+  --surface:var(--paper);--surface-light:var(--wash);--background:var(--page);
+  --text:var(--ink);--muted:var(--sub);--border:var(--rule);
+  --gold:var(--accent);--gold-light:var(--accent);--green:var(--ok);--red:var(--accent);
+  color:var(--ink);line-height:1.45;font-size:14px;accent-color:var(--accent);
+}
+body.account-open::before,body.players-open::before,body.record-submit-open #submit,
+body .level-modal-backdrop,body .changelog-backdrop,body [class$="-suggest-backdrop"] {
+  margin:0;background:var(--veil);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+body.record-submit-open #submit {align-items:center;padding:clamp(8px,2vw,24px);overflow:hidden}
+body.account-open #account .section-heading,.player-points-empty::before,.player-points-kicker {display:none}
+body.account-open #account .account-card,body.players-open #playerLeaderboard .player-points-board,
+body.record-submit-open #submit .record-submit-card,body .level-modal,body .changelog-panel,body [class$="-suggest-dialog"] {
+  background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:3px;
+  box-shadow:0 10px 35px #0002;overscroll-behavior:contain;
+}
+body.account-open #account .account-card {width:min(100%,520px);padding:26px;margin:auto}
+#account .account-card h2 {padding-right:44px}
+body.record-submit-open #submit .record-submit-card,body [class$="-suggest-dialog"] {
+  padding:0;scroll-padding-top:80px;max-height:calc(100dvh - clamp(20px,5vw,56px));overflow:auto;
+}
+.record-submit-card .record-submit-header,body [class$="-suggest-header"],body .changelog-top,body .level-modal-top {
+  position:sticky;top:0;z-index:4;align-items:center;gap:12px;
+  padding:15px 24px;margin:0;background:var(--paper);border-bottom:1px solid var(--rule)
+}
+#submit .record-submit-header h2,#account .account-card h2,#playerLeaderboard .board-title,
+[role=dialog] h2,[role=dialog] header h2 {
+  font:700 24px/1.25 Montserrat,"Segoe UI",sans-serif;letter-spacing:-.3px;
+  margin:0;color:var(--ink);text-shadow:none
+}
+:is(#account,#submit,#playerLeaderboard,[role=dialog]) :is(h2,.board-title) span {color:inherit}
+:is(#submit,[role=dialog]) .submit-form {padding:20px 24px 24px;gap:15px;min-width:0}
+:is(#submit,#account,[role=dialog]) .form-group {min-width:0;gap:6px}
+:is(#submit,#account,[role=dialog]) label {color:var(--ink);font-size:13px;font-weight:650;letter-spacing:0}
+:is(#submit,#account,[role=dialog]) :is(.field,option,.rank-input) {
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:3px;
+  min-width:0;min-height:40px;padding:9px 11px;font:inherit;line-height:1.4;box-shadow:none
+}
+:is(#submit,#account,[role=dialog]) textarea.field {min-height:86px}
+:is(#submit,#account,[role=dialog]) .field::placeholder {color:var(--sub);opacity:.85}
+:is(#submit,#account,[role=dialog]) .field:focus {
+  outline:0;border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)
+}
+:is(#submit,#account,#playerLeaderboard,[role=dialog]) :is(small,.account-copy,.profile-help,.pack-level-hint,.captcha-panel p,.player-points-rule,.level-modal-meta,.level-modal-creators,.changelog-empty,.level-modal-empty) {
+  color:var(--sub);font-size:13px;line-height:1.5
+}
+:is(#submit,#account,[role=dialog]) :is(.button,.pack-level-remove) {
+  background:var(--paper);color:var(--ink);box-shadow:none;border:1px solid var(--rule);
+  border-radius:3px;font-size:14px;font-weight:650;min-height:41px;transform:none;text-shadow:none
+}
+:is(#submit,#account,[role=dialog]) .button:hover {background:var(--wash);border-color:var(--accent);color:var(--accent)}
+:is(#submit,#account,[role=dialog]) .button-primary {color:white;background:#ae2036;border-color:#ae2036}
+:is(#submit,#account,[role=dialog]) .button-primary:hover {background:#8c192c;border-color:#8c192c;color:white}
+:is(#submit,#account,#playerLeaderboard,[role=dialog]) button[class$="-close"] {
+  background:transparent;border:none;border-radius:3px;box-shadow:none;transform:none;
+  color:var(--sub);width:36px;height:36px;flex:0 0 36px;font:26px/1 Arial;cursor:pointer;padding:0
+}
+:is(#submit,#account,#playerLeaderboard,[role=dialog]) button[class$="-close"]:hover {color:var(--accent);background:var(--wash)}
+:is(#submit,#account,#playerLeaderboard,[role=dialog]) :is(button,a):focus-visible {outline:2px solid var(--accent);outline-offset:1px}
+:is(#submit,#account,[role=dialog]) :is(.profile-stat,.level-modal-stat,.level-modal-id,.level-modal-record,.captcha-panel,.account-status,.discord-account-panel,.pack-level-row,.changelog-entry,.profile-edit) {
+  background:var(--wash);border-color:var(--rule);border-radius:3px;box-shadow:none;color:var(--ink)
+}
+#submit .recaptcha-panel {grid-template-columns:1fr auto;align-items:center}
+#submit .recaptcha-panel .g-recaptcha {transform:none}
+#playerLeaderboard .player-points-empty {background:var(--paper)}
+#playerLeaderboard .player-board-top {background:var(--paper);padding-right:66px}
+:is(#submit,#account,[role=dialog]) :is(.level-modal-record,.changelog-entry) {padding:12px}
+[role=dialog] .level-modal {scroll-padding-top:110px}
+[data-theme=dark] :is(#submit,#account,[role=dialog]) {color-scheme:dark}
+#playerLeaderboard .player-standing-head,#playerLeaderboard .player-standing:hover {background:var(--wash)}
+#playerLeaderboard .player-standing :is(.rank,.player-points-total) {background:none;border:none;color:var(--ink);padding:0}
+#playerLeaderboard .player-standing .rank.top-three {color:var(--accent)}
+[role=dialog] .level-modal-tab {background:none;color:var(--sub);border:0;border-radius:0}
+[role=dialog] .level-modal-tab:is(.active,:hover) {color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+[role=dialog] :is(.level-modal-rank,.level-modal-points,.level-modal-kicker) {background:none;border:0;color:var(--accent);text-shadow:none}
+[role=dialog] .level-modal-rank {font-size:25px}
+[role=dialog] .level-modal-top {padding-block:12px}
+[role=dialog] .level-modal-tabs {border-color:var(--rule);background:var(--paper);overflow-x:auto}
+:is(#account,#submit,[role=dialog]) .error {color:var(--accent);background:var(--wash)}
+:is(#account,#submit,[role=dialog]) .success {color:var(--ok);background:var(--wash)}
+@media(max-width:680px) {
+  :is(#submit,[role=dialog]) .submit-form {padding:16px;gap:14px}
+  :is(#submit,#account,[role=dialog]) .field {font-size:16px}
+  .record-submit-card .record-submit-header,body [class$="-suggest-header"],body .changelog-top,body .level-modal-top {padding:10px 16px}
+  :is(#submit,[role=dialog]) .form-row,#submit .discord-link-row {grid-template-columns:minmax(0,1fr)}
+  #submit .recaptcha-panel {grid-template-columns:minmax(0,1fr);padding:10px 0;background:none;border-width:1px 0}
+  #submit .recaptcha-panel .g-recaptcha {justify-self:center}
+  #submit .record-submit-header h2,[role=dialog] header h2,#account .account-card h2 {font-size:21px}
+}
+@media(max-width:365px) {#submit .recaptcha-panel .g-recaptcha {zoom:.82}}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2716,6 +2811,7 @@ function openRecordSubmission(levelName = "") {
   const suggestion = document.getElementById("contributeSuggestion");
   if (suggestion) suggestion.hidden = true;
   recordSubmissionCard.hidden = false;
+  recordSubmissionCard.scrollTop = 0;
   document.getElementById("submissionLevel")?.value && (document.getElementById("submissionLevel").value = "");
   const levelSelect = document.getElementById("submissionLevel");
   if (levelSelect && levelName) {
@@ -4168,7 +4264,7 @@ function renderLeaderboard() {
       empty.classList.add("first-level");
       empty.append(document.getElementById("jumpArt").content.cloneNode(true),
         makeElement("h2", "", "Robot Demon List"),
-        makeElement("span", "", "No levels have been approved yet. Suggest the first robot challenge for review."),
+        makeElement("span", "", "No levels have been approved yet."),
         suggest);
     } else {
       empty.append(
