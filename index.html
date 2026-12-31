@@ -2114,6 +2114,9 @@ body.account-open #account .account-card:has(#accountSignedIn:not([hidden])) {
   .idea-actions small {width:100%}
   .idea-actions .button-primary {flex:1}
 }
+.guide-link {color:var(--accent);font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#submissionForm .guide-link {justify-self:start}
+#leaderboard .guide-link {display:inline-block;margin-top:14px}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2200,6 +2203,7 @@ body.account-open #account .account-card:has(#accountSignedIn:not([hidden])) {
           <h2>Submit a Record</h2>
           <p>Choose your level and include a video of your run for review.</p>
           <button class="submit-record" id="sendRecord">Submit record</button>
+          <a class="guide-link" href="guidelines.html" target="_blank" rel="noopener">Submission guidelines ↗</a>
         </section>
       </aside>
     </div>
@@ -2354,6 +2358,7 @@ body.account-open #account .account-card:has(#accountSignedIn:not([hidden])) {
               </select>
             </div>
             <small id="submissionMinimumHint" aria-live="polite"></small>
+            <a class="guide-link" href="guidelines.html" target="_blank" rel="noopener">Submission guidelines ↗</a>
           </div>
           <div class="run-grid run-types">
             <div class="form-group">
@@ -2640,7 +2645,7 @@ body.account-open #account .account-card:has(#accountSignedIn:not([hidden])) {
       </div>
       <div class="form-message" id="levelSuggestionMessage" role="status" aria-live="polite"></div>
       <div class="suggest-actions">
-        <span>All fields are required.</span>
+        <span>All fields are required. <a class="guide-link" href="guidelines.html" target="_blank" rel="noopener">Submission guidelines ↗</a></span>
         <button class="button" type="button" id="cancelLevelSuggestion">Cancel</button>
         <button class="button button-primary" type="submit">Send for review</button>
       </div>
