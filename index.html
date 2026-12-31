@@ -2024,6 +2024,40 @@ body.record-submit-open #submit #recordSubmissionCard {width:min(700px,100%);bor
   #submissionForm #submissionLinkDiscordButton {padding:9px 8px}
 }
 @media(max-width:370px){#submissionForm #rdlRecaptcha {zoom:.82}}
+
+/* Level suggestion */
+#levelSuggestModal .level-suggest-dialog {width:min(650px,100%);border:0;border-top:4px solid var(--accent)}
+#levelSuggestModal .level-suggest-header {padding:12px 22px}
+#levelSuggestTitle {display:flex;align-items:center;gap:12px;outline:none;font-size:22px}
+#levelSuggestTitle svg {color:var(--accent)}
+.placement-preview {display:flex;align-items:center;gap:18px;background:var(--wash);padding:16px 24px;border-bottom:1px solid var(--rule)}
+.placement-cover {position:relative;width:158px;flex-shrink:0;aspect-ratio:16/9;overflow:hidden;border-radius:2px}
+.placement-cover :is(svg,img) {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.placement-copy {min-width:0;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+#levelSuggestModal .placement-copy small {color:var(--accent);text-transform:uppercase;letter-spacing:1.2px;font-size:10px;font-weight:700}
+#previewLevelTitle {display:block;font-size:20px;line-height:1.25;margin:1px 0 4px}
+#levelSuggestionForm {padding:18px 24px 0;gap:14px}
+.suggest-inputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}
+#levelSuggestionForm .form-group {gap:5px;margin:0}
+#levelSuggestionForm .field {min-height:40px;width:100%;font-size:14px}
+.suggest-actions {display:flex;gap:10px;align-items:center;margin:4px -24px 0;padding:15px 24px;border-top:1px solid var(--rule);background:var(--wash)}
+.suggest-actions span {font-size:12px;color:var(--sub);margin-right:auto}
+#levelSuggestionForm .button {width:auto;padding:10px 16px}
+@media(max-width:560px){
+  #levelSuggestModal .level-suggest-header {padding:10px 14px}
+  #levelSuggestTitle {font-size:20px}
+  .placement-preview {padding:12px 14px;gap:12px}
+  .placement-cover {width:35%}
+  #previewLevelTitle {font-size:17px}
+  .placement-copy {font-size:12px}
+  #levelSuggestionForm {padding:14px 14px 0;gap:12px}
+  #levelSuggestionForm .field {font-size:16px;padding:8px}
+  .suggest-inputs {gap:12px 10px}
+  .suggest-inputs .form-group:nth-child(-n+4) {grid-column:1/-1}
+  .suggest-actions {margin:0 -14px;padding:12px 14px;flex-wrap:wrap}
+  .suggest-actions span {width:100%}
+  #levelSuggestionForm .button-primary {flex:1}
+}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2484,49 +2518,66 @@ body.record-submit-open #submit #recordSubmissionCard {width:min(700px,100%);bor
 <div class="level-suggest-backdrop" id="levelSuggestModal" hidden aria-hidden="true">
   <section class="level-suggest-dialog" role="dialog" aria-modal="true" aria-labelledby="levelSuggestTitle">
     <header class="level-suggest-header">
-      <h2 id="levelSuggestTitle">Submit Level</h2>
-      <button class="level-suggest-close" id="closeLevelSuggest" type="button" aria-label="Close Submit Level form">×</button>
+      <h2 id="levelSuggestTitle" tabindex="-1"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 17.5h7m-3.5-3.5v7"/></svg>Suggest a level</h2>
+      <button class="level-suggest-close" id="closeLevelSuggest" type="button" aria-label="Close level suggestion">×</button>
     </header>
-    <form class="submit-form" id="levelSuggestionForm">
-      <div class="form-row">
-        <div class="form-group">
-          <label for="suggestedLevelName">Level name *</label>
-          <input class="field" id="suggestedLevelName" name="level_name" required maxlength="120" autocomplete="off">
-        </div>
-        <div class="form-group">
-          <label for="suggestedLevelAuthor">Author *</label>
-          <input class="field" id="suggestedLevelAuthor" name="author" required maxlength="120" autocomplete="off">
-        </div>
+    <div class="placement-preview" aria-label="Level preview">
+      <div class="placement-cover">
+        <svg viewBox="0 0 160 90" aria-hidden="true">
+          <path fill="#981e32" d="M0 0h160v90H0z"/>
+          <path fill="#b72c42" d="M0 0h40v40H0zM30 33h38v38H30zM89 0h44v42H89zM121 56h39v34h-39z"/>
+          <path fill="#79192a" d="M0 51h23v39H0zM49 0h22v22H49zM116 29h32v32h-32zM75 64h30v26H75z"/>
+          <path fill="#db5866" d="M18 20h15v15H18zM138 7h15v15h-15zM36 67h12v12H36zM110 51h9v9h-9z"/>
+          <rect x="57" y="29" width="46" height="32" fill="#fff" rx="7"/><path d="M76 37v16l13-8z" fill="#ae2036"/>
+        </svg>
       </div>
-      <div class="form-row">
+      <div class="placement-copy">
+        <small>Suggested placement</small>
+        <strong id="previewLevelTitle"></strong>
+        <div>Made by <b id="previewMaker"></b></div>
+        <div>Verified by <b id="previewVerifier"></b></div>
+      </div>
+    </div>
+    <form class="submit-form" id="levelSuggestionForm">
+      <div class="suggest-inputs">
         <div class="form-group">
-          <label for="suggestedLevelVerifier">Verifier *</label>
-          <input class="field" id="suggestedLevelVerifier" name="verifier" required maxlength="120" autocomplete="off">
+          <label for="suggestedLevelName">Level name</label>
+          <input placeholder="Name in Geometry Dash" class="field" id="suggestedLevelName" name="level_name" required maxlength="120" autocomplete="off">
         </div>
         <div class="form-group">
-          <label for="suggestedLevelList">List *</label>
+          <label for="suggestedLevelId">Level ID</label>
+          <input placeholder="e.g. 12345678" class="field" id="suggestedLevelId" name="level_id" inputmode="numeric" pattern="[0-9]+" required maxlength="20">
+        </div>
+        <div class="form-group">
+          <label for="suggestedLevelAuthor">Creator</label>
+          <input placeholder="Creator’s username" class="field" id="suggestedLevelAuthor" name="author" required maxlength="120" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="suggestedLevelVerifier">Verifier</label>
+          <input placeholder="Verifier’s username" class="field" id="suggestedLevelVerifier" name="verifier" required maxlength="120" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="suggestedLevelList">List</label>
           <select class="field" id="suggestedLevelList" name="list" required>
             <option value="Classic" selected>Classic</option>
-            <option value="Platformer List">Platformer List</option>
+            <option value="Platformer List">Platformer</option>
           </select>
         </div>
-      </div>
-      <div class="form-row">
         <div class="form-group">
-          <label for="suggestedLevelPosition">Desired Position (#) *</label>
-          <input class="field" id="suggestedLevelPosition" name="desired_position" type="number" min="1" step="1" required>
-        </div>
-        <div class="form-group">
-          <label for="suggestedLevelId">Level ID *</label>
-          <input class="field" id="suggestedLevelId" name="level_id" inputmode="numeric" pattern="[0-9]+" required maxlength="20">
+          <label for="suggestedLevelPosition">Suggested rank</label>
+          <input placeholder="e.g. 25" class="field" id="suggestedLevelPosition" name="desired_position" type="number" min="1" step="1" required>
         </div>
       </div>
       <div class="form-group">
-        <label for="suggestedLevelYoutube">YouTube link *</label>
-        <input class="field" id="suggestedLevelYoutube" name="youtube_link" type="url" placeholder="https://www.youtube.com/watch?v=..." required>
+        <label for="suggestedLevelYoutube">YouTube verification video</label>
+        <input placeholder="https://youtu.be/…" class="field" id="suggestedLevelYoutube" name="youtube_link" type="url" required>
       </div>
       <div class="form-message" id="levelSuggestionMessage" role="status" aria-live="polite"></div>
-      <button class="button button-primary" type="submit">Submit Level</button>
+      <div class="suggest-actions">
+        <span>All fields are required.</span>
+        <button class="button" type="button" id="cancelLevelSuggestion">Cancel</button>
+        <button class="button button-primary" type="submit">Send for review</button>
+      </div>
     </form>
   </section>
 </div>
@@ -2843,6 +2894,30 @@ const levelSuggestModal = document.getElementById("levelSuggestModal");
 const levelSuggestionForm = document.getElementById("levelSuggestionForm");
 const levelSuggestionMessage = document.getElementById("levelSuggestionMessage");
 
+function updatePlacementPreview() {
+  const values = levelSuggestionForm.elements;
+  const rank = values.desired_position.value;
+  const position = rank && values.desired_position.validity.valid ? "#" + rank + " – " : "";
+  document.getElementById("previewLevelTitle").textContent = position + (values.level_name.value.trim() || "Level name");
+  document.getElementById("previewMaker").textContent = values.author.value.trim() || "Creator";
+  document.getElementById("previewVerifier").textContent = values.verifier.value.trim() || "Verifier";
+  const cover = levelSuggestModal.querySelector(".placement-cover");
+  const id = getYouTubeVideoId(values.youtube_link.value.trim());
+  if (cover.dataset.video === id) return;
+  cover.dataset.video = id;
+  cover.querySelector("img")?.remove();
+  if (!id) return;
+  const img = document.createElement("img");
+  img.alt = "Verification video thumbnail";
+  img.referrerPolicy = "no-referrer";
+  img.onerror = () => img.remove();
+  img.onload = () => { if (img.naturalWidth <= 120) img.remove(); };
+  img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  cover.append(img);
+}
+levelSuggestionForm.addEventListener("input", updatePlacementPreview);
+levelSuggestionForm.addEventListener("reset", () => queueMicrotask(updatePlacementPreview));
+document.getElementById("cancelLevelSuggestion").onclick = closeLevelSuggestion;
 function openLevelSuggestion() {
   if (!levelSuggestModal) return;
   if (contributeDropdown) contributeDropdown.hidden = true;
@@ -2853,7 +2928,9 @@ function openLevelSuggestion() {
   levelSuggestModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
   levelSuggestionMessage?.classList.remove("visible", "success", "error", "info");
-  setTimeout(() => document.getElementById("suggestedLevelName")?.focus(), 0);
+  updatePlacementPreview();
+  levelSuggestModal.querySelector("section").scrollTop = 0;
+  document.getElementById("levelSuggestTitle").focus({preventScroll:true});
 }
 
 function closeLevelSuggestion() {
