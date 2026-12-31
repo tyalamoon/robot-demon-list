@@ -2123,6 +2123,31 @@ body.account-open #account .account-card:has(#accountSignedIn:not([hidden])) {
 @media(max-width:600px){
   #submissionForm .run-proof:has(#runRange:not([hidden])) {grid-template-columns:minmax(0,1fr)}
 }
+body:has(.review-dialog[open]) {overflow:hidden}
+dialog.review-dialog {width:min(590px,94vw);max-height:88dvh;margin:auto;padding:0;background:var(--paper);color:var(--ink);border:0;border-top:4px solid var(--accent);box-shadow:0 12px 56px #0003;font:inherit;overflow-wrap:anywhere;overscroll-behavior:contain}
+.review-dialog::backdrop {background:var(--veil);backdrop-filter:blur(3px)}
+.review-dialog :is(header,footer,.history-tools),.history-entry>div {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.review-dialog :is(header,footer,.history-tools,.history-entry,.reason-body),#historyRows>p {padding:14px 20px;margin:0}
+.review-dialog header {position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--rule)}
+.review-dialog h2 {margin:0;font-size:21px}
+.review-dialog footer,.review-dialog .history-tools {background:var(--wash);font-size:13px;color:var(--sub)}
+.review-dialog footer {justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--rule)}
+.review-dialog button,#accountSignedIn #openHistory {border:1px solid var(--rule);padding:9px 13px;background:var(--paper);font-family:inherit;font-weight:650;font-size:13px;color:var(--ink);cursor:pointer}
+.review-dialog button[hidden] {display:none!important}
+.review-dialog header button {font-size:21px;border:none;padding:2px 8px}
+.review-dialog button:hover,#accountSignedIn #openHistory:hover {color:var(--accent);border-color:var(--accent)}
+#accountSignedIn #openHistory {width:100%;border:0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;padding:15px var(--pad);font-size:15px}
+.history-entry + .history-entry {border-top:1px dashed var(--rule)}
+.history-entry small,.reason-body small,#historyRows>p {font-size:13px;color:var(--sub)}
+.history-entry b {font-size:13px;color:var(--sub);text-transform:capitalize}
+.history-entry [data-state=approved] {color:var(--ok)}
+.history-entry [data-state=rejected],#rejectError {color:var(--accent)}
+.history-entry p {font-size:14px;margin:8px 0 0;padding:8px 12px;background:var(--wash);border-left:3px solid var(--accent);white-space:pre-wrap}
+.reason-body {display:grid;gap:9px;font-size:14px}
+.reason-body label {margin-top:8px;font-weight:650}
+#reviewReason {width:100%;font:inherit;background:var(--paper);color:var(--ink);padding:10px;border:1px solid var(--rule);resize:vertical}
+#confirmReject {background:#ae2036;color:white;border-color:#ae2036}
+.review-dialog button:disabled {opacity:.55;cursor:wait}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2207,7 +2232,7 @@ body.account-open #account .account-card:has(#accountSignedIn:not([hidden])) {
         </section>
         <section class="panel">
           <h2>Submit a Record</h2>
-          <p>Choose your level and include a video of your run for review.</p>
+          <p>Include a video of your run. Sign in before submitting to track the review in User Area → My submissions.</p>
           <button class="submit-record" id="sendRecord">Submit record</button>
           <a class="guide-link" href="guidelines.html" target="_blank" rel="noopener">Submission guidelines ↗</a>
         </section>
@@ -2309,6 +2334,7 @@ body.account-open #account .account-card:has(#accountSignedIn:not([hidden])) {
           <button class="button button-primary" id="linkDiscordAccountButton" type="button">Link Discord</button>
           <button class="button" id="unlinkDiscordAccountButton" type="button" hidden>Unlink Discord</button>
         </div>
+        <button type="button" id="openHistory">My submissions <span aria-hidden="true">→</span></button>
         <div class="user-actions">
           <button class="button" id="signOutButton" type="button">Log out</button>
           <button class="button button-primary" id="accountViewProfile" type="button">View profile</button>
@@ -2787,6 +2813,25 @@ body.account-open #account .account-card:has(#accountSignedIn:not([hidden])) {
   </section>
 </div>
 
+<dialog id="myHistory" class="review-dialog" aria-labelledby="historyTitle">
+  <header><h2 id="historyTitle">My submissions</h2><button type="button" aria-label="Close history" data-dismiss>×</button></header>
+  <div class="history-tools"><span>Only new submissions made while signed in appear here.</span><button type="button" id="reloadHistory">Refresh</button></div>
+  <div id="historyRows" aria-live="polite"></div>
+  <footer><button id="olderHistory" type="button" hidden>Show more</button><button type="button" data-dismiss>Back to account</button></footer>
+</dialog>
+<dialog id="rejectDialog" class="review-dialog" aria-labelledby="rejectTitle">
+  <header><h2 id="rejectTitle">Reject submission</h2><button type="button" aria-label="Cancel rejection" data-dismiss>×</button></header>
+  <form id="rejectForm">
+    <div class="reason-body">
+      <strong id="rejectTarget"></strong>
+      <label for="reviewReason">Reason for rejection</label>
+      <textarea id="reviewReason" required maxlength="500" rows="4" placeholder="Explain what needs to change before resubmitting." aria-describedby="reasonHelp"></textarea>
+      <small id="reasonHelp">The player will see this in My submissions if they submitted while signed in. Guest and older submissions have no linked history.</small>
+      <div role="alert" id="rejectError"></div>
+    </div>
+    <footer><button type="button" data-dismiss>Cancel</button><button id="confirmReject" type="submit">Reject submission</button></footer>
+  </form>
+</dialog>
 <script>
 "use strict";
 
@@ -2814,7 +2859,7 @@ async function sendRdlContribution(type, payload, messageElement, formElement, c
     });
     if (error) throw error;
     if (messageElement) {
-      messageElement.textContent = "Sent successfully! Your contribution has been delivered to the RDL submissions inbox for review.";
+      messageElement.textContent = "Sent for review!" + (currentAuthUser ? " Track it in User Area → My submissions." : " Guest submissions have no account history.");
       messageElement.className = "form-message visible success";
     }
     formElement?.reset();
@@ -3740,7 +3785,112 @@ function renderDiscordLinkState(session) {
   }
 }
 
+const tracker = (() => {
+  const get = id => document.getElementById(id);
+  const dialog = get("myHistory"), rows = get("historyRows"), more = get("olderHistory");
+  const reject = get("rejectDialog"), reason = get("reviewReason"), errorBox = get("rejectError");
+  let version = 0, target = null;
+  document.querySelectorAll(".review-dialog [data-dismiss]").forEach(b => {
+    b.onclick = () => b.closest("dialog").close();
+  });
+  function clear() {
+    version++;
+    rows.replaceChildren();
+    more.hidden = true;
+  }
+  dialog.onclose = () => { if (!dialog.open) clear(); };
+  async function load(append = false) {
+    if (!currentAuthUser?.id) return;
+    if (!append) clear();
+    const request = ++version;
+    const offset = rows.querySelectorAll("article").length;
+    rows.querySelector(":scope > p")?.remove();
+    const message = makeElement("p","","Loading submissions…");
+    rows.append(message);
+    more.hidden = true;
+    try {
+      const {data,error} = await rdlSupabase.rpc("rdl_my_submissions",{p_offset:offset});
+      if (request !== version || !dialog.open) return;
+      if (error) throw error;
+      if (!data.length && !offset) {
+        message.textContent = "No submissions yet. New records, runs, levels and ideas will appear here.";
+        return;
+      }
+      message.remove();
+      for (const item of data.slice(0,20)) {
+        const row = makeElement("article","history-entry");
+        const heading = makeElement("div");
+        const state = makeElement("b","",item.status);
+        state.dataset.state = item.status;
+        heading.append(makeElement("strong","",item.title),state);
+        row.append(heading,makeElement("small","",item.kind+" · "+new Date(item.submitted_at).toLocaleString()));
+        if (item.status === "rejected" && item.reason) row.append(makeElement("p","","Reason: "+item.reason));
+        rows.append(row);
+      }
+      more.hidden = data.length <= 20;
+    } catch {
+      if (request !== version) return;
+      message.textContent = "Couldn’t load your submissions. Try refreshing.";
+      more.hidden = !offset;
+    }
+  }
+  get("openHistory").onclick = () => {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    load();
+  };
+  get("reloadHistory").onclick = () => load();
+  more.onclick = () => load(true);
+  function promptRejection(source,id,title) {
+    if (!isRdlOwner || get("confirmReject").disabled) return;
+    target = {p_source:source,p_id:String(id)};
+    get("rejectTarget").textContent = title;
+    errorBox.textContent = "";
+    get("rejectForm").reset();
+    reject.showModal();
+    reason.focus();
+  }
+  reject.oncancel = event => { if (get("confirmReject").disabled) event.preventDefault(); };
+  get("rejectForm").onsubmit = async event => {
+    event.preventDefault();
+    if (!target || !isRdlOwner || get("confirmReject").disabled) return;
+    const text = reason.value.trim();
+    if (!text) {
+      errorBox.textContent = "Enter a reason before rejecting.";
+      reason.focus();
+      return;
+    }
+    const original = target;
+    errorBox.textContent = "";
+    const controls = reject.querySelectorAll("button,textarea");
+    controls.forEach(el => el.disabled = true);
+    try {
+      const {data,error} = await rdlSupabase.rpc("rdl_reject_submission",{...original,p_reason:text});
+      if (error) throw error;
+      if (target !== original) return;
+      reject.close();
+      await loadPendingSubmissions();
+      if (target === original) setAdminStatus(data ? "Rejected. The player can see your reason in My submissions." : "Rejected. Reason saved without a linked account.");
+    } catch (error) {
+      errorBox.textContent = error?.message?.includes("no longer pending")
+        ? "Already reviewed. Close this window and refresh the queue."
+        : "Couldn’t confirm the rejection. Refresh the queue before retrying.";
+    } finally {
+      controls.forEach(el => el.disabled = false);
+    }
+  };
+  return {promptRejection, reset() {
+    dialog.close();
+    clear();
+    reject.close();
+    target = null;
+    reason.value = "";
+    get("rejectTarget").textContent = "";
+  }};
+})();
+
 function renderAuthSession(session) {
+  if (currentAuthUser?.id !== session?.user?.id) tracker.reset();
   const user = session?.user || null;
   accountSignedOut.hidden = Boolean(user);
   accountSignedIn.hidden = !user;
@@ -4102,7 +4252,7 @@ async function loadPendingSubmissions() {
       approveButton.addEventListener("click", () => moderateSubmission(record.id, "approved"));
       const rejectButton = makeElement("button", "button admin-reject", "Reject");
       rejectButton.type = "button";
-      rejectButton.addEventListener("click", () => moderateSubmission(record.id, "rejected"));
+      rejectButton.addEventListener("click", () => tracker.promptRejection("record_submissions",record.id,record.level_name+" · "+progressLabel(record)+" · "+record.player_name));
       const deleteButton = makeElement("button", "button admin-delete-level", "Delete permanently");
       deleteButton.type = "button";
       deleteButton.addEventListener("click", () => deleteLevel(record.id, record.level_name));
@@ -4148,7 +4298,7 @@ async function loadPendingSubmissions() {
       approveButton.addEventListener("click", () => moderateContribution(contribution, "approved"));
       const rejectButton = makeElement("button", "button admin-reject", "Reject");
       rejectButton.type = "button";
-      rejectButton.addEventListener("click", () => moderateContribution(contribution, "rejected"));
+      rejectButton.addEventListener("click", () => tracker.promptRejection("rdl_contributions",contribution.id,titleKey ? String(payload[titleKey]) : label));
       actions.append(approveButton, rejectButton);
       card.appendChild(actions);
       pendingList.appendChild(card);
@@ -4166,6 +4316,7 @@ async function loadPendingSubmissions() {
 }
 
 async function moderateContribution(contribution, status) {
+  if (status !== "approved") return;
   if (!isRdlOwner) {
     setAdminStatus("Only the RDL owner can review contributions.");
     return;
@@ -4215,6 +4366,7 @@ async function moderateContribution(contribution, status) {
 }
 
 async function moderateSubmission(recordId, newStatus) {
+  if (newStatus !== "approved") return;
   if (!isRdlOwner) {
     setAdminStatus("You don't have permission to moderate records.");
     return;
@@ -5373,7 +5525,7 @@ submissionForm.addEventListener("submit", async event => {
     document.getElementById("usedCbf").value = "No";
     populateSubmissionLevels("");
     showFormMessage(
-      isRun ? "Run submitted for review." : "Record submitted successfully! It is now pending review and will only appear on the leaderboard if approved.",
+      (isRun ? "Run" : "Record") + " submitted for review." + (currentAuthUser ? " Track it in User Area → My submissions." : " Guest submissions have no account history."),
       "success"
     );
     if (window.grecaptcha?.reset) window.grecaptcha.reset();
