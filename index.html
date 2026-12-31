@@ -1597,13 +1597,11 @@ body::after {left:auto; right:0; transform:rotate(180deg)}
 .site-header .contribute-dropdown-option::before {display:none}
 .site-header .contribute-dropdown-option:hover {background:var(--page);color:var(--accent);transform:none}
 .site-header :focus-visible,#leaderboard :focus-visible {outline:2px solid var(--accent);outline-offset:2px}
-.list-tools,.entry,.panel,#levels .empty {background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow);border-radius:3px}
+.entry,.panel,#levels .empty {background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow);border-radius:3px}
 #leaderboard {scroll-margin-top:115px}
-.list-tools {margin:0 0 26px;border-top:0;padding:0 14px;gap:8px}
-#leaderboard .list-tools button {padding:0 24px;height:55px;box-shadow:inset 0 -3px transparent}
-#leaderboard .list-tools button:is(:hover,[aria-pressed=true]) {color:var(--accent);box-shadow:inset 0 -3px}
-.find {margin-left:auto;gap:8px;padding:7px 10px;background:var(--page);border:1px solid var(--rule);border-radius:4px;color:var(--sub)}
-.find input {width:210px;min-width:0;background:none;color:var(--ink);border:none;font:inherit;font-size:13px}
+.list-tools {margin:20px 0}
+.find {width:100%;gap:8px;padding:11px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;color:var(--sub)}
+.find input {width:100%;min-width:0;background:none;color:var(--ink);border:none;font:inherit;font-size:13px}
 .find input::placeholder {color:var(--sub)}
 .find:focus-within {border-color:var(--accent)}
 #leaderboard .find input {outline:none}
@@ -1644,15 +1642,13 @@ body::after {left:auto; right:0; transform:rotate(180deg)}
   .nav-inner .main-nav {order:3;width:100%;justify-content:space-between;gap:4px;position:relative}
   .main-nav .contribute-menu-wrap {position:static}
   .site-header #contributeDropdown {left:12%;right:auto}
-  #leaderboard .list-tools button {padding:0 10px}
 }
 @media(max-width:620px){
   .main-nav a,.main-nav .nav-submit {font-size:clamp(10px,2.85vw,13px);gap:3px}
   .profile-nav-icon {display:none}
   .nav-inner .brand {font-size:clamp(15px,4.7vw,20px)}
   .main-nav {flex-wrap:wrap}
-  .list-tools {flex-wrap:wrap;padding:0 10px 10px;gap:8px;margin-bottom:15px}
-  #leaderboard .list-tools button {height:42px;padding:0;flex:1;font-size:13px}
+  .list-tools {margin:15px 0}
   .find,.find input {width:100%}
   .find input {font-size:16px}
   .entry {gap:11px;padding:10px}
@@ -1720,10 +1716,7 @@ body::after {left:auto; right:0; transform:rotate(180deg)}
 </template>
 <main id="home">
   <section class="section" id="leaderboard">
-    <div class="list-tools" role="group" aria-label="Filter levels">
-      <button data-category="All" aria-pressed="true">All Levels</button>
-      <button data-category="Classic" aria-pressed="false">Classic</button>
-      <button data-category="Platformer" aria-pressed="false">Platformer</button>
+    <div class="list-tools" role="search" aria-label="Levels and players">
       <label class="find"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
         <input id="search" type="search" placeholder="Search levels or players" aria-label="Search levels or players" maxlength="150">
       </label>
@@ -4099,14 +4092,6 @@ themeButton.addEventListener("click", () => {
 });
 document.getElementById("showPlayers").onclick = () => playersNavLink.click();
 document.getElementById("sendRecord").onclick = () => openRecordSubmission();
-let category = "All";
-const filters = document.querySelectorAll("[data-category]");
-filters.forEach(filter => filter.addEventListener("click", () => {
-  category = filter.dataset.category;
-  filters.forEach(item => item.setAttribute("aria-pressed", String(item === filter)));
-  renderLeaderboard();
-}));
-
 function levelCategory(record) {
   return /(?:^|[|:\n])\s*list\s*[:=]\s*platformer\b/i.test(record.notes || "") ? "Platformer" : "Classic";
 }
@@ -4123,7 +4108,6 @@ function renderLeaderboard() {
   const matchedLevels = new Set(records.filter(r => query && String(r.player_name || "").toLowerCase().includes(query))
     .map(r => String(r.level_name || "").trim().toLocaleLowerCase()));
   const filteredRecords = records.filter(record => {
-    if (category !== "All" && levelCategory(record) !== category) return false;
     const levelKey = String(record.level_name || "").trim().toLocaleLowerCase();
     // Keep one public card for a catalogued level. Its detail panel groups any
     // real player records, so the level does not appear twice after first clears.
@@ -4150,7 +4134,7 @@ function renderLeaderboard() {
     } else {
       empty.append(
         makeElement("strong", "", "No matching records"),
-        makeElement("span", "", "Try another category, player or level.")
+        makeElement("span", "", "Try another player or level name.")
       );
     }
 
