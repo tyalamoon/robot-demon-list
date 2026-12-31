@@ -1927,6 +1927,56 @@ body.record-submit-open #submit .record-submit-card,body [class$="-suggest-dialo
   .history-footer {padding:9px 16px}
   .history-blank span {max-width:250px}
 }
+
+/* Player leaderboard */
+body.players-open #playerLeaderboard .player-points-board {
+  width:min(660px,100%);display:flex;flex-direction:column;max-height:min(86dvh,740px);
+  border:0;border-top:4px solid var(--accent);overflow:hidden
+}
+body.players-open #playerProfileBackdrop {z-index:1400}
+#playerLeaderboard [hidden] {display:none!important}
+.standings-header {display:flex;align-items:center;gap:12px;padding:20px 60px 20px 24px;color:var(--accent);border-bottom:1px solid var(--rule)}
+#playerLeaderboard #standingsTitle {margin:0;color:var(--ink);font-size:22px;letter-spacing:-.4px;line-height:1.25}
+#playerLeaderboard #closePlayerLeaderboard {top:15px;right:16px}
+#playerPoints {overflow:auto;min-height:0;overscroll-behavior:contain}
+#playerLeaderboard .player-points-empty {padding:30px 18px 34px;gap:7px;min-height:0}
+#playerLeaderboard .player-points-empty svg {margin-bottom:10px}
+#playerLeaderboard .player-points-empty strong {color:var(--ink);font-size:18px;font-weight:700}
+#playerLeaderboard .player-points-empty span {font-size:14px}
+#playerLeaderboard .player-points-empty button {margin-top:12px;min-height:40px;width:auto;padding:10px 20px;background:#ae2036;color:#fff;box-shadow:none;border:0;border-radius:3px;font-weight:650;transform:none}
+#playerLeaderboard .player-points-empty button:hover {background:#8c192c}
+#standingTools,.standings-find {display:flex;align-items:center;gap:10px}
+#standingTools {justify-content:space-between;padding:15px 24px;color:var(--sub);font-size:13px}
+.standings-find {padding:9px 12px;border:1px solid var(--rule);border-radius:3px;width:min(64%,300px)}
+.standings-find:focus-within {border-color:var(--accent)}
+#playerSearch {background:none;outline:none;border:none;color:var(--ink);font:inherit;width:100%;min-width:0}
+#playerSearch::placeholder {color:var(--sub)}
+#playerLeaderboard .player-standing {grid-template-columns:48px minmax(0,1fr) 108px;gap:16px;padding:13px 24px}
+#playerLeaderboard .player-standing > :first-child {justify-self:center}
+#playerLeaderboard .player-standing-head {font-size:11px;letter-spacing:1px;font-weight:700;padding-block:10px;border-block:1px solid var(--rule)}
+#playerLeaderboard .player-standing-name {font-size:15px;font-weight:700;color:var(--ink)}
+#playerLeaderboard .creator {font-size:12px;margin:3px 0 0;color:var(--sub)}
+#playerLeaderboard .player-points-total {font-weight:700;font-variant-numeric:tabular-nums}
+#playerPoints .player-standing .rank {color:var(--sub);font-weight:650;font-size:13px}
+#playerPoints .player-standing .rank.top-three {background:#ffedbb;color:#795009;border-radius:50%;font-weight:750;width:34px;height:34px}
+#playerPoints .player-standing:nth-child(2) .rank {background:#e5e9f1;color:#424d5e}
+#playerPoints .player-standing:nth-child(3) .rank {background:#f6decb;color:#874216}
+#playerPoints .player-standing:hover .player-standing-name {color:var(--accent)}
+.standing-note,#standingMissing {padding:14px 24px;color:var(--sub);font-size:12px;line-height:1.55;text-align:center;border-top:1px solid var(--rule)}
+#standingMissing {border:0;font-size:14px}
+@media(max-height:500px) {body.players-open #playerLeaderboard .player-points-board {overflow:auto} #playerPoints {overflow:visible}}
+@media(max-width:540px){
+  .standings-header {padding:16px 48px 16px 14px;gap:8px}
+  #playerLeaderboard #standingsTitle {font-size:18px}
+  #playerLeaderboard #closePlayerLeaderboard {top:11px;right:8px}
+  #standingTools {padding:12px 14px}
+  #playerSearch {font-size:16px}
+  #playerLeaderboard .player-standing {padding:11px 12px;gap:9px;grid-template-columns:36px minmax(0,1fr) 86px}
+  #playerLeaderboard .player-standing-name {font-size:14px}
+  #playerLeaderboard .discord-verified {margin:4px 0}
+  #playerLeaderboard .player-standing-head {font-size:10px}
+  .standing-note {padding:12px 16px}
+}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2021,22 +2071,44 @@ body.record-submit-open #submit .record-submit-card,body [class$="-suggest-dialo
     </div>
   </section>
 
-  <section class="section" id="playerLeaderboard">
+  <section class="section" id="playerLeaderboard" role="dialog" aria-modal="true" aria-labelledby="standingsTitle">
     <div class="board player-points-board">
       <button class="player-leaderboard-close" id="closePlayerLeaderboard" type="button" aria-label="Close leaderboard" title="Close leaderboard">×</button>
-      <div class="board-top player-board-top">
-        <div class="player-points-heading">
-          <span class="player-points-kicker">PLAYER RANKINGS</span>
-          <div class="board-title">Player <span>Points</span></div>
-          <p class="player-points-rule">Players earn points for their approved levels based on each level’s position on the list. A player’s total is the sum of the points earned across all their approved levels.</p>
-        </div>
+      <header class="standings-header">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2v2a5 5 0 0 0 5 5M18 5h4v2a5 5 0 0 1-5 5M12 15v5m-5 1h10"/></svg>
+        <h2 id="standingsTitle">Player Leaderboard</h2>
+      </header>
+      <div id="standingTools" hidden>
+        <label class="standings-find">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
+          <input type="search" id="playerSearch" placeholder="Find a player" aria-label="Find a player" maxlength="100">
+        </label>
+        <span id="standingCount"></span>
       </div>
-      <div class="player-standing player-standing-head" aria-hidden="true">
+      <template id="noStandings">
+        <div class="player-points-empty">
+          <svg aria-hidden="true" width="172" height="90" viewBox="0 0 172 90">
+            <path fill="currentColor" opacity=".14" d="M8 80h156v3H8zM23 66h10v10H23zM139 66h10v10h-10zM15 48h6v6h-6zM151 48h6v6h-6z"/>
+            <path fill="#8d1c30" fill-rule="evenodd" d="M46 15h80v19h-6v8h-12v5H64v-5H52v-8h-6zm6 6v10h6v5h56v-5h6V21z"/>
+            <path fill="#c32c44" d="M61 9h50v31h-6v8h-8v6h-6v12H81V54h-6v-6h-8v-8h-6z"/>
+            <path fill="#e45364" d="M61 9h50v5H61zm5 9h5v17h-5z"/>
+            <path fill="#fff" d="M86 17l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/>
+            <path fill="currentColor" d="M70 64h32v6h5v10H65V70h5z"/>
+            <path fill="var(--accent)" d="M27 21h5v6h6v5h-6v6h-5v-6h-6v-5h6zm112 0h5v6h6v5h-6v6h-5v-6h-6v-5h6zM37 50h6v6h-6zm92 0h6v6h-6z"/>
+          </svg>
+          <strong>No approved records yet</strong>
+          <span>Submit a run to earn your first points.</span>
+          <button type="button" class="button button-primary">Submit a record</button>
+        </div>
+      </template>
+      <div id="standingColumns" class="player-standing player-standing-head" hidden aria-hidden="true">
         <span>Rank</span><span>Player</span><span class="player-points-total">Points</span>
       </div>
+      <p id="standingMissing" hidden>No matching players. Try a different name.</p>
       <div id="playerPoints" aria-live="polite">
         <div class="empty"><strong>Loading player leaderboard...</strong></div>
       </div>
+      <div class="standing-note" hidden>Higher-ranked levels are worth more points. Select a player to see their records.</div>
     </div>
   </section>
 
@@ -3123,6 +3195,13 @@ document.getElementById("closePlayerLeaderboard")?.addEventListener("click", () 
   document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && document.body.classList.contains("players-open") &&
+      !document.getElementById("playerProfileBackdrop").classList.contains("open") &&
+      !(event.target === playerSearch && playerSearch.value)) {
+    document.getElementById("closePlayerLeaderboard").click();
+  }
+});
 playersNavLink?.addEventListener("click", (event) => {
   event.preventDefault();
   const wasOpen = document.body.classList.contains("players-open");
@@ -3130,7 +3209,9 @@ playersNavLink?.addEventListener("click", (event) => {
   document.body.classList.toggle("players-open", !wasOpen);
   document.body.style.overflow = wasOpen ? "" : "hidden";
   if (!wasOpen) {
-    document.getElementById("playerLeaderboard")?.scrollTo({ top: 0, behavior: "instant" });
+    playerSearch.value = "";
+    filterStandings();
+    document.getElementById("closePlayerLeaderboard").focus();
   } else {
     document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -4183,7 +4264,7 @@ function openPlayerProfile(player, rank) {
 
 function closePlayerProfile() {
   playerProfileBackdrop.classList.remove("open");
-  document.body.style.overflow = "";
+  document.body.style.overflow = document.body.classList.contains("players-open") ? "hidden" : "";
 }
 
 document.getElementById("playerProfileClose").addEventListener("click", closePlayerProfile);
@@ -4194,6 +4275,28 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && playerProfileBackdrop.classList.contains("open")) closePlayerProfile();
 });
 
+const playerSearch = document.getElementById("playerSearch");
+const standingTools = document.getElementById("standingTools");
+const standingColumns = document.getElementById("standingColumns");
+const standingMissing = document.getElementById("standingMissing");
+const standingNote = document.querySelector("#playerLeaderboard .standing-note");
+
+function filterStandings() {
+  const query = playerSearch.value.trim().toLocaleLowerCase();
+  const rows = playerPointsElement.querySelectorAll(".player-standing");
+  let shown = 0;
+  for (const row of rows) {
+    row.hidden = !row.dataset.player.includes(query);
+    if (!row.hidden) shown++;
+  }
+  document.getElementById("standingCount").textContent = query
+    ? shown + " of " + rows.length : rows.length + (rows.length === 1 ? " player" : " players");
+  standingMissing.hidden = !rows.length || shown > 0;
+  standingColumns.hidden = !shown;
+  playerPointsElement.scrollTop = 0;
+}
+playerSearch.addEventListener("input", filterStandings);
+
 function renderPlayerPointsLeaderboard() {
   const preview = document.getElementById("standingsPreview");
   preview.replaceChildren();
@@ -4201,13 +4304,12 @@ function renderPlayerPointsLeaderboard() {
   if (!playerPointsElement) return;
   playerPointsElement.replaceChildren();
 
+  standingTools.hidden = standingNote.hidden = records.length === 0;
   if (records.length === 0) {
-    const empty = makeElement("div", "player-points-empty");
-    empty.append(
-      makeElement("strong", "", "No approved records yet"),
-      makeElement("span", "", "Player points will appear after records are approved.")
-    );
-    playerPointsElement.appendChild(empty);
+    standingColumns.hidden = standingMissing.hidden = true;
+    const empty = document.getElementById("noStandings").content.cloneNode(true);
+    empty.querySelector("button").onclick = () => openRecordSubmission();
+    playerPointsElement.append(empty);
     return;
   }
 
@@ -4258,6 +4360,7 @@ function renderPlayerPointsLeaderboard() {
     const info = makeElement("div", "player-standing-info");
     const nameLine = makeElement("div", "player-standing-name", player.name);
     const normalizedName = player.name.trim().toLocaleLowerCase();
+    row.dataset.player = normalizedName;
     const verifiedProfile = verifiedDiscordProfiles.find(profile =>
       [profile.discord_username, profile.discord_global_name]
         .some(value => String(value || "").trim().toLocaleLowerCase() === normalizedName)
@@ -4280,6 +4383,7 @@ function renderPlayerPointsLeaderboard() {
     row.append(rank, info, points);
     playerPointsElement.appendChild(row);
   });
+  filterStandings();
 }
 
 
