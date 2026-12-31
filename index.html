@@ -1621,7 +1621,7 @@ body::after {left:auto; right:0; transform:rotate(180deg)}
 .entry h2,.panel h2 {margin:0;font-size:24px;line-height:1.24;letter-spacing:-.2px;font-weight:700}
 .entry-author {margin:5px 0 3px;font-size:16px;font-weight:650}
 .entry-meta,.panel p,#levels .empty span {color:var(--sub);font-size:13px}
-.owner-tools {width:100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.owner-tools {width:100%;border-top:1px solid var(--rule);padding-top:10px;cursor:default}
 .owner-tools:empty {display:none}
 .panel {padding:22px;text-align:center}
 .panel h2 {font-size:24px;color:var(--nav);margin-top:9px;padding-bottom:15px;border-bottom:1px solid var(--rule)}
@@ -1767,6 +1767,87 @@ body.record-submit-open #submit .record-submit-card,body [class$="-suggest-dialo
   #submit .record-submit-header h2,[role=dialog] header h2,#account .account-card h2 {font-size:21px}
 }
 @media(max-width:365px) {#submit .recaptcha-panel .g-recaptcha {zoom:.82}}
+
+/* Placement credits and owner controls */
+.entry h2 {margin-bottom:6px}
+.credit-line {color:var(--ink);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.credit-line strong {font-weight:700}
+.entry-meta {margin-top:5px;font-variant-numeric:tabular-nums}
+#adminPanel {margin:20px 0 24px;color:var(--ink);font-size:14px;line-height:1.45}
+#adminPanel[hidden],.review-item[hidden] {display:none}
+#reviewDesk {background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow)}
+#reviewDesk > summary {display:flex;gap:14px;align-items:center;cursor:pointer;padding:18px 22px;font-size:21px;font-weight:700}
+#reviewDesk > summary::after {content:"";width:9px;height:9px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 3px 0 auto}
+#reviewDesk[open] > summary::after {transform:rotate(225deg);margin-top:5px}
+#reviewCount {color:var(--accent);font-size:13px;font-weight:650}
+.queue-tools,#reviewFilters,.review-item,.review-type,.owner-tools .rank-controls {display:flex;align-items:center}
+.queue-tools {gap:12px;padding:0 22px 14px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+#reviewFilters {margin-right:auto;gap:5px}
+#reviewFilters span {font-size:12px;font-weight:500;margin-left:4px}
+#adminPanel button,#adminPanel input,.owner-tools .button,.owner-tools .rank-input {
+  font:inherit;font-size:13px;font-weight:650;min-height:37px;width:auto;
+  padding:8px 13px;border:1px solid var(--rule);border-radius:3px;background:var(--paper);
+  color:var(--ink);box-shadow:none;transform:none;cursor:pointer
+}
+#adminPanel input,.owner-tools .rank-input {font-weight:450;cursor:text;min-width:0}
+#adminPanel input::placeholder,.owner-tools input::placeholder {color:var(--sub)}
+#adminPanel #reviewFilters button {border-color:transparent;padding-inline:10px}
+#adminPanel #reviewFilters button[aria-pressed=true] {background:var(--wash);box-shadow:inset 0 -2px var(--accent);color:var(--accent)}
+#adminPanel button:hover,.owner-tools .button:hover {color:var(--accent);border-color:var(--accent);background:var(--wash)}
+#adminPanel :focus-visible,.owner-tools :focus-visible {outline:2px solid var(--accent);outline-offset:1px}
+#adminPanel button:disabled {opacity:.55;cursor:wait}
+#adminStatus:empty {display:none}
+#adminStatus,#noMatches {margin:0;padding:22px;text-align:center;color:var(--sub);overflow-wrap:anywhere}
+#pendingList {max-height:62vh;overflow:auto;scrollbar-gutter:stable}
+.review-item {gap:20px;padding:21px 22px;align-items:flex-start}
+.review-item + .review-item {border-top:1px dashed var(--rule)}
+.review-link {display:grid;gap:6px;flex:0 0 158px;color:var(--accent);font-size:13px;font-weight:650;text-align:center;text-decoration:none;overflow-wrap:anywhere}
+.review-link img {width:100%;aspect-ratio:16/9;object-fit:cover}
+.review-link:hover {text-decoration:underline}
+.review-copy {flex:1;min-width:0;overflow-wrap:anywhere}
+.review-type {font-size:12px;font-weight:700;color:var(--accent);gap:12px;flex-wrap:wrap}
+.review-type time {color:var(--sub);font-weight:450}
+.review-copy h3 {margin:4px 0 8px;font-size:20px;letter-spacing:-.3px}
+.review-fields {display:grid;grid-template-columns:fit-content(36%) minmax(0,1fr);gap:4px 16px;font-size:13px;margin:0}
+.review-fields dt {color:var(--sub)}
+.review-fields dd {font-weight:550;margin:0;white-space:pre-wrap}
+.review-notes {margin-top:10px}
+.review-notes p {white-space:pre-wrap;padding:12px;background:var(--wash);margin:7px 0 0}
+.review-notes summary,.owner-tools summary {color:var(--sub);cursor:pointer;font-size:13px;font-weight:650}
+.review-notes summary:hover,.owner-tools summary:hover {color:var(--accent)}
+.review-item .admin-actions {display:grid;gap:8px;margin:0;min-width:152px}
+#adminPanel .admin-approve,.owner-tools .rank-save {color:white;background:#ae2036;border-color:#ae2036}
+#adminPanel .admin-approve:hover,.owner-tools .rank-save:hover {background:#881728}
+#adminPanel .admin-delete-level,.owner-tools .admin-delete-level {border-color:transparent;font-size:12px;color:var(--accent);text-decoration:underline}
+.owner-tools .rank-controls {display:inline-flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.owner-tools .rank-input {width:115px}
+.owner-tools .admin-delete-level {float:right;margin-top:12px}
+@media(max-width:850px) {
+  #reviewFilters {width:100%;justify-content:space-between}
+  #adminPanel input {flex:1}
+  .review-item {flex-wrap:wrap;gap:14px}
+  .review-item .admin-actions {width:100%;display:flex;align-items:center;flex-wrap:wrap}
+}
+@media(max-width:620px) {
+  #adminPanel {margin:12px 0}
+  #reviewDesk > summary {padding:14px;font-size:18px;gap:9px}
+  .queue-tools {padding:0 12px 12px;gap:9px}
+  #reviewFilters {gap:2px;flex-wrap:wrap}
+  #adminPanel #reviewFilters button {padding:6px 3px;font-size:12px}
+  #reviewFilters span {margin:0;font-size:11px}
+  #adminPanel input,.owner-tools .rank-input {font-size:16px}
+  .review-item {padding:16px 12px;gap:10px}
+  .review-link {flex-basis:100%;display:flex;align-items:center;gap:12px}
+  .review-link img {width:110px}
+  .review-copy {flex-basis:100%}
+  .review-type {gap:6px}
+  .review-copy h3 {font-size:18px}
+  .review-item .admin-actions button {flex:1}
+  #adminPanel .admin-delete-level {flex-basis:100%}
+  .entry .credit-line {font-size:12px}
+  .entry h2 {margin-bottom:3px}
+  .owner-tools .admin-delete-level {float:none;margin:6px 0 0}
+}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -1820,6 +1901,24 @@ body.record-submit-open #submit .record-submit-card,body [class$="-suggest-dialo
   </svg>
 </template>
 <main id="home">
+  <section id="adminPanel" hidden aria-label="Administration">
+    <details id="reviewDesk">
+      <summary>Admin panel <span id="reviewCount"></span></summary>
+      <div class="queue-tools">
+        <div id="reviewFilters" role="group" aria-label="Submission type">
+          <button data-queue="all" aria-pressed="true">All <span>0</span></button>
+          <button data-queue="record" aria-pressed="false">Records <span>0</span></button>
+          <button data-queue="level" aria-pressed="false">Levels <span>0</span></button>
+          <button data-queue="other" aria-pressed="false">Other <span>0</span></button>
+        </div>
+        <input id="reviewQuery" type="search" aria-label="Search submissions" placeholder="Search submissions…">
+        <button id="refreshPending" type="button">Refresh</button>
+      </div>
+      <p id="adminStatus" role="status" aria-live="polite"></p>
+      <div id="pendingList"></div>
+      <p id="noMatches" hidden>No matches. Try a different name or filter.</p>
+    </details>
+  </section>
   <section class="section" id="leaderboard">
     <div class="list-tools" role="search" aria-label="Levels and players">
       <label class="find"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
@@ -2050,20 +2149,7 @@ body.record-submit-open #submit .record-submit-card,body [class$="-suggest-dialo
     </div>
   </section>
 
-  <section class="section" id="adminPanel" hidden>
-    <div class="section-heading">
-      <div>
-        <h2>RDL <span>Admin Panel</span></h2>
-        <p>Review submissions before they appear on the public leaderboard.</p>
-      </div>
-      <span class="section-tag">OWNER ONLY</span>
-    </div>
-    <div class="admin-panel">
-      <button class="button button-primary" id="refreshPending" type="button">Refresh pending records</button>
-      <p class="admin-status" id="adminStatus" role="status" aria-live="polite">Checking administrator permissions...</p>
-      <div class="admin-list" id="pendingList"></div>
-    </div>
-  </section>
+
 
 </main>
 
@@ -3374,6 +3460,11 @@ async function refreshAdminPanel(session) {
   const requestVersion = ++adminRequestVersion;
   isRdlOwner = false;
   adminPanel.hidden = true;
+  if (!session?.user) {
+    reviewQuery.value = "";
+    reviewType = "all";
+    document.getElementById("reviewDesk").open = false;
+  }
   if (resetChangelogButton) resetChangelogButton.hidden = true;
   if (changelogResetStatus) {
     changelogResetStatus.hidden = true;
@@ -3448,13 +3539,87 @@ rdlSupabase.auth.getSession().then(({ data, error }) => {
 });
 
 /* PENDING SUBMISSIONS */
+const reviewQuery = document.getElementById("reviewQuery");
+const reviewFilters = document.querySelectorAll("#reviewFilters button");
+const reviewCount = document.getElementById("reviewCount");
+const noMatches = document.getElementById("noMatches");
+let reviewType = "all";
+function filterQueue() {
+  const query = reviewQuery.value.trim().toLowerCase();
+  const totals = {all:0, record:0, level:0, other:0};
+  let visible = 0;
+  for (const card of pendingList.children) {
+    const type = card.dataset.kind;
+    totals.all++;
+    totals[type]++;
+    card.hidden = (reviewType !== "all" && reviewType !== type) ||
+      (query !== "" && !card.textContent.toLowerCase().includes(query));
+    if (!card.hidden) visible++;
+  }
+  reviewFilters.forEach(button => {
+    button.setAttribute("aria-pressed", String(reviewType === button.dataset.queue));
+    button.querySelector("span").textContent = totals[button.dataset.queue];
+  });
+  reviewCount.textContent = totals.all + " pending";
+  noMatches.hidden = !totals.all || visible > 0;
+}
+reviewQuery.addEventListener("input", filterQueue);
+reviewFilters.forEach(button => button.onclick = () => {
+  reviewType = button.dataset.queue;
+  filterQueue();
+});
+
+function reviewCard(kind, label, title, timestamp, proof) {
+  const card = makeElement("article", "review-item");
+  card.dataset.kind = kind;
+  const content = makeElement("div", "review-copy");
+  const heading = makeElement("div", "review-type", label);
+  const date = new Date(timestamp);
+  if (timestamp && !Number.isNaN(date.getTime())) {
+    const time = makeElement("time", "", date.toLocaleString(undefined, {dateStyle:"medium",timeStyle:"short"}));
+    time.dateTime = date.toISOString();
+    heading.append(time);
+  }
+  content.append(heading, makeElement("h3", "", title));
+  const fields = makeElement("dl", "review-fields");
+  content.append(fields);
+  const url = safeHttpUrl(String(proof || ""));
+  if (url) {
+    const link = makeElement("a", "review-link", "Watch proof ↗");
+    link.href = url;
+    link.rel = "noopener noreferrer";
+    link.target = "_blank";
+    const video = getYouTubeVideoId(url);
+    if (video) {
+      const img = makeElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.onerror = () => img.remove();
+      img.src = "https://i.ytimg.com/vi/" + video + "/hqdefault.jpg";
+      link.prepend(img);
+    }
+    card.append(link);
+  }
+  card.append(content);
+  function field(key, value) {
+    if (value == null || value === "") return;
+    fields.append(makeElement("dt", "", key), makeElement("dd", "", String(value)));
+  }
+  if (!url && kind !== "other") field("Proof", "No valid video link");
+  return {card, content, field};
+}
+
 async function loadPendingSubmissions() {
   if (!isRdlOwner || loadingPending) return;
 
+  const ownerVersion = adminRequestVersion;
   loadingPending = true;
   refreshPendingButton.disabled = true;
   pendingList.replaceChildren();
-  setAdminStatus("Loading pending record and contribution submissions...");
+  filterQueue();
+  reviewCount.textContent = "Loading…";
+  setAdminStatus("Loading submissions…");
 
   try {
     const [recordsResult, contributionsResult] = await Promise.all([
@@ -3470,6 +3635,7 @@ async function loadPendingSubmissions() {
         .order("created_at", { ascending: true })
     ]);
 
+    if (!isRdlOwner || ownerVersion !== adminRequestVersion) return;
     if (recordsResult.error) throw recordsResult.error;
     if (contributionsResult.error) {
       console.error("RDL contribution inbox error:", contributionsResult.error);
@@ -3478,36 +3644,15 @@ async function loadPendingSubmissions() {
 
     const recordsPending = recordsResult.data || [];
     const contributionsPending = contributionsResult.data || [];
-    if (recordsPending.length === 0 && contributionsPending.length === 0) {
-      setAdminStatus("No pending submissions. You're all caught up!");
-      return;
-    }
-
-    setAdminStatus(`${recordsPending.length} record submission(s) and ${contributionsPending.length} contribution(s) awaiting review.`);
-
+    setAdminStatus(recordsPending.length + contributionsPending.length ? "" : "No submissions waiting for review.");
     for (const record of recordsPending) {
-      const card = makeElement("article", "admin-record");
-      card.appendChild(makeElement("h3", "", record.level_name || "Unnamed level"));
-      card.appendChild(makeElement("p", "", `Type: Record submission`));
-      card.appendChild(makeElement("p", "", `Player: ${record.player_name || "Unknown"}`));
-      card.appendChild(makeElement("p", "", `Progress: ${record.percent}%`));
-
-      const proof = makeElement("p");
-      const proofUrl = safeHttpUrl(String(record.proof_url || ""));
-      if (proofUrl) {
-        const link = makeElement("a", "", "Open proof");
-        link.href = proofUrl;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        proof.appendChild(link);
-      } else {
-        proof.textContent = "No valid proof link";
-      }
-      card.appendChild(proof);
-      if (record.notes) card.appendChild(makeElement("p", "", `Notes: ${record.notes}`));
-      if (record.submitted_at) {
-        const date = new Date(record.submitted_at);
-        card.appendChild(makeElement("p", "", `Submitted: ${Number.isNaN(date.getTime()) ? record.submitted_at : date.toLocaleString()}`));
+      const {card, content, field} = reviewCard("record", "Record", record.level_name || "Unnamed level", record.submitted_at, record.proof_url);
+      field("Player", record.player_name || "Unknown");
+      field("Progress", record.percent + "%");
+      if (record.notes) {
+        const notes = makeElement("details", "review-notes");
+        notes.append(makeElement("summary", "", "Submission details"), makeElement("p", "", record.notes));
+        content.append(notes);
       }
       const actions = makeElement("div", "admin-actions");
       const approveButton = makeElement("button", "button admin-approve", "Approve");
@@ -3526,16 +3671,20 @@ async function loadPendingSubmissions() {
 
     const contributionLabels = {
       general_suggestion: "General suggestion",
-      level_suggestion: "Suggest a level",
-      level_pack_suggestion: "Suggest a Level Pack",
-      list_change_suggestion: "Suggest a list change",
-      idea: "Share an idea"
+      level_suggestion: "Level suggestion",
+      level_pack_suggestion: "Level pack",
+      list_change_suggestion: "List change",
+      idea: "Idea"
     };
     for (const contribution of contributionsPending) {
-      const card = makeElement("article", "admin-record");
+
       const label = contributionLabels[contribution.contribution_type] || contribution.contribution_type || "Contribution";
-      card.appendChild(makeElement("h3", "", label));
+
       const payload = contribution.payload && typeof contribution.payload === "object" ? contribution.payload : {};
+      const titleKey = ["level_name","pack_name","target_level","idea_title"].find(key => payload[key]);
+      const {card, field} = reviewCard(contribution.contribution_type === "level_suggestion" ? "level" : "other",
+        titleKey ? label : "Contribution", titleKey ? String(payload[titleKey]) : label,
+        contribution.created_at, payload.youtube_link || payload.new_youtube_link);
       const friendlyLabels = {
         level_name: "Level name", author: "Author", verifier: "Verifier", list: "List",
         desired_position: "Desired position", level_id: "Level ID", youtube_link: "YouTube link",
@@ -3548,11 +3697,7 @@ async function loadPendingSubmissions() {
       for (const [key, value] of Object.entries(payload)) {
         if (value === null || value === undefined || value === "") continue;
         const displayValue = Array.isArray(value) ? value.join(", ") : String(value);
-        card.appendChild(makeElement("p", "", `${friendlyLabels[key] || key}: ${displayValue}`));
-      }
-      if (contribution.created_at) {
-        const date = new Date(contribution.created_at);
-        card.appendChild(makeElement("p", "", `Submitted: ${Number.isNaN(date.getTime()) ? contribution.created_at : date.toLocaleString()}`));
+        if (key !== titleKey) field(Object.hasOwn(friendlyLabels,key) ? friendlyLabels[key] : key, displayValue);
       }
       const actions = makeElement("div", "admin-actions");
       const isLevelSuggestion = contribution.contribution_type === "level_suggestion";
@@ -3566,12 +3711,15 @@ async function loadPendingSubmissions() {
       card.appendChild(actions);
       pendingList.appendChild(card);
     }
+    filterQueue();
   } catch (error) {
+    reviewCount.textContent = "Load failed";
     console.error("RDL admin inbox error:", error);
     setAdminStatus(error?.message || "Couldn't load submissions. Check the Supabase admin SELECT policies.");
   } finally {
     loadingPending = false;
     refreshPendingButton.disabled = false;
+    if (isRdlOwner && ownerVersion !== adminRequestVersion) loadPendingSubmissions();
   }
 }
 
@@ -3955,11 +4103,11 @@ function renderPlayerPointsLeaderboard() {
     row.setAttribute("role", "button");
     row.setAttribute("aria-label", "Open player profile for " + player.name);
     row.addEventListener("click", event => {
-      if (event.target.closest("a, button, input, select, textarea")) return;
+      if (event.target.closest("a, button, input, select, textarea, .owner-tools")) return;
       openPlayerProfile(player, index + 1);
     });
     row.addEventListener("keydown", event => {
-      if ((event.key === "Enter" || event.key === " ") && !event.target.closest("a, button, input, select, textarea")) {
+      if ((event.key === "Enter" || event.key === " ") && !event.target.closest("a, button, input, select, textarea, .owner-tools")) {
         event.preventDefault();
         openPlayerProfile(player, index + 1);
       }
@@ -4004,6 +4152,22 @@ function isRdlLevelCatalogEntry(record) {
   return String(record?.notes || "").startsWith("RDL_LEVEL_SUGGESTION:");
 }
 
+function verifierFor(record) {
+  return isRdlLevelCatalogEntry(record)
+    ? String(record.notes).match(/\|\s*verifier\s*=\s*([^|]+)/i)?.[1]?.trim() || ""
+    : "";
+}
+
+function levelCredits(record) {
+  function line(label, name) {
+    const el = makeElement("div", "credit-line", label + " ");
+    el.append(makeElement("strong", "", name || "Unknown"));
+    return el;
+  }
+  if (!isRdlLevelCatalogEntry(record)) return [line("Played by", record.player_name)];
+  return [line("Made by", record.player_name), line("Verified by", verifierFor(record))];
+}
+
 function getLevelGroup(record) {
   const key = String(record.level_name || "").trim().toLocaleLowerCase();
   const matching = records.filter(item => String(item.level_name || "").trim().toLocaleLowerCase() === key);
@@ -4021,7 +4185,7 @@ function getYouTubeVideoId(url) {
     else if (["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"].includes(host)) {
       if (address.pathname === "/watch") id = address.searchParams.get("v") || "";
       else {
-        const match = address.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);
+        const match = address.pathname.match(/^\/(?:embed|shorts|live)\/([^/?]+)/);
         id = match ? match[1] : "";
       }
     }
@@ -4040,8 +4204,8 @@ function openLevelDetails(record, displayedRank) {
   document.getElementById("levelModalRank").textContent = "#" + activeDetailRank;
   document.getElementById("levelModalPoints").textContent = pointsForRank(activeDetailRank).toFixed(2) + " pts";
   document.getElementById("levelModalTitle").textContent = safeName;
-  const creators = Array.from(new Set(activeDetailRecords.map(item => String(item.player_name || "Unknown").trim()).filter(Boolean)));
-  document.getElementById("levelModalCreators").textContent = "by " + (creators.join(", ") || "Unknown") + (isCatalogEntry ? " · RDL level entry" : " · RDL community record");
+  const credit = document.getElementById("levelModalCreators");
+  credit.replaceChildren(...levelCredits(record));
   const meta = document.getElementById("levelModalMeta");
   meta.replaceChildren();
   const hasRealRecords = activeDetailRecords.some(item => !isRdlLevelCatalogEntry(item));
@@ -4249,7 +4413,7 @@ function renderLeaderboard() {
     if (!isRdlLevelCatalogEntry(record) && catalogLevelNames.has(levelKey)) return false;
     const player = String(record.player_name || "").toLowerCase();
     const level = String(record.level_name || "").toLowerCase();
-    return player.includes(query) || level.includes(query) || (catalogLevelNames.has(levelKey) && matchedLevels.has(levelKey));
+    return player.includes(query) || level.includes(query) || verifierFor(record).toLowerCase().includes(query) || (catalogLevelNames.has(levelKey) && matchedLevels.has(levelKey));
   });
 
   updateStatistics(filteredRecords);
@@ -4303,6 +4467,8 @@ function renderLeaderboard() {
       preview.src = "https://i.ytimg.com/vi/" + youtubeId + "/hqdefault.jpg";
       preview.alt = "";
       preview.loading = "lazy";
+      preview.width = 480;
+      preview.height = 270;
       preview.referrerPolicy = "no-referrer";
       preview.addEventListener("error", () => {
         preview.remove();
@@ -4313,35 +4479,29 @@ function renderLeaderboard() {
 
     const details = makeElement("div", "entry-copy");
     const title = makeElement("h2", "", "#" + displayedRank + " – " + record.level_name);
-    const author = makeElement("div", "entry-author", "by " + (record.player_name || "Unknown"));
-    const verifier = String(record.notes || "").match(/verifier=([^|]+)/i)?.[1]?.trim();
     const meta = [pointsForRank(displayedRank).toFixed(2) + " points"];
-    if (verifier) meta.push("verified by " + verifier);
     if (!isRdlLevelCatalogEntry(record)) meta.push(record.percent + "%");
-    details.append(title, author, makeElement("div", "entry-meta", meta.join(" · ")));
+    details.append(title, ...levelCredits(record), makeElement("div", "entry-meta", meta.join(" · ")));
     row.tabIndex = 0;
     row.setAttribute("role", "button");
     row.setAttribute("aria-label", "Open details for " + String(record.level_name || "level"));
     const openDetails = event => {
-      if (event.target.closest("a, button, input, select, textarea")) return;
+      if (event.target.closest("a, button, input, select, textarea, .owner-tools")) return;
       openLevelDetails(record, displayedRank);
     };
     row.addEventListener("click", openDetails);
     row.addEventListener("keydown", event => {
-      if ((event.key === "Enter" || event.key === " ") && !event.target.closest("a, button, input, select, textarea")) {
+      if ((event.key === "Enter" || event.key === " ") && !event.target.closest("a, button, input, select, textarea, .owner-tools")) {
         event.preventDefault();
         openLevelDetails(record, displayedRank);
       }
     });
 
-    const score = makeElement("div", "owner-tools");
+    const score = makeElement("details", "owner-tools");
     // Do not show the moderation status on public level cards.
     if (isRdlOwner) {
       const rankControls = makeElement("div", "rank-controls");
-      rankControls.style.display = "flex";
-      rankControls.style.flexDirection = "column";
-      rankControls.style.alignItems = "stretch";
-      rankControls.style.gap = "5px";
+      score.append(makeElement("summary", "", "Manage level"));
 
       const rankInput = makeElement("input", "rank-input");
       rankInput.type = "text";
@@ -4386,7 +4546,8 @@ function renderLeaderboard() {
       score.appendChild(deleteButton);
     }
 
-    row.append(thumbnail, details, score);
+    row.append(thumbnail, details);
+    if (isRdlOwner) row.append(score);
     levelsElement.appendChild(row);
   });
 }
