@@ -2181,6 +2181,14 @@ body.on-level :is(#adminPanel,#leaderboard),#levelPage[hidden],#levelPage [hidde
 .lp-result strong {margin-right:auto}
 #lpResults p {text-align:center;color:var(--sub);margin:24px 0 6px}
 @media(max-width:850px){#lpLayout {grid-template-columns:minmax(0,1fr)}#levelPage {padding-inline:0}.lp-main,.lp-info {padding:14px}.lp-caption {gap:6px;font-size:12px}}
+.rdl-flag {display:inline-flex;vertical-align:middle;align-items:center;margin-right:8px;font-size:12px;font-weight:650;color:var(--sub)}
+.rdl-flag img {width:23px;height:16px;object-fit:contain;display:block}
+#profileFlagPreview .rdl-flag {margin:0}
+#profileFlagPreview:empty {display:none}
+#profileFlagPreview img,#accountProfileName .rdl-flag img {width:32px;height:22px}
+.flag-picker {display:flex;align-items:center;gap:12px}
+#profileCountry {flex:1;min-width:0}
+#profileCountryHelp {font-size:12px;color:var(--sub)}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2643,6 +2651,14 @@ body.on-level :is(#adminPanel,#leaderboard),#levelPage[hidden],#levelPage [hidde
         <div class="form-group">
           <label for="profileAvatarUrl">Avatar image URL</label>
           <input class="field" id="profileAvatarUrl" type="url" maxlength="500" autocomplete="url" placeholder="https://example.com/avatar.png">
+        </div>
+        <div class="form-group">
+          <label for="profileCountry">Country flag (optional)</label>
+          <div class="flag-picker">
+            <select class="field" id="profileCountry" aria-describedby="profileCountryHelp"><option value="">No flag</option></select>
+            <span id="profileFlagPreview"></span>
+          </div>
+          <small id="profileCountryHelp">Your flag is public beside your approved records and leaderboard name. Choose No flag to remove it.</small>
         </div>
         <div class="profile-edit-actions">
           <button class="button button-primary" id="saveProfileButton" type="button">Save profile</button>
@@ -3517,6 +3533,48 @@ const accountProfileStats = document.getElementById("accountProfileStats");
 const accountProfileRecordsArea = document.getElementById("accountProfileRecordsArea");
 const accountProfileRecords = document.getElementById("accountProfileRecords");
 const accountProfileEdit = document.getElementById("accountProfileEdit");
+const profileCountry = document.getElementById("profileCountry");
+const flagCodes = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW".split(" ");
+const regionNames = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["en"],{type:"region"}) : null;
+const flagNames = new Map(flagCodes.map(code=>[code,regionNames?.of(code) || code]));
+for (const [code,name] of [...flagNames].sort((a,b)=>a[1].localeCompare(b[1],"en"))) {
+  profileCountry.add(new Option(name,code));
+}
+function addFlag(parent,code) {
+  if (!flagNames.has(code)) return;
+  const flag = document.createElement("span");
+  flag.className = "rdl-flag";
+  flag.title = flagNames.get(code);
+  const img = document.createElement("img");
+  img.alt = flag.title;
+  img.referrerPolicy = "no-referrer";
+  img.onerror = () => { flag.textContent = code; };
+  img.src = "https://flagcdn.com/w80/"+code.toLowerCase()+".png";
+  flag.append(img);
+  parent.prepend(flag);
+}
+function previewFlag() {
+  const box = document.getElementById("profileFlagPreview");
+  box.replaceChildren();
+  addFlag(box,profileCountry.value);
+}
+profileCountry.onchange = previewFlag;
+let recordFlags = new Map();
+let flagsRequest = 0;
+async function loadFlags() {
+  const version = ++flagsRequest;
+  try {
+    const {data,error} = await rdlSupabase.rpc("rdl_record_flags");
+    if (error) throw error;
+    if (version === flagsRequest) recordFlags = new Map(data.map(row=>[String(row.record_id),row.country_code]));
+  } catch {
+    if (version === flagsRequest) recordFlags.clear();
+  }
+}
+function playerFlag(player) {
+  const codes = new Set(player.recordItems.map(row=>recordFlags.get(String(row.id))).filter(Boolean));
+  return codes.size === 1 ? [...codes][0] : "";
+}
 const profileDisplayName = document.getElementById("profileDisplayName");
 const profileAvatarUrl = document.getElementById("profileAvatarUrl");
 const profileMessage = document.getElementById("profileMessage");
@@ -3589,6 +3647,9 @@ function setProfileEditing(editing) {
   if (editing) {
     profileDisplayName.value = currentAuthUser.user_metadata?.display_name || userProfileName(currentAuthUser);
     profileAvatarUrl.value = currentAuthUser.user_metadata?.avatar_url || "";
+    const selected = currentAuthUser.user_metadata?.rdl_flag;
+    profileCountry.value = flagNames.has(selected) ? selected : "";
+    previewFlag();
     profileDisplayName.focus();
   }
 }
@@ -3606,6 +3667,8 @@ function refreshAccountProfile() {
   summaryAvatar.src = accountProfileAvatar.src = profileAvatarSource(user, name);
   accountProfileAvatar.onerror = () => { accountProfileAvatar.onerror = null; accountProfileAvatar.src = profileDefaultAvatar(name); };
   accountProfileName.textContent = signedIn ? name : "Your RDL profile";
+  addFlag(accountProfileName,user?.user_metadata?.rdl_flag);
+  addFlag(document.getElementById("userSummaryName"),user?.user_metadata?.rdl_flag);
   accountProfileStatus.textContent = accountProfileEdit.hidden ? "My profile" : "Edit profile";
   accountProfileSignedOut.hidden = signedIn;
   profileLogin.hidden = signedIn;
@@ -3705,12 +3768,15 @@ document.getElementById("saveProfileButton")?.addEventListener("click", async ()
   const saveButton = document.getElementById("saveProfileButton");
   saveButton.disabled = true;
   try {
-    const { data, error } = await rdlSupabase.auth.updateUser({ data: { ...currentAuthUser.user_metadata, display_name: displayName, avatar_url: avatarUrl } });
+    const { data, error } = await rdlSupabase.auth.updateUser({ data: { ...currentAuthUser.user_metadata, display_name: displayName, avatar_url: avatarUrl, rdl_flag: profileCountry.value } });
     if (error) throw error;
     currentAuthUser = data.user || currentAuthUser;
     setProfileEditing(false);
     refreshAccountProfile();
     editProfile.focus();
+    await loadFlags();
+    renderPlayerPointsLeaderboard();
+    if (!levelPage.hidden) renderLevelPage();
     profileMessage.textContent = "Profile saved.";
     profileMessage.className = "auth-message success";
   } catch (error) {
@@ -4598,6 +4664,7 @@ const playerProfileBackdrop = document.getElementById("playerProfileBackdrop");
 function openPlayerProfile(player, rank) {
   document.getElementById("playerProfileRank").textContent = "#" + rank;
   document.getElementById("playerProfileName").textContent = player.name;
+  addFlag(document.getElementById("playerProfileName"),playerFlag(player));
   const discordArea = document.getElementById("playerProfileDiscord");
   discordArea.replaceChildren();
   const normalizedName = player.name.trim().toLocaleLowerCase();
@@ -4729,6 +4796,7 @@ function renderPlayerPointsLeaderboard() {
   standings.slice(0, 5).forEach((player, index) => {
     const item = makeElement("div", "summary");
     const link = makeElement("button", "", player.name);
+    addFlag(link,playerFlag(player));
     link.addEventListener("click", () => openPlayerProfile(player, index + 1));
     item.append(makeElement("span", "", "#" + (index + 1)), link,
       makeElement("span", "", player.points.toFixed(2) + " pts"));
@@ -4753,6 +4821,7 @@ function renderPlayerPointsLeaderboard() {
     const rank = makeElement("span", "rank" + (index < 3 ? " top-three" : ""), "#" + (index + 1));
     const info = makeElement("div", "player-standing-info");
     const nameLine = makeElement("div", "player-standing-name", player.name);
+    addFlag(nameLine,playerFlag(player));
     const normalizedName = player.name.trim().toLocaleLowerCase();
     row.dataset.player = normalizedName;
     const verifiedProfile = verifiedDiscordProfiles.find(profile =>
@@ -4895,7 +4964,9 @@ function renderLevelPage() {
     if (!items.length) out.append(makeElement("p","","No approved "+kind+" yet."));
     items.sort((a,b)=>Number(b.percent)-Number(a.percent)).forEach(row => {
       const result = makeElement("div","lp-result");
-      result.append(makeElement("strong","",row.player_name),makeElement("span","",progressLabel(row)));
+      const playerLabel = makeElement("strong","",row.player_name);
+      addFlag(playerLabel,recordFlags.get(String(row.id)));
+      result.append(playerLabel,makeElement("span","",progressLabel(row)));
       const url = safeHttpUrl(row.proof_url);
       if (url) {
         const a = makeElement("a","","Proof ↗");
@@ -5342,7 +5413,7 @@ async function loadRecords() {
 
     records = Array.isArray(data) ? data : [];
     populateChangeTargetLevels();
-    await loadVerifiedDiscordProfiles();
+    await Promise.all([loadVerifiedDiscordProfiles(),loadFlags()]);
     populateSubmissionLevels(submissionLevelSearch?.value || "");
     renderLeaderboard();
   } catch (error) {
