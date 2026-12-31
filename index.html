@@ -1563,11 +1563,11 @@ body.players-open .player-leaderboard-close { display: grid; place-items: center
 
 /* Public list */
 :root {
-  --paper:#fff; --page:#fafafb; --ink:#21242b; --sub:#585e69; --rule:#dedfe3;
-  --accent:#ae2036; --shadow:0 3px 12px #24263909;
+  --paper:#fff; --page:#fff; --nav:#505050; --ink:#21242b; --sub:#585e69; --rule:#d3d3d3;
+  --accent:#ae2036; --shadow:0 0 20px #00000017;
 }
 :root[data-theme="dark"] {
-  --paper:#21232a; --page:#16171c; --ink:#f4f4f6; --sub:#bfc2ce; --rule:#383b44;
+  --paper:#21232a; --nav:#ededee; --page:#16171c; --ink:#f4f4f6; --sub:#bfc2ce; --rule:#383b44;
   --accent:#ff8995; --shadow:none;
 }
 body {background:var(--page); font-family:Montserrat,"Segoe UI",Arial,sans-serif}
@@ -1579,46 +1579,52 @@ body::after,.mosaic {
 body::after {left:auto; right:0; transform:rotate(180deg)}
 [data-theme=dark] body::after,[data-theme=dark] .mosaic {opacity:.55}
 .site-header,#leaderboard {color:var(--ink);font-size:14px;line-height:1.45}
-.site-header {background:var(--paper);border-bottom:1px solid var(--rule)}
-.nav-inner,main#home {width:min(1060px,94%);margin:auto}
+.site-header {position:sticky;top:0;z-index:990;color:var(--nav);background:var(--paper);border-bottom:1px solid var(--rule)}
+.nav-inner,main#home {width:min(1072px,96%);margin:auto}
 .nav-inner,.brand,.main-nav,.main-nav a,.list-tools,.find,.entry,.summary {display:flex;align-items:center}
-.nav-inner {min-height:70px;gap:24px}
+.nav-inner {height:70px;gap:22px;padding:0 14px}
+#home {scroll-margin-top:71px}
+#navToggle {display:none}
 .nav-inner .brand {margin:0 auto 0 0;gap:10px;text-decoration:none;white-space:nowrap;font:bold 22px/1 "Barlow Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:-.3px}
 .brand b,.site-header a:hover,.site-header a[aria-expanded=true],.entry:hover h2,.summary button:hover {color:var(--accent)}
 .brand svg {width:36px}
-.nav-inner .main-nav {gap:24px}
-.main-nav a,.main-nav .nav-submit {font-size:14px;font-weight:700;text-decoration:none;min-height:38px;gap:6px}
-.main-nav [aria-expanded]::after {content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:5px}
-.profile-nav-icon {width:14px;height:14px}
+.nav-inner .main-nav {gap:clamp(20px,2.1vw,36px)}
+.main-nav a,.main-nav .nav-submit {justify-content:center;text-align:center;padding:0;gap:6px;height:70px;font-size:18px;line-height:1.16;font-weight:700;text-decoration:none}
+.main-nav small {display:block;font-size:10px;font-weight:700;margin-bottom:2px}
+.main-nav [aria-expanded]::after {content:"";border:6px solid transparent;border-top-color:currentColor;border-bottom:0}
+.main-nav [aria-expanded=true]::after {transform:rotate(180deg)}
 .site-header button,#leaderboard :where(button:not(.button)) {color:inherit;background:none;border:0;cursor:pointer;font:inherit;font-weight:650}
 #theme {padding:8px;display:grid;place-items:center}
 #theme:hover {color:var(--accent)}
-.site-header .contribute-dropdown {background:var(--paper);border:1px solid var(--rule);border-radius:4px;box-shadow:0 8px 26px #1417281c;left:auto;right:0;width:220px;padding:5px}
+.site-header .contribute-dropdown {background:var(--paper);border:1px solid var(--rule);border-radius:0;box-shadow:0 7px 12px #0002;top:100%;left:0;right:auto;width:220px;padding:0;animation:none}
+.site-header .contribute-dropdown-option {padding:11px 16px;border-radius:0;font-size:14px}
+.site-header #newsDropdown {width:164px}
 .site-header .contribute-dropdown-option::before {display:none}
-.site-header .contribute-dropdown-option:hover {background:var(--page);color:var(--accent);transform:none}
+.site-header .contribute-dropdown-option:is(:hover,:focus-visible,.selected) {background:color-mix(in srgb,var(--accent) 7%,var(--paper));border-color:transparent;color:var(--accent);transform:none}
+.site-header .main-nav :focus-visible {outline-offset:-2px}
 .site-header :focus-visible,#leaderboard :focus-visible {outline:2px solid var(--accent);outline-offset:2px}
-.entry,.panel,#levels .empty {background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow);border-radius:3px}
+.entry,.panel,#levels .empty {background:var(--paper);border:1px dashed var(--rule);box-shadow:var(--shadow);border-radius:0}
 #leaderboard {scroll-margin-top:115px}
-.list-tools {margin:20px 0}
-.find {width:100%;gap:8px;padding:11px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;color:var(--sub)}
+.list-tools {margin:0 0 30px}
+.find {width:100%;gap:8px;padding:11px 14px;background:var(--paper);border:1px dashed var(--rule);border-top:0;box-shadow:var(--shadow);color:var(--sub)}
 .find input {width:100%;min-width:0;background:none;color:var(--ink);border:none;font:inherit;font-size:13px}
 .find input::placeholder {color:var(--sub)}
 .find:focus-within {border-color:var(--accent)}
 #leaderboard .find input {outline:none}
-.directory {display:grid;grid-template-columns:minmax(0,1fr) 294px;gap:24px;align-items:start}
-#levels,#leaderboard aside {display:grid;gap:22px;align-content:start;min-width:0;grid-template-columns:minmax(0,1fr)}
-.entry {padding:17px;gap:20px;cursor:pointer;flex-wrap:wrap;transition:border-color .15s}
+.directory {display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:20px;padding:0 10px;align-items:start}
+#levels,#leaderboard aside {display:grid;gap:30px;align-content:start;min-width:0;grid-template-columns:minmax(0,1fr)}
+.entry {padding:20px;gap:15px;cursor:pointer;flex-wrap:wrap;transition:border-color .15s}
 .entry:hover {border-color:var(--accent)}
-.cover {position:relative;width:31%;aspect-ratio:16/9;display:grid;place-items:center;background:#792438;color:white;background-image:linear-gradient(135deg,#0002 25%,transparent 25% 75%,#0002 75%),linear-gradient(135deg,transparent 35%,#fff1 35% 65%,transparent 65%);font-weight:800;font-size:24px;letter-spacing:2px;text-decoration:none;overflow:hidden}
+.cover {position:relative;width:30%;aspect-ratio:16/9;display:grid;place-items:center;background:#792438;color:white;background-image:linear-gradient(135deg,#0002 25%,transparent 25% 75%,#0002 75%),linear-gradient(135deg,transparent 35%,#fff1 35% 65%,transparent 65%);font-weight:800;font-size:24px;letter-spacing:2px;text-decoration:none;overflow:hidden}
 .cover img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;min-height:0;grid-area:1/1}
 .entry-copy {flex:1;min-width:0;overflow-wrap:anywhere}
-.entry h2,.panel h2 {margin:0;font-size:23px;line-height:1.24;letter-spacing:-.55px;font-weight:750}
+.entry h2,.panel h2 {margin:0;font-size:24px;line-height:1.24;letter-spacing:-.2px;font-weight:700}
 .entry-author {margin:5px 0 3px;font-size:16px;font-weight:650}
 .entry-meta,.panel p,#levels .empty span {color:var(--sub);font-size:13px}
 .owner-tools {width:100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .owner-tools:empty {display:none}
 .panel {padding:22px;text-align:center}
-.panel h2 {font-size:20px;padding-bottom:15px;border-bottom:1px solid var(--rule)}
+.panel h2 {font-size:24px;color:var(--nav);margin-top:9px;padding-bottom:15px;border-bottom:1px solid var(--rule)}
 .summary {justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;gap:10px}
 .summary span {font-size:12px;color:var(--sub);white-space:nowrap}
 .summary button {text-align:left;overflow-wrap:anywhere;padding:0;min-width:0;flex:1}
@@ -1638,17 +1644,20 @@ body::after {left:auto; right:0; transform:rotate(180deg)}
 @media(max-width:800px){
   .directory {display:block}
   #leaderboard aside {margin-top:20px}
-  .nav-inner {flex-wrap:wrap;gap:0;padding:10px 0 0}
-  .nav-inner .main-nav {order:3;width:100%;justify-content:space-between;gap:4px;position:relative}
-  .main-nav .contribute-menu-wrap {position:static}
-  .site-header #contributeDropdown {left:12%;right:auto}
+  .directory {padding:0}
+}
+@media(max-width:1071px){
+  #navToggle {display:grid;place-items:center;order:2;padding:8px}
+  .nav-inner .main-nav {display:none;position:absolute;top:100%;left:0;width:100%;background:var(--paper);border-top:1px solid var(--rule);box-shadow:0 8px 14px #0002;max-height:calc(100dvh - 70px);overflow:auto}
+  .nav-inner .main-nav.is-open {display:block}
+  .main-nav .contribute-menu-wrap {display:block}
+  .main-nav a,.main-nav .nav-submit {height:56px;padding:0 5%;font-size:16px;text-align:left;justify-content:space-between}
+  .site-header .contribute-dropdown,.site-header #newsDropdown {position:static;width:100%;padding:0 5%;box-shadow:none;border-width:1px 0}
 }
 @media(max-width:620px){
-  .main-nav a,.main-nav .nav-submit {font-size:clamp(10px,2.85vw,13px);gap:3px}
-  .profile-nav-icon {display:none}
   .nav-inner .brand {font-size:clamp(15px,4.7vw,20px)}
-  .main-nav {flex-wrap:wrap}
-  .list-tools {margin:15px 0}
+  .nav-inner {padding:0 5px;gap:6px}
+  .list-tools {margin:0 0 16px}
   .find,.find input {width:100%}
   .find input {font-size:16px}
   .entry {gap:11px;padding:10px}
@@ -1675,10 +1684,12 @@ body::after {left:auto; right:0; transform:rotate(180deg)}
       <svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M16 2h5v5h-1v3h10v4h4v14h-5v5H7v-5H2V14h4v-4h11V7h-1z"/><path fill="#cd3046" d="M6 17h24v10H6zM10 13h16v4H10z"/><path fill="white" d="M10 18h5v6h-5zm11 0h5v6h-5z"/></svg>
       <span>ROBOT <b>DEMON LIST</b></span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-button" href="#playerLeaderboard">Leaderboard</a>
+    <button id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="primaryNav"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2.5" d="M1 3h24M1 11h24M1 19h24"/></svg></button>
+    <nav class="main-nav" id="primaryNav" aria-label="Main navigation">
+      <a class="nav-button" aria-label="User Area — Account" href="#account"><span><small>ROBOT DEMON LIST</small>User Area</span></a>
+      <a class="nav-button" aria-label="Leaderboard" href="#playerLeaderboard"><span><small>Geometry Dash</small>LEADERBOARD</span></a>
       <div class="contribute-menu-wrap">
-        <a class="nav-submit" href="#submit" aria-expanded="false" aria-controls="contributeDropdown">Contribute</a>
+        <a class="nav-submit" aria-label="Contribute" href="#submit" aria-expanded="false" aria-controls="contributeDropdown"><span><small>Community</small>CONTRIBUTE</span></a>
         <div class="contribute-dropdown" id="contributeDropdown" hidden>
           
           <button type="button" class="contribute-dropdown-option" data-contribute-choice="record">Submit a record</button>
@@ -1688,15 +1699,14 @@ body::after {left:auto; right:0; transform:rotate(180deg)}
           <button type="button" class="contribute-dropdown-option" data-contribute-choice="idea">Share an idea</button>
         </div>
       </div>
-      <a class="nav-button" href="#account">Account</a>
       <div class="contribute-menu-wrap news-menu-wrap">
-        <a class="nav-button" href="#news-menu" id="newsMenuLink" aria-expanded="false" aria-controls="newsDropdown">News</a>
+        <a class="nav-button" aria-label="News" href="#news-menu" id="newsMenuLink" aria-expanded="false" aria-controls="newsDropdown"><span><small>List updates</small>NEWS</span></a>
         <div class="contribute-dropdown" id="newsDropdown" hidden>
           <button type="button" class="contribute-dropdown-option" data-news-choice="changelog">Changelog</button>
           <button type="button" class="contribute-dropdown-option" data-news-choice="news">News</button>
         </div>
       </div>
-      <a class="nav-button profile-nav-button" href="#profile" id="profileNavLink"><svg class="profile-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5.33 0-9 2.67-9 5v3h18v-3c0-2.33-3.67-5-9-5Z"/></svg>Profile</a>
+      <a class="nav-button" aria-label="Profile" href="#profile" id="profileNavLink"><span><small>Player</small>Profile</span></a>
     </nav>
     <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 17A10 10 0 0 1 8 3a10 10 0 1 0 12 14Z"/></svg></button>
   </div>
@@ -4078,6 +4088,35 @@ document.getElementById("levelModalSubmit").addEventListener("click", () => {
   document.querySelector('.main-nav a[href="#submit"]')?.click();
   document.getElementById("submit")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
+
+const navToggle = document.getElementById("navToggle");
+const primaryNav = document.getElementById("primaryNav");
+function closeMenus(except) {
+  for (const trigger of [newsMenuLink, contributeLink]) {
+    if (trigger === except) continue;
+    document.getElementById(trigger.getAttribute("aria-controls")).hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+  }
+}
+function setNavOpen(open) {
+  primaryNav.classList.toggle("is-open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+  if (!open) closeMenus();
+}
+navToggle.onclick = () => setNavOpen(!primaryNav.classList.contains("is-open"));
+document.addEventListener("click", event => {
+  if (!(event.target instanceof Element) || event.target.closest("#navToggle")) return;
+  const trigger = event.target.closest(".main-nav a[aria-controls]");
+  if (trigger) closeMenus(trigger);
+  else setNavOpen(false);
+}, true);
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  const expanded = primaryNav.querySelector('a[aria-expanded="true"]');
+  if (expanded) { closeMenus(); expanded.focus(); }
+  else if (primaryNav.classList.contains("is-open")) { setNavOpen(false); navToggle.focus(); }
+});
+window.matchMedia("(max-width:1071px)").addEventListener("change", () => setNavOpen(false));
 
 const themeButton = document.getElementById("theme");
 function setTheme(dark) {
