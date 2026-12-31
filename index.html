@@ -2084,6 +2084,36 @@ body.account-open #account .account-card:has(#accountSignedIn:not([hidden])) {
   #accountSignedIn .user-connection {grid-template-columns:auto minmax(0,1fr)}
   #accountSignedIn .user-connection button {grid-column:1/-1}
 }
+
+/* Community idea form */
+#ideaSuggestModal .idea-suggest-dialog {width:min(590px,100%);border:0;border-top:4px solid var(--accent);--space:24px}
+#ideaSuggestModal header {padding:13px var(--space)}
+#ideaSuggestTitle {display:flex;align-items:center;gap:12px}
+#ideaSuggestTitle svg {color:var(--accent)}
+#ideaSuggestModal #ideaSuggestionForm .button {width:auto}
+#ideaSuggestModal #ideaSuggestionForm {padding:20px var(--space) 0;gap:18px}
+#ideaSuggestionForm fieldset {border:0;padding:0;margin:0;min-width:0}
+#ideaSuggestionForm legend {font-size:13px;font-weight:650;padding:0;margin-bottom:6px;color:var(--ink)}
+.idea-types {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#ideaSuggestionForm .idea-types label {position:relative;text-align:center;cursor:pointer}
+.idea-types input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.idea-types span {display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--rule);border-radius:3px;min-height:42px;font-size:13px;color:var(--sub)}
+.idea-types input:hover + span {border-color:var(--accent)}
+.idea-types input:checked + span {color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--paper));border-color:var(--accent)}
+.idea-types input:checked + span::before {content:"✓"}
+.idea-types input:focus-visible + span {outline:2px solid var(--accent);outline-offset:2px}
+#ideaSuggestionForm textarea.field {min-height:124px;line-height:1.55}
+#ideaSuggestionForm label[for=ideaDescription] {display:flex;justify-content:space-between}
+#ideaCount {font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums;font-size:12px}
+.idea-actions {display:flex;align-items:center;gap:10px;padding:15px var(--space);margin-inline:calc(-1 * var(--space));border-top:1px solid var(--rule);background:var(--wash)}
+.idea-actions small {margin-right:auto}
+@media(max-width:540px){
+  #ideaSuggestModal .idea-suggest-dialog {--space:16px}
+  .idea-types {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .idea-actions {flex-wrap:wrap}
+  .idea-actions small {width:100%}
+  .idea-actions .button-primary {flex:1}
+}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2705,32 +2735,32 @@ body.account-open #account .account-card:has(#accountSignedIn:not([hidden])) {
 <div class="idea-suggest-backdrop" id="ideaSuggestModal" hidden aria-hidden="true">
   <section class="idea-suggest-dialog" role="dialog" aria-modal="true" aria-labelledby="ideaSuggestTitle">
     <header class="idea-suggest-header">
-      <h2 id="ideaSuggestTitle">Propose Idea For List</h2>
-      <button class="idea-suggest-close" id="closeIdeaSuggest" type="button" aria-label="Close Propose Idea For List form">×</button>
+      <h2 id="ideaSuggestTitle"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h6m-5 3h4M13 18v-6l-2-2m2 2 2-2"/></svg>Share an idea</h2>
+      <button class="idea-suggest-close" id="closeIdeaSuggest" type="button" aria-label="Close idea form">×</button>
     </header>
     <form class="submit-form" id="ideaSuggestionForm">
       <div class="form-group">
-        <label for="ideaTitle">Idea title *</label>
-        <input class="field" id="ideaTitle" name="idea_title" maxlength="120" autocomplete="off" required>
+        <label for="ideaTitle">Idea title</label>
+        <input class="field" id="ideaTitle" name="idea_title" maxlength="120" autocomplete="off" placeholder="e.g. Filter levels by creator" required>
       </div>
+      <fieldset>
+        <legend>Category</legend>
+        <div class="idea-types">
+          <label><input type="radio" name="category" value="UI / Design" required><span>UI / Design</span></label>
+          <label><input type="radio" name="category" value="Rules" required><span>Rules</span></label>
+          <label><input type="radio" name="category" value="Features" required><span>Features</span></label>
+          <label><input type="radio" name="category" value="Other" required><span>Other</span></label>
+        </div>
+      </fieldset>
       <div class="form-group">
-        <label for="ideaCategory">Category *</label>
-        <select class="field" id="ideaCategory" name="category" required>
-          <option value="">-- Select category --</option>
-          <option value="UI / Design">UI / Design</option>
-          <option value="Rules">Rules</option>
-          <option value="Features">Features</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="ideaDescription">Description *</label>
-        <textarea class="field" id="ideaDescription" name="description" maxlength="3000" required></textarea>
+        <label for="ideaDescription">Description <span id="ideaCount" aria-hidden="true">0 / 3000</span></label>
+        <textarea class="field" id="ideaDescription" name="description" maxlength="3000" placeholder="What would you change, and how would it help players?" required></textarea>
       </div>
       <div class="form-message" id="ideaSuggestionMessage" role="status" aria-live="polite"></div>
-      <div class="form-row">
-        <button class="button button-primary" type="submit">Submit Idea</button>
+      <div class="idea-actions">
+        <small>All fields are required.</small>
         <button class="button" id="cancelIdeaSuggest" type="button">Cancel</button>
+        <button class="button button-primary" type="submit">Submit idea</button>
       </div>
     </form>
   </section>
@@ -3133,7 +3163,15 @@ const ideaSuggestModal = document.getElementById("ideaSuggestModal");
 const ideaSuggestionForm = document.getElementById("ideaSuggestionForm");
 const ideaSuggestionMessage = document.getElementById("ideaSuggestionMessage");
 
+const ideaDescriptionField = document.getElementById("ideaDescription");
+function refreshIdeaCount() {
+  document.getElementById("ideaCount").textContent = ideaDescriptionField.value.length + " / " + ideaDescriptionField.maxLength;
+}
+ideaDescriptionField.addEventListener("input", refreshIdeaCount);
+ideaSuggestionForm.addEventListener("reset", () => queueMicrotask(refreshIdeaCount));
+
 function openIdeaSuggestion() {
+  refreshIdeaCount();
   if (!ideaSuggestModal) return;
   if (contributeDropdown) contributeDropdown.hidden = true;
   contributeLink?.setAttribute("aria-expanded", "false");
@@ -3168,7 +3206,7 @@ ideaSuggestionForm?.addEventListener("submit", async event => {
   if (!ideaSuggestionForm.reportValidity()) return;
   await sendRdlContribution("idea", {
     idea_title: document.getElementById("ideaTitle").value.trim(),
-    category: document.getElementById("ideaCategory").value,
+    category: ideaSuggestionForm.elements.category.value,
     description: document.getElementById("ideaDescription").value.trim()
   }, ideaSuggestionMessage, ideaSuggestionForm, closeIdeaSuggestion);
 });
