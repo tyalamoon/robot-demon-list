@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Robot Demon List</title>
 <meta name="description" content="Robot Demon List — a community leaderboard for Geometry Dash robot challenges.">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#ffffff">
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
 <style>
 :root {
   --background: #0a0f1e;
@@ -40,107 +41,6 @@ button:focus-visible, a:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
-}
-
-.site-header {
-  border-bottom: 1px solid var(--border);
-  background: rgba(10,15,30,.94);
-}
-
-.nav-inner {
-  width: min(1120px, calc(100% - 40px));
-  min-height: 76px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 28px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-left: -100px;
-  text-decoration: none;
-  font-weight: 900;
-  letter-spacing: 1.5px;
-}
-
-.brand-icon {
-  width: 42px;
-  height: 42px;
-  display: block;
-  flex: 0 0 42px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 1px solid #3b82f6;
-  background: #111827;
-}
-
-.brand-text { font-size: 15px; }
-.brand-text span, .hero h1 span, .section-heading h2 span,
-.submit-intro h2 span, .account-card h2 span { color: var(--gold); }
-
-.main-nav {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 10px;
-}
-
-.main-nav a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 9px 13px;
-  border: 1px solid #3b82f6;
-  border-radius: 7px;
-  background: #2563eb;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  transition: background .15s ease, border-color .15s ease, transform .15s ease;
-}
-
-.main-nav a:hover {
-  background: #1d4ed8;
-  border-color: #60a5fa;
-  color: #ffffff;
-}
-
-.main-nav a:focus-visible {
-  outline: 2px solid #93c5fd;
-  outline-offset: 3px;
-}
-
-.profile-nav-button {
-  margin-left: auto;
-  gap: 7px;
-}
-.profile-nav-icon {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
-}
-
-.main-nav .nav-submit {
-  padding: 9px 15px;
-  border-color: #3b82f6;
-  background: #2563eb;
-  color: #ffffff;
-}
-
-.main-nav .nav-submit:hover {
-  background: #1d4ed8;
-  color: #ffffff;
-}
-
-@media (max-width: 680px) {
-  .nav-inner { flex-wrap: wrap; padding: 12px 0; }
-  .main-nav { flex-wrap: wrap; gap: 8px; }
-  .main-nav a { padding: 8px 10px; font-size: 13px; }
 }
 
 main {
@@ -1630,458 +1530,6 @@ body.pack-suggest-open { overflow: hidden; }
 
 
 
-/* Refined RDL leaderboard presentation */
-.leaderboard-board {
-  overflow: hidden;
-  border: 1px solid rgba(139, 164, 255, .22);
-  border-radius: 20px;
-  background: linear-gradient(160deg, rgba(19, 28, 53, .96), rgba(10, 15, 30, .98));
-  box-shadow: 0 28px 80px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255,255,255,.045);
-}
-.leaderboard-top {
-  align-items: center;
-  gap: 24px;
-  padding: 25px 28px;
-  background: linear-gradient(110deg, rgba(73, 101, 196, .16), rgba(20, 27, 50, .15) 65%);
-  border-bottom: 1px solid rgba(139, 164, 255, .16);
-}
-.leaderboard-heading { min-width: 0; }
-.leaderboard-kicker {
-  display: block;
-  margin-bottom: 5px;
-  color: #9db4ff;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 2.4px;
-}
-.leaderboard-heading h2 {
-  margin: 0;
-  color: #f5f7ff;
-  font-size: clamp(22px, 3vw, 30px);
-  font-weight: 950;
-  letter-spacing: -.8px;
-  line-height: 1.15;
-}
-.leaderboard-heading h2 span { color: #9db4ff; }
-.leaderboard-heading p {
-  margin: 7px 0 0;
-  color: #9ba8c8;
-  font-size: 13px;
-}
-.leaderboard-top .board-tools {
-  flex: 0 1 310px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-}
-.leaderboard-search-label {
-  color: #aab5d0;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
-}
-.leaderboard-top .search-field {
-  width: 100%;
-  min-height: 46px;
-  padding: 11px 15px;
-  border-color: rgba(139, 164, 255, .25);
-  border-radius: 11px;
-  background: rgba(7, 12, 27, .72);
-  box-shadow: inset 0 1px 3px rgba(0,0,0,.22);
-}
-.leaderboard-top .search-field:focus {
-  border-color: #91aaff;
-  outline: 2px solid rgba(111, 145, 255, .18);
-  outline-offset: 1px;
-}
-#levels {
-  min-height: 130px;
-  padding: 18px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(91, 119, 214, .07), transparent 65%);
-}
-#levels .level {
-  grid-template-columns: 58px minmax(0, 1fr) auto;
-  gap: 18px;
-  max-width: none;
-  margin: 0 0 10px;
-  padding: 15px 18px;
-  border: 1px solid rgba(151, 170, 224, .13);
-  border-radius: 14px;
-  background: linear-gradient(105deg, rgba(36, 48, 83, .72), rgba(19, 27, 50, .88));
-  box-shadow: 0 7px 18px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.035);
-  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
-}
-#levels .level:last-child { margin-bottom: 0; }
-#levels .level::before { display: none; }
-#levels .level:hover {
-  transform: translateY(-2px);
-  border-color: rgba(142, 166, 255, .38);
-  background: linear-gradient(105deg, rgba(43, 58, 101, .88), rgba(22, 32, 59, .96));
-  box-shadow: 0 12px 26px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.06);
-}
-#levels .level .rank {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  justify-self: center;
-  border: 1px solid rgba(164, 180, 220, .2);
-  border-radius: 12px;
-  background: rgba(5, 10, 24, .45);
-  color: #b8c4e2;
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-}
-#levels .level .rank.top-three {
-  border-color: rgba(255, 207, 96, .38);
-  background: linear-gradient(145deg, rgba(255, 202, 89, .18), rgba(255, 202, 89, .06));
-  color: #ffd77b;
-  text-shadow: 0 0 16px rgba(255, 202, 89, .18);
-}
-#levels .level .level-info { gap: 16px; }
-#levels .level .thumbnail {
-  width: 148px;
-  height: 84px;
-  flex-basis: 148px;
-  border-color: rgba(153, 174, 255, .2);
-  border-radius: 10px;
-  background: linear-gradient(135deg, #25345d, #10182d);
-  box-shadow: 0 5px 14px rgba(0,0,0,.25);
-}
-#levels .level .level-name {
-  color: #f0f3ff;
-  font-size: clamp(15px, 1.5vw, 20px);
-  letter-spacing: .15px;
-  text-transform: none;
-}
-#levels .level:hover .level-name { color: #b8caff; }
-#levels .level .creator {
-  margin-top: 5px;
-  color: #9caacb;
-  font-size: 12px;
-}
-#levels .level .percent-badge {
-  padding: 7px 12px;
-  border-color: rgba(117, 217, 154, .25);
-  background: rgba(74, 190, 126, .09);
-  color: #8ce0ad;
-  font-size: 13px;
-}
-#levels .level .level-score {
-  padding-top: 10px;
-  border-top-color: rgba(151, 170, 224, .1);
-}
-#levels .level .proof-link { color: #9db4ff; }
-#levels .level .approved-label {
-  border-color: rgba(117, 217, 154, .25);
-  background: rgba(74, 190, 126, .08);
-  color: #8ce0ad;
-}
-#levels .empty {
-  margin: 4px;
-  padding: 38px 20px;
-  border: 1px dashed rgba(139, 164, 255, .2);
-  border-radius: 14px;
-  background: rgba(7, 12, 27, .28);
-}
-@media (max-width: 720px) {
-  .leaderboard-top { align-items: stretch; padding: 20px; }
-  .leaderboard-top .board-tools { flex: 1 1 100%; }
-  #levels { padding: 12px; }
-  #levels .level { padding: 12px; gap: 11px; }
-  #levels .level .thumbnail { width: 112px; height: 66px; flex-basis: 112px; }
-}
-@media (max-width: 520px) {
-  .leaderboard-top { padding: 17px 15px; gap: 15px; }
-  .leaderboard-heading p { font-size: 12px; }
-  #levels { padding: 9px; }
-  #levels .level { grid-template-columns: 30px minmax(0, 1fr); gap: 8px; }
-  #levels .level .rank { width: 29px; height: 29px; border-radius: 9px; font-size: 11px; }
-  #levels .level .level-info { gap: 9px; }
-  #levels .level .thumbnail { width: 86px; height: 56px; flex-basis: 86px; }
-  #levels .level .level-name { font-size: 13px; }
-  #levels .level .creator { font-size: 11px; }
-  #levels .level .percent-badge { font-size: 11px; padding: 5px 9px; }
-}
-
-
-/* Unified gold theme for the full level leaderboard. */
-#levels .level {
-  border-color: rgba(224,177,75,.24);
-  background:
-    linear-gradient(115deg, rgba(224,177,75,.13), rgba(224,177,75,.045) 52%, rgba(224,177,75,.09)),
-    rgba(28, 23, 15, .88);
-  box-shadow: 0 18px 42px -25px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,224,157,.09);
-}
-#levels .level:hover {
-  border-color: rgba(255,205,105,.58);
-  background:
-    linear-gradient(115deg, rgba(224,177,75,.2), rgba(224,177,75,.075) 52%, rgba(224,177,75,.14)),
-    rgba(32, 26, 16, .94);
-  box-shadow: 0 24px 48px -24px rgba(0,0,0,.82), 0 0 24px rgba(224,177,75,.09), inset 0 1px 0 rgba(255,224,157,.15);
-}
-#levels .level .rank,
-#levels .level .rank.top-three { color: #f0c96f; text-shadow: 0 0 16px rgba(224,177,75,.18); }
-#levels .level .rank {
-  border-color: rgba(224,177,75,.22);
-  background: rgba(224,177,75,.08);
-}
-#levels .level .level-name { color: #fff0c9; }
-#levels .level:hover .level-name { color: #ffd779; }
-#levels .level .creator { color: #c4ad7d; }
-#levels .level .thumbnail {
-  border-color: rgba(224,177,75,.28);
-  background:
-    radial-gradient(ellipse at 75% 25%, rgba(224,177,75,.35), transparent 58%),
-    linear-gradient(135deg, #45351a, #17130c);
-  color: #ffe3a0;
-}
-#levels .level .percent-badge {
-  border-color: rgba(224,177,75,.42);
-  background: rgba(224,177,75,.13);
-  color: #ffdc87;
-}
-#levels .level .level-score { border-top-color: rgba(224,177,75,.2); }
-#levels .level .proof-link { color: #f2c96f; }
-#levels .level .approved-label {
-  border-color: rgba(224,177,75,.35);
-  background: rgba(224,177,75,.1);
-  color: #f4d48c;
-}
-#levels .column-head {
-  border-color: rgba(224,177,75,.2);
-  color: #e8c879;
-  background: rgba(224,177,75,.055);
-}
-#levels .empty {
-  border-color: rgba(224,177,75,.28);
-  background: rgba(224,177,75,.045);
-}
-
-
-/* ============================================================
-   FULL-SITE GOLD THEME
-   Applies the RDL gold identity across navigation, hero, forms,
-   menus, panels, account/admin areas, modals and leaderboards.
-   ============================================================ */
-:root {
-  --background: #100d08;
-  --surface: #1b160d;
-  --surface-light: #29200f;
-  --border: #594522;
-  --gold: #d9aa45;
-  --gold-light: #f3cf79;
-  --text: #f7f0df;
-  --muted: #b7aa91;
-  --green: #77d99a;
-  --red: #ff8585;
-}
-
-body {
-  background:
-    radial-gradient(ellipse at 18% 0%, rgba(217,170,69,.17), transparent 43%),
-    radial-gradient(ellipse at 88% 26%, rgba(153,105,29,.12), transparent 42%),
-    linear-gradient(145deg, #1a150c 0%, #100d08 58%, #171108 100%);
-  color: var(--text);
-}
-.site-header {
-  border-bottom-color: rgba(217,170,69,.38);
-  background: rgba(16,13,8,.96);
-  box-shadow: 0 8px 28px rgba(0,0,0,.2);
-}
-.brand-icon {
-  border-color: var(--gold);
-  box-shadow: 0 0 18px rgba(217,170,69,.16);
-}
-.main-nav a,
-.main-nav .nav-submit {
-  border-color: #8b6727;
-  background: linear-gradient(135deg, #d9aa45, #b98528);
-  color: #1b1408;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
-}
-.main-nav a:hover,
-.main-nav .nav-submit:hover {
-  border-color: var(--gold-light);
-  background: linear-gradient(135deg, #f3cf79, #d9aa45);
-  color: #171006;
-}
-.main-nav a:focus-visible { outline-color: var(--gold-light); }
-
-.hero h1,
-.section-heading h2,
-.submit-intro h2,
-.account-card h2 { color: var(--text); }
-.hero h1 span,
-.section-heading h2 span,
-.submit-intro h2 span,
-.account-card h2 span,
-.brand-text span { color: var(--gold-light); }
-.eyebrow { color: var(--gold-light); }
-.hero p, .section-heading p { color: var(--muted); }
-
-.button {
-  border-color: #594522;
-  background: linear-gradient(145deg, #2a2111, #21190d);
-  color: var(--text);
-}
-.button:hover {
-  border-color: var(--gold);
-  background: #332612;
-  color: var(--gold-light);
-}
-.button-primary {
-  border-color: var(--gold);
-  background: linear-gradient(135deg, #e4b64f, #bd8a2d);
-  color: #1b1408;
-  box-shadow: 0 5px 18px rgba(217,170,69,.14);
-}
-.button-primary:hover {
-  border-color: var(--gold-light);
-  background: linear-gradient(135deg, #f3cf79, #d9aa45);
-  color: #171006;
-}
-button:focus-visible, a:focus-visible, input:focus-visible,
-select:focus-visible, textarea:focus-visible {
-  outline-color: var(--gold-light);
-}
-
-.stat-card,
-.board,
-.submit-card,
-.account-card,
-.admin-panel,
-.account-status,
-.admin-record,
-.form-message,
-.section-tag {
-  border-color: rgba(217,170,69,.28);
-}
-.stat-card {
-  background: linear-gradient(135deg, rgba(217,170,69,.09), rgba(255,255,255,.012));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
-}
-.stat-value, .board-title span, .board-bottom strong,
-.footer-inner strong, .account-status strong,
-.admin-record h3 { color: var(--gold-light); }
-.board { background: rgba(27,22,13,.92); }
-.board-top {
-  border-bottom-color: rgba(217,170,69,.24);
-  background: linear-gradient(110deg, rgba(217,170,69,.09), transparent 75%);
-}
-.column-head {
-  border-bottom-color: rgba(217,170,69,.28);
-  background: #21190d;
-  color: #c8b68f;
-}
-.board-bottom {
-  border-top-color: rgba(217,170,69,.24);
-  background: #171209;
-}
-.field,
-.rank-input {
-  border-color: #594522;
-  background: #100d08;
-  color: var(--text);
-}
-.field:focus,
-.rank-input:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(217,170,69,.12);
-}
-.field::placeholder { color: #887b61; }
-.field option { background: #1b160d; color: var(--text); }
-.form-group label { color: #e9d9b5; }
-.form-group small, .account-copy, .auth-message { color: var(--muted); }
-.submit-card,
-.account-card {
-  background:
-    radial-gradient(ellipse at top left, rgba(217,170,69,.13), transparent 62%),
-    linear-gradient(145deg, #21190d, #171209);
-}
-.submit-note {
-  border-left-color: var(--gold);
-  background: rgba(217,170,69,.09);
-  color: #dfd0ad;
-}
-.form-message.info { color: #d8c69e; }
-.admin-panel {
-  background: linear-gradient(145deg, rgba(217,170,69,.07), transparent 65%), var(--surface);
-}
-.admin-record { background: #171209; }
-.admin-record a { color: var(--gold-light); }
-.admin-approve { border-color: var(--green); color: var(--green); }
-.admin-reject { border-color: var(--red); color: var(--red); }
-
-.site-footer {
-  border-top-color: rgba(217,170,69,.3);
-  background: #0d0a06;
-}
-.footer-links a:hover { color: var(--gold-light); }
-.section-tag {
-  background: rgba(217,170,69,.055);
-  color: #d4c29d;
-}
-.empty { color: var(--text); }
-.empty span { color: var(--muted); }
-
-/* Gold treatment for every level card, including its media and details. */
-.level {
-  border-color: rgba(217,170,69,.22);
-  background:
-    linear-gradient(135deg, rgba(217,170,69,.13), rgba(217,170,69,.035) 48%, rgba(153,105,29,.075)),
-    rgba(27,22,13,.88);
-  box-shadow: 0 24px 50px -24px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.08);
-}
-.level:hover {
-  border-color: rgba(243,207,121,.58);
-  box-shadow: 0 30px 60px -22px rgba(0,0,0,.78), 0 0 24px rgba(217,170,69,.08), inset 0 1px 0 rgba(255,255,255,.13);
-}
-.level .rank.top-three { color: var(--gold-light); }
-.level .thumbnail {
-  border-color: rgba(217,170,69,.32);
-  background:
-    radial-gradient(ellipse at 75% 25%, rgba(217,170,69,.3), transparent 58%),
-    linear-gradient(135deg, #332612, #171209);
-  color: var(--gold-light);
-}
-.level:hover .thumbnail { border-color: rgba(243,207,121,.7); }
-.level .level-name { color: #f7edda; }
-.level:hover .level-name { color: var(--gold-light); }
-.level .creator { color: #b7aa91; }
-.level .percent-badge {
-  border-color: rgba(217,170,69,.4);
-  background: rgba(217,170,69,.12);
-  color: var(--gold-light);
-}
-.level .level-score { border-top-color: rgba(217,170,69,.2); }
-.level .proof-link { color: var(--gold-light); }
-.level .proof-link:hover { color: #ffe5a5; }
-.level .approved-label {
-  border-color: rgba(119,217,154,.28);
-  background: rgba(119,217,154,.08);
-  color: var(--green);
-}
-
-/* Menus, dropdowns, popups and detail panels used throughout the site. */
-.dropdown-menu, .dropdown-content, .menu,
-.modal, .modal-content, .popup, .popup-content,
-.detail-panel, .level-details-panel, .player-details,
-.changelog-panel, .news-panel {
-  border-color: rgba(217,170,69,.32);
-  background-color: #1b160d;
-  color: var(--text);
-}
-.dropdown-menu a:hover, .dropdown-content a:hover,
-.menu a:hover, .menu button:hover {
-  background: rgba(217,170,69,.12);
-  color: var(--gold-light);
-}
-hr { border-color: rgba(217,170,69,.22); }
-
-
 /* Close button sits inside the leaderboard popup */
 .player-points-board { position: relative; }
 .player-leaderboard-close {
@@ -2112,122 +1560,126 @@ body.players-open .player-leaderboard-close { display: grid; place-items: center
   .player-leaderboard-close { top: 10px; right: 10px; width: 36px; height: 36px; }
 }
 
-/* Larger level thumbnails across the RDL leaderboard. */
-#levels .level .thumbnail {
-  width: 220px;
-  height: 124px;
-  flex-basis: 220px;
-}
-@media (max-width: 720px) {
-  #levels .level .thumbnail {
-    width: 150px;
-    height: 84px;
-    flex-basis: 150px;
-  }
-}
-@media (max-width: 520px) {
-  #levels .level .thumbnail {
-    width: 112px;
-    height: 72px;
-    flex-basis: 112px;
-  }
-}
 
-
-/* Clearer level title and creator / verifier credits beside thumbnails. */
-#levels .level .level-details {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 9px;
-  min-width: 0;
+/* Public list */
+:root {
+  --paper:#fff; --page:#fafafb; --ink:#21242b; --sub:#585e69; --rule:#dedfe3;
+  --accent:#ae2036; --shadow:0 3px 12px #24263909;
 }
-#levels .level .level-name {
-  font-size: clamp(17px, 1.7vw, 22px);
-  font-weight: 850;
-  line-height: 1.2;
-  letter-spacing: .1px;
-  overflow-wrap: anywhere;
+:root[data-theme="dark"] {
+  --paper:#21232a; --page:#16171c; --ink:#f4f4f6; --sub:#bfc2ce; --rule:#383b44;
+  --accent:#ff8995; --shadow:none;
 }
-#levels .level .level-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  min-width: 0;
-  color: #b7ad98;
-  font-size: 12px;
-  line-height: 1.4;
+body {background:var(--page); font-family:Montserrat,"Segoe UI",Arial,sans-serif}
+body::after,.mosaic {
+  content:""; position:fixed; inset:0 auto 0 0; z-index:-1; pointer-events:none;
+  width:clamp(0px,calc(50vw - 560px),230px);
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='206' height='600'><path fill='%23932939' d='M0 0H82V600H0Z'/><rect x='53' y='122' width='26' height='26' fill='%23761d2a'/><rect x='61' y='486' width='34' height='34' fill='%23ae3242'/><rect x='58' y='38' width='27' height='27' fill='%23761d2a'/><rect x='68' y='198' width='42' height='42' fill='%23ae3242'/><rect x='49' y='34' width='45' height='45' fill='%23bc3949'/><rect x='50' y='424' width='69' height='69' fill='%23bc3949'/><rect x='55' y='269' width='54' height='54' fill='%23ae3242'/><rect x='67' y='441' width='62' height='62' fill='%23d45d67'/><rect x='72' y='373' width='39' height='39' fill='%238d2534'/><rect x='13' y='164' width='38' height='38' fill='%238d2534'/><rect x='46' y='321' width='26' height='26' fill='%23761d2a'/><rect x='77' y='97' width='66' height='66' fill='%238d2534'/><rect x='21' y='51' width='30' height='30' fill='%23d45d67'/><rect x='12' y='60' width='39' height='39' fill='%23bc3949'/><rect x='58' y='387' width='47' height='47' fill='%23ae3242'/><rect x='75' y='491' width='40' height='40' fill='%23ae3242'/><rect x='-14' y='334' width='74' height='74' fill='%23bc3949'/><rect x='86' y='334' width='66' height='66' fill='%23761d2a'/><rect x='-14' y='545' width='49' height='49' fill='%238d2534'/><rect x='-10' y='409' width='37' height='37' fill='%23bc3949'/><rect x='1' y='171' width='28' height='28' fill='%23d45d67'/><rect x='88' y='380' width='43' height='43' fill='%23d45d67'/><rect x='86' y='533' width='76' height='76' fill='%23d45d67'/><rect x='86' y='-67' width='76' height='76' fill='%23d45d67'/><rect x='44' y='528' width='48' height='48' fill='%238d2534'/><rect x='1' y='488' width='46' height='46' fill='%238d2534'/><rect x='78' y='158' width='53' height='53' fill='%23bc3949'/><rect x='16' y='596' width='49' height='49' fill='%23d45d67'/><rect x='16' y='-4' width='49' height='49' fill='%23d45d67'/><rect x='24' y='230' width='41' height='41' fill='%238d2534'/><rect x='0' y='367' width='74' height='74' fill='%23a72a3d'/><rect x='9' y='534' width='75' height='75' fill='%238d2534'/><rect x='9' y='-66' width='75' height='75' fill='%238d2534'/><rect x='10' y='145' width='45' height='45' fill='%238d2534'/><rect x='36' y='581' width='35' height='35' fill='%23bc3949'/><rect x='36' y='-19' width='35' height='35' fill='%23bc3949'/><rect x='59' y='507' width='60' height='60' fill='%23d45d67'/><rect x='4' y='150' width='35' height='35' fill='%23bc3949'/><rect x='83' y='337' width='51' height='51' fill='%23bc3949'/><rect x='25' y='28' width='68' height='68' fill='%23761d2a'/><rect x='-4' y='292' width='60' height='60' fill='%23d45d67'/><rect x='44' y='351' width='48' height='48' fill='%23ae3242'/><rect x='3' y='515' width='37' height='37' fill='%23ae3242'/><rect x='63' y='211' width='39' height='39' fill='%23761d2a'/><rect x='67' y='320' width='29' height='29' fill='%23bc3949'/><rect x='-11' y='327' width='41' height='41' fill='%238d2534'/><rect x='17' y='375' width='65' height='65' fill='%23d45d67'/><rect x='4' y='453' width='50' height='50' fill='%238d2534'/><rect x='116' y='261' width='52' height='52' fill='%23ae3242'/><rect x='73' y='314' width='42' height='42' fill='%23bc3949'/><rect x='45' y='28' width='67' height='67' fill='%238d2534'/><rect x='86' y='103' width='39' height='39' fill='%23ae3242'/><rect x='15' y='133' width='59' height='59' fill='%23bc3949'/><rect x='20' y='351' width='29' height='29' fill='%23d45d67'/><rect x='107' y='575' width='68' height='68' fill='%23a72a3d'/><rect x='107' y='-25' width='68' height='68' fill='%23a72a3d'/><rect x='45' y='318' width='76' height='76' fill='%23d45d67'/><rect x='59' y='428' width='46' height='46' fill='%23761d2a'/><rect x='0' y='246' width='60' height='60' fill='%23ae3242'/><rect x='16' y='47' width='71' height='71' fill='%238d2534'/><rect x='57' y='317' width='66' height='66' fill='%23a72a3d'/><rect x='69' y='49' width='67' height='67' fill='%23a72a3d'/><rect x='19' y='81' width='34' height='34' fill='%23761d2a'/><rect x='23' y='286' width='29' height='29' fill='%23761d2a'/><rect x='2' y='344' width='50' height='50' fill='%23d45d67'/></svg>") left top/100% auto repeat-y;
 }
-#levels .level .creator-byline {
-  color: #d8c9a8;
-  font-weight: 650;
+body::after {left:auto; right:0; transform:rotate(180deg)}
+[data-theme=dark] body::after,[data-theme=dark] .mosaic {opacity:.55}
+.site-header,#leaderboard {color:var(--ink);font-size:14px;line-height:1.45}
+.site-header {background:var(--paper);border-bottom:1px solid var(--rule)}
+.nav-inner,main#home {width:min(1060px,94%);margin:auto}
+.nav-inner,.brand,.main-nav,.main-nav a,.list-tools,.find,.entry,.summary {display:flex;align-items:center}
+.nav-inner {min-height:70px;gap:24px}
+.nav-inner .brand {margin:0 auto 0 0;gap:10px;text-decoration:none;white-space:nowrap;font:bold 22px/1 "Barlow Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:-.3px}
+.brand b,.site-header a:hover,.site-header a[aria-expanded=true],.entry:hover h2,.summary button:hover {color:var(--accent)}
+.brand svg {width:36px}
+.nav-inner .main-nav {gap:24px}
+.main-nav a,.main-nav .nav-submit {font-size:14px;font-weight:700;text-decoration:none;min-height:38px;gap:6px}
+.main-nav [aria-expanded]::after {content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:5px}
+.profile-nav-icon {width:14px;height:14px}
+.site-header button,#leaderboard :where(button:not(.button)) {color:inherit;background:none;border:0;cursor:pointer;font:inherit;font-weight:650}
+#theme {padding:8px;display:grid;place-items:center}
+#theme:hover {color:var(--accent)}
+.site-header .contribute-dropdown {background:var(--paper);border:1px solid var(--rule);border-radius:4px;box-shadow:0 8px 26px #1417281c;left:auto;right:0;width:220px;padding:5px}
+.site-header .contribute-dropdown-option::before {display:none}
+.site-header .contribute-dropdown-option:hover {background:var(--page);color:var(--accent);transform:none}
+.site-header :focus-visible,#leaderboard :focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.list-tools,.entry,.panel,#levels .empty {background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow);border-radius:3px}
+#leaderboard {scroll-margin-top:115px}
+.list-tools {margin:0 0 26px;border-top:0;padding:0 14px;gap:8px}
+#leaderboard .list-tools button {padding:0 24px;height:55px;box-shadow:inset 0 -3px transparent}
+#leaderboard .list-tools button:is(:hover,[aria-pressed=true]) {color:var(--accent);box-shadow:inset 0 -3px}
+.find {margin-left:auto;gap:8px;padding:7px 10px;background:var(--page);border:1px solid var(--rule);border-radius:4px;color:var(--sub)}
+.find input {width:210px;min-width:0;background:none;color:var(--ink);border:none;font:inherit;font-size:13px}
+.find input::placeholder {color:var(--sub)}
+.find:focus-within {border-color:var(--accent)}
+#leaderboard .find input {outline:none}
+.directory {display:grid;grid-template-columns:minmax(0,1fr) 294px;gap:24px;align-items:start}
+#levels,#leaderboard aside {display:grid;gap:22px;align-content:start;min-width:0;grid-template-columns:minmax(0,1fr)}
+.entry {padding:17px;gap:20px;cursor:pointer;flex-wrap:wrap;transition:border-color .15s}
+.entry:hover {border-color:var(--accent)}
+.cover {position:relative;width:31%;aspect-ratio:16/9;display:grid;place-items:center;background:#792438;color:white;background-image:linear-gradient(135deg,#0002 25%,transparent 25% 75%,#0002 75%),linear-gradient(135deg,transparent 35%,#fff1 35% 65%,transparent 65%);font-weight:800;font-size:24px;letter-spacing:2px;text-decoration:none;overflow:hidden}
+.cover img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;min-height:0;grid-area:1/1}
+.entry-copy {flex:1;min-width:0;overflow-wrap:anywhere}
+.entry h2,.panel h2 {margin:0;font-size:23px;line-height:1.24;letter-spacing:-.55px;font-weight:750}
+.entry-author {margin:5px 0 3px;font-size:16px;font-weight:650}
+.entry-meta,.panel p,#levels .empty span {color:var(--sub);font-size:13px}
+.owner-tools {width:100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.owner-tools:empty {display:none}
+.panel {padding:22px;text-align:center}
+.panel h2 {font-size:20px;padding-bottom:15px;border-bottom:1px solid var(--rule)}
+.summary {justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;gap:10px}
+.summary span {font-size:12px;color:var(--sub);white-space:nowrap}
+.summary button {text-align:left;overflow-wrap:anywhere;padding:0;min-width:0;flex:1}
+#leaderboard .more {color:var(--accent);padding:16px 0 0}
+#leaderboard .submit-record {background:#ae2036;color:white;width:100%;padding:11px;border-radius:3px}
+#leaderboard .submit-record:hover {background:#8c192c}
+#levels .empty {color:var(--ink);padding:40px 12px}
+@media(max-width:950px){
+  .directory {grid-template-columns:minmax(0,1fr) 235px;gap:16px}
+  .nav-inner,.nav-inner .main-nav {gap:14px}
+  .nav-inner .brand {font-size:18px}
+  .panel,.entry {padding:13px}
+  .entry {gap:14px}
+  .entry h2 {font-size:20px}
+  .entry-author {font-size:14px}
 }
-#levels .level .creator-separator {
-  color: rgba(224,177,75,.55);
-  font-weight: 800;
+@media(max-width:800px){
+  .directory {display:block}
+  #leaderboard aside {margin-top:20px}
+  .nav-inner {flex-wrap:wrap;gap:0;padding:10px 0 0}
+  .nav-inner .main-nav {order:3;width:100%;justify-content:space-between;gap:4px;position:relative}
+  .main-nav .contribute-menu-wrap {position:static}
+  .site-header #contributeDropdown {left:12%;right:auto}
+  #leaderboard .list-tools button {padding:0 10px}
 }
-#levels .level .verified-byline {
-  color: #e9c875;
-  font-weight: 750;
+@media(max-width:620px){
+  .main-nav a,.main-nav .nav-submit {font-size:clamp(10px,2.85vw,13px);gap:3px}
+  .profile-nav-icon {display:none}
+  .nav-inner .brand {font-size:clamp(15px,4.7vw,20px)}
+  .main-nav {flex-wrap:wrap}
+  .list-tools {flex-wrap:wrap;padding:0 10px 10px;gap:8px;margin-bottom:15px}
+  #leaderboard .list-tools button {height:42px;padding:0;flex:1;font-size:13px}
+  .find,.find input {width:100%}
+  .find input {font-size:16px}
+  .entry {gap:11px;padding:10px}
+  .cover {width:36%}
+  .entry h2 {font-size:clamp(16px,4vw,20px)}
+  .entry-author {font-size:13px;margin:3px 0}
+  .entry-meta {font-size:11px}
+  #levels {gap:12px}
 }
-@media (max-width: 520px) {
-  #levels .level .level-details { gap: 6px; }
-  #levels .level .level-name { font-size: 15px; }
-  #levels .level .level-meta { font-size: 11px; gap: 5px; }
-}
-
-
-/* Gold styling for the leaderboard heading and search area. */
-.leaderboard-kicker {
-  color: #e7bd62;
-  font-weight: 950;
-}
-.leaderboard-heading h2,
-.leaderboard-heading h2 span {
-  color: #f0c96f;
-}
-.leaderboard-heading p {
-  color: #d4bd8c;
-}
-.leaderboard-search-label {
-  color: #e7bd62;
-  font-weight: 900;
-}
-.leaderboard-top .search-field {
-  border-color: rgba(231, 189, 98, .38);
-  color: #f4d58d;
-}
-.leaderboard-top .search-field::placeholder {
-  color: #c5a65f;
-  opacity: 1;
-}
-.leaderboard-top .search-field:focus {
-  border-color: #e7bd62;
-  outline-color: rgba(231, 189, 98, .2);
-}
-
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
 
 <body>
+<div class="mosaic" aria-hidden="true"></div>
 <header class="site-header">
   <div class="nav-inner">
     <a class="brand" href="#home" aria-label="Robot Demon List home">
-      <img class="brand-icon" src="https://avatarsapi.com/youtube/@gdrobot?size=168" alt="GD ROBOT YouTube profile picture" width="42" height="42" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://www.youtube.com/s/desktop/6e4f8f5d/img/favicon_144x144.png';">
-      <span class="brand-text">ROBOT <span>DEMON LIST</span></span>
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M16 2h5v5h-1v3h10v4h4v14h-5v5H7v-5H2V14h4v-4h11V7h-1z"/><path fill="#cd3046" d="M6 17h24v10H6zM10 13h16v4H10z"/><path fill="white" d="M10 18h5v6h-5zm11 0h5v6h-5z"/></svg>
+      <span>ROBOT <b>DEMON LIST</b></span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
       <a class="nav-button" href="#playerLeaderboard">Leaderboard</a>
       <div class="contribute-menu-wrap">
         <a class="nav-submit" href="#submit" aria-expanded="false" aria-controls="contributeDropdown">Contribute</a>
         <div class="contribute-dropdown" id="contributeDropdown" hidden>
-          <div class="contribute-dropdown-heading">
-            <span class="contribute-dropdown-kicker">SUPPORT THE LIST</span>
-            <strong>Make your mark.</strong>
-            <span>Help build the Robot Demon List community.</span>
-          </div>
+          
           <button type="button" class="contribute-dropdown-option" data-contribute-choice="record">Submit a record</button>
           <button type="button" class="contribute-dropdown-option" data-contribute-choice="level">Suggest a level</button>
           <button type="button" class="contribute-dropdown-option" data-contribute-choice="pack">Suggest a Level Pack</button>
@@ -2245,29 +1697,34 @@ body.players-open .player-leaderboard-close { display: grid; place-items: center
       </div>
       <a class="nav-button profile-nav-button" href="#profile" id="profileNavLink"><svg class="profile-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5.33 0-9 2.67-9 5v3h18v-3c0-2.33-3.67-5-9-5Z"/></svg>Profile</a>
     </nav>
+    <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 17A10 10 0 0 1 8 3a10 10 0 1 0 12 14Z"/></svg></button>
   </div>
 </header>
 
 <main id="home">
   <section class="section" id="leaderboard">
-    <div class="board leaderboard-board">
-      <div class="board-top leaderboard-top">
-        <div class="leaderboard-heading">
-          <span class="leaderboard-kicker">ROBOT DEMON LIST</span>
-          <h2>Level <span>Leaderboard</span></h2>
-          <p>Explore the hardest robot challenges and their verified records.</p>
-        </div>
-        <div class="board-tools">
-          <label class="leaderboard-search-label" for="search">Find a level...</label>
-          <input class="field search-field" id="search" type="search" placeholder="Search levels..." aria-label="Search players or levels" maxlength="150">
-        </div>
-      </div>
-      <div id="levels" aria-live="polite">
-        <div class="empty">
-          <strong>Loading leaderboard...</strong>
-          <span>Connecting to the records database.</span>
-        </div>
-      </div>
+    <div class="list-tools" role="group" aria-label="Filter levels">
+      <button data-category="All" aria-pressed="true">All Levels</button>
+      <button data-category="Classic" aria-pressed="false">Classic</button>
+      <button data-category="Platformer" aria-pressed="false">Platformer</button>
+      <label class="find"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
+        <input id="search" type="search" placeholder="Search levels or players" aria-label="Search levels or players" maxlength="150">
+      </label>
+    </div>
+    <div class="directory">
+      <div id="levels" aria-live="polite"><div class="empty">Loading levels…</div></div>
+      <aside>
+        <section class="panel">
+          <h2>Top Players</h2>
+          <div id="standingsPreview"></div>
+          <button class="more" id="showPlayers">Full leaderboard →</button>
+        </section>
+        <section class="panel">
+          <h2>Submit a Record</h2>
+          <p>Choose your level and include a video of your run for review.</p>
+          <button class="submit-record" id="sendRecord">Submit record</button>
+        </section>
+      </aside>
     </div>
   </section>
 
@@ -4332,6 +3789,8 @@ document.addEventListener("keydown", event => {
 });
 
 function renderPlayerPointsLeaderboard() {
+  const preview = document.getElementById("standingsPreview");
+  preview.replaceChildren();
   if (!playerPointsElement) return;
   playerPointsElement.replaceChildren();
 
@@ -4363,6 +3822,15 @@ function renderPlayerPointsLeaderboard() {
   const standings = Array.from(totals.values()).sort((a, b) =>
     b.points - a.points || a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
   );
+
+  standings.slice(0, 5).forEach((player, index) => {
+    const item = makeElement("div", "summary");
+    const link = makeElement("button", "", player.name);
+    link.addEventListener("click", () => openPlayerProfile(player, index + 1));
+    item.append(makeElement("span", "", "#" + (index + 1)), link,
+      makeElement("span", "", player.points.toFixed(2) + " pts"));
+    preview.append(item);
+  });
 
   standings.forEach((player, index) => {
     const row = makeElement("article", "player-standing");
@@ -4451,8 +3919,7 @@ function openLevelDetails(record, displayedRank) {
   activeDetailTab = "records";
   const safeName = String(record.level_name || "Untitled level");
   const isCatalogEntry = isRdlLevelCatalogEntry(record);
-  const listMatch = isCatalogEntry ? String(record.notes || "").match(/list=([^|]+)/i) : null;
-  document.getElementById("levelModalCategory").textContent = listMatch?.[1]?.trim() || "Classic";
+  document.getElementById("levelModalCategory").textContent = levelCategory(record);
   document.getElementById("levelModalRank").textContent = "#" + activeDetailRank;
   document.getElementById("levelModalPoints").textContent = pointsForRank(activeDetailRank).toFixed(2) + " pts";
   document.getElementById("levelModalTitle").textContent = safeName;
@@ -4601,6 +4068,31 @@ document.getElementById("levelModalSubmit").addEventListener("click", () => {
   document.getElementById("submit")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
+const themeButton = document.getElementById("theme");
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  themeButton.setAttribute("aria-pressed", String(dark));
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#21232a" : "#ffffff";
+}
+try { setTheme(localStorage.getItem("rdl-theme") === "dark"); } catch {}
+themeButton.addEventListener("click", () => {
+  setTheme(document.documentElement.dataset.theme !== "dark");
+  try { localStorage.setItem("rdl-theme", document.documentElement.dataset.theme); } catch {}
+});
+document.getElementById("showPlayers").onclick = () => playersNavLink.click();
+document.getElementById("sendRecord").onclick = () => openRecordSubmission();
+let category = "All";
+const filters = document.querySelectorAll("[data-category]");
+filters.forEach(filter => filter.addEventListener("click", () => {
+  category = filter.dataset.category;
+  filters.forEach(item => item.setAttribute("aria-pressed", String(item === filter)));
+  renderLeaderboard();
+}));
+
+function levelCategory(record) {
+  return /(?:^|[|:\n])\s*list\s*[:=]\s*platformer\b/i.test(record.notes || "") ? "Platformer" : "Classic";
+}
+
 function renderLeaderboard() {
   renderPlayerPointsLeaderboard();
   const query = searchInput.value.trim().toLowerCase();
@@ -4610,14 +4102,17 @@ function renderLeaderboard() {
       .map(record => String(record.level_name || "").trim().toLocaleLowerCase())
   );
 
+  const matchedLevels = new Set(records.filter(r => query && String(r.player_name || "").toLowerCase().includes(query))
+    .map(r => String(r.level_name || "").trim().toLocaleLowerCase()));
   const filteredRecords = records.filter(record => {
+    if (category !== "All" && levelCategory(record) !== category) return false;
     const levelKey = String(record.level_name || "").trim().toLocaleLowerCase();
     // Keep one public card for a catalogued level. Its detail panel groups any
     // real player records, so the level does not appear twice after first clears.
     if (!isRdlLevelCatalogEntry(record) && catalogLevelNames.has(levelKey)) return false;
     const player = String(record.player_name || "").toLowerCase();
     const level = String(record.level_name || "").toLowerCase();
-    return player.includes(query) || level.includes(query);
+    return player.includes(query) || level.includes(query) || (catalogLevelNames.has(levelKey) && matchedLevels.has(levelKey));
   });
 
   updateStatistics(filteredRecords);
@@ -4629,12 +4124,12 @@ function renderLeaderboard() {
     if (records.length === 0) {
       empty.append(
         makeElement("strong", "", "No approved records yet"),
-        makeElement("span", "", "Submit a record above. Approved records will appear here.")
+        makeElement("span", "", "Use Submit record to add a run. Approved records will appear here.")
       );
     } else {
       empty.append(
         makeElement("strong", "", "No matching records"),
-        makeElement("span", "", "Try a different player or level name.")
+        makeElement("span", "", "Try another category, player or level.")
       );
     }
 
@@ -4646,19 +4141,10 @@ function renderLeaderboard() {
   const displayRanks = getDisplayRanks(records);
 
   filteredRecords.forEach(record => {
-    const row = makeElement("article", "level");
+    const row = makeElement("article", "entry");
     const displayedRank = displayRanks.get(record.id) || "—";
-    const isTopThree = /^[1-3]$/.test(displayedRank);
-
-    const rank = makeElement(
-      "span",
-      "rank" + (isTopThree ? " top-three" : ""),
-      "#" + displayedRank
-    );
-
-    const info = makeElement("div", "level-info");
     const proofForThumbnail = safeHttpUrl(String(record.proof_url || ""));
-    const thumbnail = makeElement(proofForThumbnail ? "a" : "div", "thumbnail", "RDL");
+    const thumbnail = makeElement(proofForThumbnail ? "a" : "div", "cover", "RDL");
     if (proofForThumbnail) {
       thumbnail.href = proofForThumbnail;
       thumbnail.target = "_blank";
@@ -4670,29 +4156,8 @@ function renderLeaderboard() {
       thumbnail.title = "No valid proof link available";
     }
 
-    // Use a YouTube proof video's thumbnail when the submitted proof is a YouTube URL.
-    // Other proof providers keep the designed RDL fallback instead of showing a broken image.
-    let youtubeId = "";
-    if (proofForThumbnail) {
-      try {
-        const proofAddress = new URL(proofForThumbnail);
-        const host = proofAddress.hostname.toLowerCase();
-        if (host === "youtu.be") {
-          youtubeId = proofAddress.pathname.split("/").filter(Boolean)[0] || "";
-        } else if (["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"].includes(host)) {
-          if (proofAddress.pathname === "/watch") {
-            youtubeId = proofAddress.searchParams.get("v") || "";
-          } else {
-            const videoPath = proofAddress.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);
-            youtubeId = videoPath ? videoPath[1] : "";
-          }
-        }
-      } catch {
-        youtubeId = "";
-      }
-    }
-
-    if (/^[A-Za-z0-9_-]{11}$/.test(youtubeId)) {
+    const youtubeId = getYouTubeVideoId(proofForThumbnail);
+    if (youtubeId) {
       thumbnail.textContent = "";
       const preview = makeElement("img");
       preview.src = "https://i.ytimg.com/vi/" + youtubeId + "/hqdefault.jpg";
@@ -4706,43 +4171,30 @@ function renderLeaderboard() {
       thumbnail.appendChild(preview);
     }
 
-    const details = makeElement("div", "level-details");
-    const levelTitle = makeElement("div", "level-name", record.level_name);
-    const levelMeta = makeElement("div", "level-meta");
-    levelMeta.appendChild(makeElement("span", "creator-byline", "by " + (record.player_name || "Unknown")));
-
-    // Approved level suggestions store the verifier in the record notes.
-    // Only display a verification credit when that information is actually present.
-    const verifierMatch = String(record.notes || "").match(/verifier=([^|]+)/i);
-    const verifierName = verifierMatch ? verifierMatch[1].trim() : "";
-    if (verifierName) {
-      levelMeta.appendChild(makeElement("span", "creator-separator", "·"));
-      levelMeta.appendChild(makeElement("span", "verified-byline", "verified by " + verifierName));
-    }
-
-    details.append(levelTitle, levelMeta);
-
-    info.append(thumbnail, details);
+    const details = makeElement("div", "entry-copy");
+    const title = makeElement("h2", "", "#" + displayedRank + " – " + record.level_name);
+    const author = makeElement("div", "entry-author", "by " + (record.player_name || "Unknown"));
+    const verifier = String(record.notes || "").match(/verifier=([^|]+)/i)?.[1]?.trim();
+    const meta = [pointsForRank(displayedRank).toFixed(2) + " points"];
+    if (verifier) meta.push("verified by " + verifier);
+    if (!isRdlLevelCatalogEntry(record)) meta.push(record.percent + "%");
+    details.append(title, author, makeElement("div", "entry-meta", meta.join(" · ")));
     row.tabIndex = 0;
     row.setAttribute("role", "button");
     row.setAttribute("aria-label", "Open details for " + String(record.level_name || "level"));
     const openDetails = event => {
-      if (event.target.closest(".thumbnail, a, button, input, select, textarea")) return;
+      if (event.target.closest("a, button, input, select, textarea")) return;
       openLevelDetails(record, displayedRank);
     };
     row.addEventListener("click", openDetails);
     row.addEventListener("keydown", event => {
-      if ((event.key === "Enter" || event.key === " ") && !event.target.closest(".thumbnail, a, button, input, select, textarea")) {
+      if ((event.key === "Enter" || event.key === " ") && !event.target.closest("a, button, input, select, textarea")) {
         event.preventDefault();
         openLevelDetails(record, displayedRank);
       }
     });
 
-    const score = makeElement("div", "level-score");
-    if (!proofForThumbnail) {
-      score.appendChild(makeElement("span", "proof-link", "NO VALID LINK"));
-    }
-
+    const score = makeElement("div", "owner-tools");
     // Do not show the moderation status on public level cards.
     if (isRdlOwner) {
       const rankControls = makeElement("div", "rank-controls");
@@ -4794,7 +4246,7 @@ function renderLeaderboard() {
       score.appendChild(deleteButton);
     }
 
-    row.append(rank, info, score);
+    row.append(thumbnail, details, score);
     levelsElement.appendChild(row);
   });
 }
