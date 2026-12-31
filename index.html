@@ -2117,6 +2117,12 @@ body.account-open #account .account-card:has(#accountSignedIn:not([hidden])) {
 .guide-link {color:var(--accent);font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 #submissionForm .guide-link {justify-self:start}
 #leaderboard .guide-link {display:inline-block;margin-top:14px}
+#submissionForm .run-proof [hidden] {display:none!important}
+#submissionForm .run-proof:has(#runRange:not([hidden])) {grid-template-columns:minmax(0,1fr) 220px}
+#runRange {display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+@media(max-width:600px){
+  #submissionForm .run-proof:has(#runRange:not([hidden])) {grid-template-columns:minmax(0,1fr)}
+}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2384,9 +2390,19 @@ body.account-open #account .account-card:has(#accountSignedIn:not([hidden])) {
           <label for="proofUrl">Video proof link</label>
           <input class="field" id="proofUrl" name="proof_url" type="url" placeholder="https://youtu.be/…" maxlength="2048" required>
         </div>
-          <div class="form-group">
+          <div class="form-group" id="recordProgress">
           <label for="percent">Progress (%)</label>
           <input class="field" id="percent" name="percent" type="number" min="0" max="100" step="1" placeholder="0–100" required>
+        </div>
+        <div id="runRange" hidden>
+          <div class="form-group">
+            <label for="runStart">Start (%)</label>
+            <input class="field" id="runStart" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="50" required disabled>
+          </div>
+          <div class="form-group">
+            <label for="runEnd">End (%)</label>
+            <input class="field" id="runEnd" type="number" inputmode="numeric" min="1" max="100" step="1" placeholder="100" required disabled>
+          </div>
         </div>
           </div>
           <div class="run-grid run-setup">
@@ -3545,8 +3561,8 @@ function refreshAccountProfile() {
   const ownRecords = records.filter(record => nameSet.has(String(record.player_name || "").trim().toLocaleLowerCase()) && !isRdlLevelCatalogEntry(record));
   const ranks = getDisplayRanks(records);
   ownRecords.sort((a, b) => (Number(ranks.get(a.id)) || Infinity) - (Number(ranks.get(b.id)) || Infinity));
-  const hardest = ownRecords.find(record => Number(record.percent) === 100);
-  const completedLevels = new Set(ownRecords.filter(record => Number(record.percent) === 100).map(record => String(record.level_name || "").trim().toLocaleLowerCase()).filter(Boolean)).size;
+  const hardest = ownRecords.find(isClear);
+  const completedLevels = new Set(ownRecords.filter(isClear).map(record => String(record.level_name || "").trim().toLocaleLowerCase()).filter(Boolean)).size;
   const points = ownRecords.reduce((total, record) => total + pointsForRank(ranks.get(record.id)), 0);
   const statItems = [
     [points.toFixed(2), "Points"],
@@ -3574,7 +3590,7 @@ function refreshAccountProfile() {
     ownRecords.forEach(record => {
       const item = makeElement("div", "level-modal-record");
       const details = makeElement("div");
-      details.append(makeElement("strong", "", String(record.level_name || "Unknown level")), makeElement("small", "", String(record.percent ?? "—") + "% · #" + (ranks.get(record.id) || "—")));
+      details.append(makeElement("strong", "", String(record.level_name || "Unknown level")), makeElement("small", "", progressLabel(record) + " · #" + (ranks.get(record.id) || "—")));
       item.appendChild(details);
       const proofUrl = safeHttpUrl(String(record.proof_url || ""));
       if (proofUrl) {
@@ -4074,7 +4090,7 @@ async function loadPendingSubmissions() {
     for (const record of recordsPending) {
       const {card, content, field} = reviewCard("record", "Record", record.level_name || "Unnamed level", record.submitted_at, record.proof_url);
       field("Player", record.player_name || "Unknown");
-      field("Progress", record.percent + "%");
+      field("Progress", progressLabel(record));
       if (record.notes) {
         const notes = makeElement("details", "review-notes");
         notes.append(makeElement("summary", "", "Submission details"), makeElement("p", "", record.notes));
@@ -4448,7 +4464,7 @@ function openPlayerProfile(player, rank) {
     const details = makeElement("div");
     details.append(
       makeElement("strong", "", String(record.level_name || "Unknown level")),
-      makeElement("small", "", String(record.percent ?? "—") + "% · #" + (ranks.get(record.id) || "—"))
+      makeElement("small", "", progressLabel(record) + " · #" + (ranks.get(record.id) || "—"))
     );
     item.appendChild(details);
     const linkUrl = safeHttpUrl(String(record.proof_url || ""));
@@ -4597,6 +4613,21 @@ let activeDetailRecords = [];
 let activeDetailRank = "—";
 let activeDetailTab = "records";
 
+function submissionLines(record) {
+  return String(record?.notes || "").split(/\\n|\r?\n/, 3);
+}
+function isSectionRun(record) {
+  return submissionLines(record)[1] === "Submission type: Run";
+}
+function progressLabel(record) {
+  const end = String(record.percent ?? "—") + "%";
+  if (!isSectionRun(record)) return end;
+  const range = submissionLines(record)[2]?.match(/^Run range: (\d+)-(\d+)%$/);
+  return range ? range[1] + "–" + range[2] + "% run" : "Run to " + end;
+}
+function isClear(record) {
+  return !isRdlLevelCatalogEntry(record) && !isSectionRun(record) && Number(record.percent) === 100;
+}
 function isRdlLevelCatalogEntry(record) {
   return String(record?.notes || "").startsWith("RDL_LEVEL_SUGGESTION:");
 }
@@ -4660,7 +4691,7 @@ function openLevelDetails(record, displayedRank) {
   const hasRealRecords = activeDetailRecords.some(item => !isRdlLevelCatalogEntry(item));
   const metaLabels = isCatalogEntry
     ? [hasRealRecords ? "RDL level · player records available" : "Added to RDL · no player records yet", "Robot Demon List"]
-    : [activeDetailRecord.percent === 100 ? "100% completion" : String(activeDetailRecord.percent ?? "—") + "% completion", "Robot Demon List"];
+    : [isSectionRun(activeDetailRecord) ? progressLabel(activeDetailRecord) : progressLabel(activeDetailRecord) + " completion", "Robot Demon List"];
   metaLabels.forEach(label => {
     meta.appendChild(makeElement("span", "level-modal-chip", label));
   });
@@ -4701,8 +4732,9 @@ function openLevelDetails(record, displayedRank) {
   }
   watch.href = proofUrl || "#";
   watch.hidden = !proofUrl;
-  document.getElementById("levelModalMinimum").textContent = activeDetailRecords.length ? Math.min(...activeDetailRecords.map(item => Number(item.percent) || 0)) + "%" : "—";
-  document.getElementById("levelModalClears").textContent = activeDetailRecords.filter(item => Number(item.percent) === 100).length.toLocaleString();
+  const fromStart = activeDetailRecords.filter(item => !isRdlLevelCatalogEntry(item) && !isSectionRun(item));
+  document.getElementById("levelModalMinimum").textContent = fromStart.length ? Math.min(...fromStart.map(item => Number(item.percent) || 0)) + "%" : "—";
+  document.getElementById("levelModalClears").textContent = activeDetailRecords.filter(isClear).length.toLocaleString();
   document.getElementById("levelModalRuns").textContent = activeDetailRecords.length.toLocaleString();
   document.getElementById("levelModalCategoryStat").textContent = "Classic";
   document.querySelectorAll("[data-level-tab]").forEach(button => {
@@ -4730,7 +4762,7 @@ function renderLevelDetailsTab() {
       const row = makeElement("div", "level-modal-record");
       const info = makeElement("div");
       info.append(
-        makeElement("strong", "", String(item.percent ?? "—") + "%"),
+        makeElement("strong", "", progressLabel(item)),
         makeElement("small", "", String(item.player_name || "Unknown") + " · #" + (ranks.get(item.id) || "—"))
       );
       row.append(info);
@@ -4926,7 +4958,7 @@ function renderLeaderboard() {
     const details = makeElement("div", "entry-copy");
     const title = makeElement("h2", "", "#" + displayedRank + " – " + record.level_name);
     const meta = [pointsForRank(displayedRank).toFixed(2) + " points"];
-    if (!isRdlLevelCatalogEntry(record)) meta.push(record.percent + "%");
+    if (!isRdlLevelCatalogEntry(record)) meta.push(progressLabel(record));
     details.append(title, ...levelCredits(record), makeElement("div", "entry-meta", meta.join(" · ")));
     row.tabIndex = 0;
     row.setAttribute("role", "button");
@@ -5104,6 +5136,27 @@ function populateSubmissionLevels(filter = "") {
   refreshSubmissionMinimum();
 }
 
+const runStart = document.getElementById("runStart");
+const runEnd = document.getElementById("runEnd");
+const submissionKind = document.getElementById("submissionType");
+function validateRunRange() {
+  const invalid = submissionKind.value === "Run" && runStart.valueAsNumber >= runEnd.valueAsNumber;
+  runEnd.setCustomValidity(invalid ? "End must be greater than start." : "");
+}
+function syncRunFields() {
+  const run = submissionKind.value === "Run";
+  document.getElementById("recordProgress").hidden = run;
+  document.getElementById("percent").disabled = run;
+  document.getElementById("runRange").hidden = !run;
+  runStart.disabled = runEnd.disabled = !run;
+  validateRunRange();
+  if (!submitButton.disabled) submitButton.textContent = run ? "Submit run" : "Submit record";
+}
+submissionKind.addEventListener("change", syncRunFields);
+runStart.addEventListener("input", validateRunRange);
+runEnd.addEventListener("input", validateRunRange);
+submissionForm.addEventListener("reset", () => queueMicrotask(syncRunFields));
+
 function refreshSubmissionMinimum() {
   if (!submissionMinimumHint || !submissionLevelSelect) return;
   const name = submissionLevelSelect.value;
@@ -5123,6 +5176,7 @@ function refreshSubmissionMinimum() {
   if (submissionType?.value === "Run" && !isTop150) {
     submissionType.value = "Record";
   }
+  syncRunFields();
 
   if (!name) {
     submissionMinimumHint.textContent = "Runs are available for the top 150 levels.";
@@ -5132,10 +5186,10 @@ function refreshSubmissionMinimum() {
     submissionMinimumHint.textContent = "No approved records found for this level yet. Runs require a top 150 level.";
     return;
   }
-  const minimum = Math.min(...levelRecords.filter(item => !isRdlLevelCatalogEntry(item)).map(item => Number(item.percent)).filter(value => Number.isFinite(value)));
+  const minimum = Math.min(...levelRecords.filter(item => !isRdlLevelCatalogEntry(item) && !isSectionRun(item)).map(item => Number(item.percent)).filter(value => Number.isFinite(value)));
   const minimumText = Number.isFinite(minimum)
     ? "Lowest approved record: " + minimum + "%."
-    : "No approved runs yet.";
+    : "No approved records from 0% yet.";
   submissionMinimumHint.textContent = minimumText + (isTop150
     ? " Top 150 · Runs allowed."
     : " Runs are available only for Top 150 levels.");
@@ -5216,7 +5270,10 @@ submissionForm.addEventListener("submit", async event => {
 
   const playerName = document.getElementById("discordName").value.trim();
   const levelName = submissionLevelSelect?.value.trim() || "";
-  const percentInput = document.getElementById("percent").value.trim();
+  const isRun = submissionKind.value === "Run";
+  validateRunRange();
+  if (isRun && (!runStart.reportValidity() || !runEnd.reportValidity())) return;
+  const percentInput = isRun ? String(runEnd.valueAsNumber) : document.getElementById("percent").value.trim();
   const proofInput = document.getElementById("proofUrl").value.trim();
   const comments = document.getElementById("notes").value.trim();
   const captchaToken = captchaWidgetId !== null ? (window.grecaptcha?.getResponse?.(captchaWidgetId) || "") : "";
@@ -5272,6 +5329,7 @@ submissionForm.addEventListener("submit", async event => {
   const metadata = [
     "List: " + document.getElementById("submissionList").value,
     "Submission type: " + document.getElementById("submissionType").value,
+    ...(isRun ? ["Run range: " + runStart.valueAsNumber + "-" + percentInput + "%"] : []),
     "Opinion on rank: " + (document.getElementById("opinionOnRank").value.trim() || "Not provided"),
     "Audio tracks: " + document.getElementById("audioTracks").value,
     "Platform: " + document.getElementById("submissionPlatform").value,
@@ -5315,7 +5373,7 @@ submissionForm.addEventListener("submit", async event => {
     document.getElementById("usedCbf").value = "No";
     populateSubmissionLevels("");
     showFormMessage(
-      "Record submitted successfully! It is now pending review and will only appear on the leaderboard if approved.",
+      isRun ? "Run submitted for review." : "Record submitted successfully! It is now pending review and will only appear on the leaderboard if approved.",
       "success"
     );
     if (window.grecaptcha?.reset) window.grecaptcha.reset();
@@ -5327,7 +5385,7 @@ submissionForm.addEventListener("submit", async event => {
     );
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "Submit record";
+    syncRunFields();
   }
 });
 
