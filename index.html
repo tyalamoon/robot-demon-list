@@ -949,7 +949,6 @@ textarea.field { min-height: 90px; resize: vertical; }
   font-size: 13px;
   content: "✦";
 }
-.contribute-dropdown-option[data-contribute-choice="record"]::before { content: "✓"; }
 .contribute-dropdown-option[data-contribute-choice="level"]::before { content: "◆"; }
 .contribute-dropdown-option[data-contribute-choice="idea"]::before { content: "✧"; }
 .contribute-dropdown-option:hover {
@@ -1668,8 +1667,6 @@ body::after {left:auto; right:0; transform:rotate(180deg)}
 #levels .first-level svg {max-width:90%;margin-bottom:10px}
 #levels .first-level h2 {margin:0;font-size:25px;letter-spacing:-.6px}
 #levels .first-level span {max-width:360px;line-height:1.6}
-#leaderboard .suggest-first {color:var(--accent);border:1px solid;padding:9px 22px;margin-top:12px;border-radius:3px}
-#leaderboard .suggest-first:hover {color:white;background:#ae2036}
 
 /* Dialogs use the same palette as the list. */
 :root {--wash:#f6f6f7;--veil:rgb(24 22 26 / 40%);--ok:#17693b}
@@ -2078,7 +2075,6 @@ body.record-submit-open #submit #recordSubmissionCard {width:min(700px,100%);bor
         <a class="nav-submit" aria-label="Contribute" href="#submit" aria-expanded="false" aria-controls="contributeDropdown"><span><small>Community</small>CONTRIBUTE</span></a>
         <div class="contribute-dropdown" id="contributeDropdown" hidden>
           
-          <button type="button" class="contribute-dropdown-option" data-contribute-choice="record">Submit a record</button>
           <button type="button" class="contribute-dropdown-option" data-contribute-choice="level">Suggest a level</button>
           <button type="button" class="contribute-dropdown-option" data-contribute-choice="idea">Share an idea</button>
         </div>
@@ -3233,9 +3229,7 @@ contributeChoiceButtons.forEach((button) => {
       item.classList.toggle("selected", item === button);
       item.setAttribute("aria-pressed", String(item === button));
     });
-    if (button.dataset.contributeChoice === "record") {
-      openRecordSubmission();
-    } else if (button.dataset.contributeChoice === "level") {
+    if (button.dataset.contributeChoice === "level") {
       openLevelSuggestion();
     } else if (button.dataset.contributeChoice === "idea") {
       openIdeaSuggestion();
@@ -4786,13 +4780,10 @@ function renderLeaderboard() {
     const empty = makeElement("div", "empty");
 
     if (records.length === 0) {
-      const suggest = makeElement("button", "suggest-first", "Suggest a level");
-      suggest.addEventListener("click", () => openLevelSuggestion());
       empty.classList.add("first-level");
       empty.append(document.getElementById("jumpArt").content.cloneNode(true),
         makeElement("h2", "", "Robot Demon List"),
-        makeElement("span", "", "No levels have been approved yet."),
-        suggest);
+        makeElement("span", "", "No levels have been approved yet."));
     } else {
       empty.append(
         makeElement("strong", "", "No matching records"),
