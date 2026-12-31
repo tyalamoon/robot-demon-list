@@ -1894,6 +1894,39 @@ body.record-submit-open #submit .record-submit-card,body [class$="-suggest-dialo
   #accountProfileStats strong {font-size:19px}
   .profile-empty {flex-direction:column;text-align:center}
 }
+
+/* Ranking history */
+#changelogBackdrop .changelog-panel {display:flex;flex-direction:column;width:min(620px,100%);max-height:min(82dvh,690px);border:0;border-top:4px solid var(--accent)}
+#changelogBackdrop .changelog-top {position:static;padding:16px 22px;flex-shrink:0}
+.history-title {display:flex;align-items:center;gap:12px;color:var(--accent)}
+#changelogBackdrop #changelogTitle {color:var(--ink);font-size:22px}
+#changelogList {min-height:0;padding:0 24px;overscroll-behavior:contain}
+.history-blank,#changelogList .changelog-empty {display:grid;justify-items:center;gap:6px;padding:32px 0 38px;text-align:center;color:var(--sub);font-size:13px;margin:0}
+.history-blank svg {margin-bottom:10px;color:var(--ink)}
+.history-blank strong {color:var(--ink);font-size:18px}
+.history-date {margin:20px 0 5px;color:var(--sub);font-size:12px;font-weight:650}
+#changelogList .changelog-entry {position:relative;display:flex;gap:14px;align-items:baseline;background:none;margin:0 0 0 5px;border:0;border-radius:0;padding:10px 0 10px 20px;box-shadow:inset 1px 0 var(--rule)}
+#changelogList .changelog-entry::before {content:"";position:absolute;left:-4px;top:17px;width:9px;height:9px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 3px var(--paper)}
+#changelogList .changelog-entry:last-child {margin-bottom:20px}
+#changelogList .changelog-entry p {overflow-wrap:anywhere;white-space:pre-line}
+#changelogList .changelog-entry strong {color:var(--accent)}
+#changelogList time {margin:0 0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.history-footer {display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--wash);border-top:1px solid var(--rule);padding:10px 22px;flex-wrap:wrap}
+.history-footer .changelog-admin-tools {padding:0;justify-content:flex-end;flex:1}
+.history-footer .changelog-admin-tools:not(:has(> :not([hidden]))) {display:none}
+#changelogBackdrop [hidden] {display:none!important}
+#changelogBackdrop .history-footer button {background:none;border:0;cursor:pointer;padding:7px 0;min-height:34px;width:auto;font:600 13px Montserrat,"Segoe UI",sans-serif;color:var(--sub)}
+#changelogBackdrop #historyRefresh {color:var(--accent)}
+#changelogBackdrop .history-footer button:hover {text-decoration:underline;color:var(--accent)}
+#changelogBackdrop .history-footer button:disabled {opacity:.55;cursor:wait}
+#changelogResetStatus {color:var(--sub);max-height:70px;overflow:auto}
+@media(max-width:480px) {
+  #changelogBackdrop .changelog-top {padding:10px 14px}
+  #changelogBackdrop #changelogTitle {font-size:19px}
+  #changelogList {padding:0 16px}
+  .history-footer {padding:9px 16px}
+  .history-blank span {max-width:250px}
+}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2205,19 +2238,35 @@ body.record-submit-open #submit .record-submit-card,body [class$="-suggest-dialo
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<template id="historyArt">
+  <svg width="176" height="76" viewBox="0 0 176 76" aria-hidden="true">
+    <path d="M4 70h168" stroke="currentColor" opacity=".3" stroke-width="2"/>
+    <path fill="currentColor" opacity=".15" d="M20 39h43v30H20zM113 46h43v23h-43z"/>
+    <path fill="#b02038" d="M66 24h44v46H66z"/>
+    <path fill="white" d="M80 41l7-6h5v20h5v5H80v-5h6V43l-3 2z"/>
+    <path fill="currentColor" d="M35 46h13v10h-8v4h8v4H35V53h9v-3h-9zM129 50h12v15h-12v-3h8v-3h-6v-3h6v-3h-8z"/>
+    <path fill="var(--accent)" d="M86 3h4v11h-4zM68 10l3-3 7 8-3 3zm30 5 7-8 3 3-7 8zM38 22h5v5h-5zm97 8h6v6h-6z"/>
+  </svg>
+</template>
 <div class="changelog-backdrop" id="changelogBackdrop" role="dialog" aria-modal="true" aria-labelledby="changelogTitle" aria-hidden="true">
   <section class="changelog-panel">
     <header class="changelog-top">
-      <h2 id="changelogTitle">RDL <span>Changelog</span></h2>
+      <div class="history-title">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/></svg>
+        <h2 id="changelogTitle">RDL Changelog</h2>
+      </div>
       <button class="level-modal-close" id="changelogClose" type="button" aria-label="Close changelog">×</button>
     </header>
+    <div class="changelog-list" id="changelogList" aria-live="polite">
+      <p class="changelog-empty">Loading changelog...</p>
+    </div>
+    <footer class="history-footer">
+      <button id="historyRefresh" type="button">Refresh</button>
     <div class="changelog-admin-tools">
       <button class="button admin-reject" id="resetChangelogButton" type="button" hidden>Reset changelog</button>
       <p class="admin-status" id="changelogResetStatus" role="status" aria-live="polite" hidden></p>
     </div>
-    <div class="changelog-list" id="changelogList" aria-live="polite">
-      <p class="changelog-empty">Loading changelog...</p>
-    </div>
+    </footer>
   </section>
 </div>
 
@@ -2542,9 +2591,19 @@ const newsDropdown = document.getElementById("newsDropdown");
 const changelogBackdrop = document.getElementById("changelogBackdrop");
 const changelogList = document.getElementById("changelogList");
 
+const historyRefresh = document.getElementById("historyRefresh");
+historyRefresh.addEventListener("click", openChangelog);
+let historyVersion = 0;
 async function openChangelog() {
   if (!changelogBackdrop) return;
+  const opening = !changelogBackdrop.classList.contains("open");
   changelogBackdrop.classList.add("open");
+  if (opening) {
+    document.getElementById("changelogClose").focus();
+    if (!resetChangelogButton.disabled) changelogResetStatus.hidden = true;
+  }
+  const request = ++historyVersion;
+  historyRefresh.disabled = true;
   changelogBackdrop.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
   if (!changelogList) return;
@@ -2564,42 +2623,50 @@ async function openChangelog() {
     if (error) throw error;
     entries = Array.isArray(data) ? data : [];
   } catch (error) {
-    // Keep the changelog useful if the optional Supabase changelog table has not
-    // been created/configured yet. Real database entries take priority.
+    if (request !== historyVersion) return;
     console.error("RDL changelog load error:", error);
+    loading.textContent = "Couldn’t load ranking changes. Please try again.";
+    historyRefresh.textContent = "Try again";
+    return;
+  } finally {
+    if (request === historyVersion) historyRefresh.disabled = false;
   }
-
+  if (request !== historyVersion) return;
+  historyRefresh.textContent = "Refresh";
   changelogList.replaceChildren();
-  if (entries.length === 0) {
-    const fallback = document.createElement("article");
-    fallback.className = "changelog-entry";
-    const message = document.createElement("p");
-    message.textContent = "Welcome to the RDL Changelog! Ranking changes will appear here when the changelog database is configured.";
-    const time = document.createElement("time");
-    time.textContent = "RDL";
-    fallback.append(message, time);
-    changelogList.appendChild(fallback);
+  changelogList.scrollTop = 0;
+  if (!entries.length) {
+    const empty = makeElement("div", "history-blank");
+    empty.append(document.getElementById("historyArt").content.cloneNode(true),
+      makeElement("strong", "", "No ranking changes yet"),
+      makeElement("span", "", "New placements and rank changes will appear here."));
+    changelogList.append(empty);
     return;
   }
 
-  entries.forEach((entry) => {
-    const article = document.createElement("article");
-    article.className = "changelog-entry";
-    const message = document.createElement("p");
-    message.textContent = String(entry.message || "RDL update");
-    article.appendChild(message);
-
-    if (entry.created_at) {
-      const date = new Date(entry.created_at);
-      if (!Number.isNaN(date.getTime())) {
-        const time = document.createElement("time");
-        time.dateTime = date.toISOString();
-        time.textContent = date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
-        article.appendChild(time);
-      }
+  const dayFormat = new Intl.DateTimeFormat("en-GB", {day:"numeric",month:"long",year:"numeric"});
+  let lastDay;
+  for (const entry of entries) {
+    const date = new Date(entry.created_at || NaN);
+    const valid = !Number.isNaN(date.getTime());
+    const day = valid ? dayFormat.format(date) : "Undated";
+    if (lastDay !== day) {
+      changelogList.append(makeElement("h3", "history-date", day));
+      lastDay = day;
     }
-    changelogList.appendChild(article);
-  });
+    const article = makeElement("article", "changelog-entry");
+    const message = makeElement("p");
+    for (const part of String(entry.message || "RDL update").split(/(#\d+)/g)) {
+      message.append(/^#\d+$/.test(part) ? makeElement("strong", "", part) : part);
+    }
+    article.append(message);
+    if (valid) {
+      const time = makeElement("time", "", date.toLocaleTimeString(undefined, {hour:"2-digit",minute:"2-digit"}));
+      time.dateTime = date.toISOString();
+      article.append(time);
+    }
+    changelogList.append(article);
+  }
 }
 function closeChangelog() {
   if (!changelogBackdrop) return;
