@@ -951,8 +951,6 @@ textarea.field { min-height: 90px; resize: vertical; }
 }
 .contribute-dropdown-option[data-contribute-choice="record"]::before { content: "✓"; }
 .contribute-dropdown-option[data-contribute-choice="level"]::before { content: "◆"; }
-.contribute-dropdown-option[data-contribute-choice="pack"]::before { content: "▦"; }
-.contribute-dropdown-option[data-contribute-choice="change"]::before { content: "↗"; }
 .contribute-dropdown-option[data-contribute-choice="idea"]::before { content: "✧"; }
 .contribute-dropdown-option:hover {
   transform: translateX(2px);
@@ -1999,8 +1997,6 @@ body.players-open #playerProfileBackdrop {z-index:1400}
           
           <button type="button" class="contribute-dropdown-option" data-contribute-choice="record">Submit a record</button>
           <button type="button" class="contribute-dropdown-option" data-contribute-choice="level">Suggest a level</button>
-          <button type="button" class="contribute-dropdown-option" data-contribute-choice="pack">Suggest a Level Pack</button>
-          <button type="button" class="contribute-dropdown-option" data-contribute-choice="change">Suggest a list change</button>
           <button type="button" class="contribute-dropdown-option" data-contribute-choice="idea">Share an idea</button>
         </div>
       </div>
@@ -3112,12 +3108,7 @@ contributeChoiceButtons.forEach((button) => {
       openRecordSubmission();
     } else if (button.dataset.contributeChoice === "level") {
       openLevelSuggestion();
-    } else if (button.dataset.contributeChoice === "pack") {
-      openPackSuggestion();
-    } else if (button.dataset.contributeChoice === "change") {
-      openChangeSuggestion();
-    }
-    else if (button.dataset.contributeChoice === "idea") {
+    } else if (button.dataset.contributeChoice === "idea") {
       openIdeaSuggestion();
     }
   });
