@@ -1662,6 +1662,11 @@ body::after {left:auto; right:0; transform:rotate(180deg)}
   .entry-meta {font-size:11px}
   #levels {gap:12px}
 }
+#levels .first-level svg {max-width:90%;margin-bottom:10px}
+#levels .first-level h2 {margin:0;font-size:25px;letter-spacing:-.6px}
+#levels .first-level span {max-width:360px;line-height:1.6}
+#leaderboard .suggest-first {color:var(--accent);border:1px solid;padding:9px 22px;margin-top:12px;border-radius:3px}
+#leaderboard .suggest-first:hover {color:white;background:#ae2036}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -1701,6 +1706,18 @@ body::after {left:auto; right:0; transform:rotate(180deg)}
   </div>
 </header>
 
+<template id="jumpArt">
+  <svg viewBox="0 0 320 105" width="320" aria-hidden="true" fill="currentColor">
+    <path d="M5 88h98v4H5zm213-17h97v4h-97zM108 92l16-34 16 34zm34 0 16-34 16 34zm34 0 16-34 16 34z" />
+    <path fill="var(--accent)" d="M115 88l9-21 9 21zm34 0 9-21 9 21zm34 0 9-21 9 21zM20 74h10v10H20zm13-6h16v16H33zm230-14h14v14h-14zm17 4h10v10h-10z"/>
+    <path fill="none" stroke="var(--accent)" opacity=".7" stroke-width="2.5" stroke-dasharray="4 5" d="M62 79Q98 15 135 21M185 19Q214 22 242 64"/>
+    <g transform="translate(139 1) rotate(12 18 24) scale(1.12)">
+      <path d="M16 2h5v5h-1v3h10v4h4v14h-5v5H7v-5H2V14h4v-4h11V7h-1zM6 35h9v5H3v-3h3zm16 0h9v2h3v3H22z"/>
+      <path fill="#cd3046" d="M6 17h24v10H6zM10 13h16v4H10z"/>
+      <path fill="white" d="M10 18h5v6h-5zm11 0h5v6h-5z"/>
+    </g>
+  </svg>
+</template>
 <main id="home">
   <section class="section" id="leaderboard">
     <div class="list-tools" role="group" aria-label="Filter levels">
@@ -1714,7 +1731,7 @@ body::after {left:auto; right:0; transform:rotate(180deg)}
     <div class="directory">
       <div id="levels" aria-live="polite"><div class="empty">Loading levels…</div></div>
       <aside>
-        <section class="panel">
+        <section class="panel" id="topPlayersPanel" hidden>
           <h2>Top Players</h2>
           <div id="standingsPreview"></div>
           <button class="more" id="showPlayers">Full leaderboard →</button>
@@ -3791,6 +3808,7 @@ document.addEventListener("keydown", event => {
 function renderPlayerPointsLeaderboard() {
   const preview = document.getElementById("standingsPreview");
   preview.replaceChildren();
+  document.getElementById("topPlayersPanel").hidden = !records.length;
   if (!playerPointsElement) return;
   playerPointsElement.replaceChildren();
 
@@ -4122,10 +4140,13 @@ function renderLeaderboard() {
     const empty = makeElement("div", "empty");
 
     if (records.length === 0) {
-      empty.append(
-        makeElement("strong", "", "No approved records yet"),
-        makeElement("span", "", "Use Submit record to add a run. Approved records will appear here.")
-      );
+      const suggest = makeElement("button", "suggest-first", "Suggest a level");
+      suggest.addEventListener("click", () => openLevelSuggestion());
+      empty.classList.add("first-level");
+      empty.append(document.getElementById("jumpArt").content.cloneNode(true),
+        makeElement("h2", "", "Robot Demon List"),
+        makeElement("span", "", "No levels have been approved yet. Suggest the first robot challenge for review."),
+        suggest);
     } else {
       empty.append(
         makeElement("strong", "", "No matching records"),
