@@ -2148,6 +2148,39 @@ dialog.review-dialog {width:min(590px,94vw);max-height:88dvh;margin:auto;padding
 #reviewReason {width:100%;font:inherit;background:var(--paper);color:var(--ink);padding:10px;border:1px solid var(--rule);resize:vertical}
 #confirmReject {background:#ae2036;color:white;border-color:#ae2036}
 .review-dialog button:disabled {opacity:.55;cursor:wait}
+/* Permanent level links */
+body.on-level :is(#adminPanel,#leaderboard),#levelPage[hidden],#levelPage [hidden] {display:none!important}
+.entry h2 a {color:inherit;text-decoration:none}
+.entry h2 a:hover {color:var(--accent)}
+#levelPage {padding:0 10px 40px;color:var(--ink);font-size:14px;line-height:1.55}
+#levelPage a {color:var(--accent);font-weight:650}
+#levelPage button {background:var(--paper);color:var(--ink);border:1px solid var(--rule);padding:10px 15px;font-family:inherit;font-weight:650;font-size:14px;cursor:pointer}
+#levelPage button:hover {color:var(--accent);border-color:var(--accent)}
+.lp-bar,.lp-caption,.lp-result,#lpCredits,.lp-tabs {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lp-bar,.lp-caption,.lp-result {justify-content:space-between}
+.lp-bar {padding:18px 0}
+#lpLayout {display:grid;grid-template-columns:minmax(0,1fr) 294px;align-items:start;gap:22px}
+.lp-main,.lp-info,#lpMissing {background:var(--paper);box-shadow:var(--shadow);border:1px dashed var(--rule);padding:22px;min-width:0;overflow-wrap:anywhere}
+#lpTitle {color:var(--ink);font:700 clamp(24px,4vw,32px)/1.2 Montserrat,Arial,sans-serif;letter-spacing:-.7px;margin:0;outline:none}
+#lpCredits {margin:8px 0 20px;gap:4px 20px;color:var(--sub)}
+#lpCredits strong {color:var(--ink)}
+#lpVideo iframe {border:0;display:block;width:100%;aspect-ratio:16/9;background:#111}
+.lp-caption {padding:12px 0 20px;font-size:13px}
+.lp-info {text-align:center}
+.lp-info h2 {margin:0;padding-bottom:12px;border-bottom:1px solid var(--rule);font-size:21px}
+#lpFacts {display:grid;grid-template-columns:1fr auto;gap:12px;text-align:left;margin:20px 0}
+#lpFacts dt {color:var(--sub)}
+#lpFacts dd {text-align:right;font-weight:700;margin:0}
+#levelPage .lp-info button {width:100%;margin-bottom:10px}
+#levelPage #lpSubmit {background:#ae2036;color:#fff;border-color:#ae2036}
+#levelPage #lpSubmit:hover {background:#8c192c}
+.lp-tabs {border-block:1px solid var(--rule)}
+#levelPage .lp-tabs button {border:none;padding:13px 10px}
+#levelPage .lp-tabs button[aria-pressed=true] {box-shadow:inset 0 -3px var(--accent);color:var(--accent)}
+.lp-result {padding:14px 0;border-bottom:1px solid var(--rule)}
+.lp-result strong {margin-right:auto}
+#lpResults p {text-align:center;color:var(--sub);margin:24px 0 6px}
+@media(max-width:850px){#lpLayout {grid-template-columns:minmax(0,1fr)}#levelPage {padding-inline:0}.lp-main,.lp-info {padding:14px}.lp-caption {gap:6px;font-size:12px}}
 </style>
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
@@ -2198,6 +2231,34 @@ dialog.review-dialog {width:min(590px,94vw);max-height:88dvh;margin:auto;padding
   </svg>
 </template>
 <main id="home">
+  <section id="levelPage" hidden aria-labelledby="lpTitle">
+    <div class="lp-bar">
+      <a href="#home">← Back to list</a>
+      <button id="lpCopy" type="button">Copy link</button>
+    </div>
+    <div id="lpMissing" hidden>Level unavailable. Check the link or return to the list.</div>
+    <div id="lpLayout">
+      <article class="lp-main">
+        <h1 id="lpTitle" tabindex="-1"></h1>
+        <div id="lpCredits"></div>
+        <div id="lpVideo"></div>
+        <div class="lp-caption"><strong id="lpLabel"></strong><a id="lpWatch" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+        <div class="lp-tabs" role="group" aria-label="Player results">
+          <button type="button" data-result="records">Records</button>
+          <button type="button" data-result="runs">Runs</button>
+        </div>
+        <div id="lpResults" aria-live="polite"></div>
+      </article>
+      <aside class="lp-info">
+        <h2>Level details</h2>
+        <dl id="lpFacts"></dl>
+        <button id="lpSubmit" type="button">Submit a record</button>
+        <button id="lpFavorite" type="button">☆ Favorite</button>
+        <a href="guidelines.html" class="guide-link" target="_blank" rel="noopener">Submission guidelines ↗</a>
+      </aside>
+    </div>
+  </section>
+
   <section id="adminPanel" hidden aria-label="Administration">
     <details id="reviewDesk">
       <summary>Admin panel <span id="reviewCount"></span></summary>
@@ -2530,40 +2591,6 @@ dialog.review-dialog {width:min(590px,94vw);max-height:88dvh;margin:auto;padding
       <p class="admin-status" id="changelogResetStatus" role="status" aria-live="polite" hidden></p>
     </div>
     </footer>
-  </section>
-</div>
-
-<div class="level-modal-backdrop" id="levelModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="levelModalTitle">
-  <section class="level-modal">
-    <header class="level-modal-top">
-      <div>
-        <div class="level-modal-kicker" id="levelModalCategory">Classic</div>
-        <div class="level-modal-rank" id="levelModalRank">#—</div>
-        <div class="level-modal-points" id="levelModalPoints">0.00 pts</div>
-      </div>
-      <button class="level-modal-close" id="levelModalClose" type="button" aria-label="Close level details">×</button>
-    </header>
-    <div class="level-modal-body">
-      <h2 class="level-modal-title" id="levelModalTitle">Level details</h2>
-      <div class="level-modal-creators" id="levelModalCreators"></div>
-      <div class="level-modal-meta" id="levelModalMeta"></div>
-      <div class="level-modal-id"><span id="levelModalId"></span><button class="button" id="levelModalCopy" type="button">Copy link</button><button class="button" id="levelModalFavorite" type="button">☆ Favorite</button></div>
-      <a class="level-modal-preview-link" id="levelModalPreviewLink" target="_blank" rel="noopener noreferrer"><img class="level-modal-preview" id="levelModalPreview" alt="Level video preview" hidden></a>
-      <div class="level-modal-actions"><a class="button button-primary" id="levelModalWatch" target="_blank" rel="noopener noreferrer" hidden>Watch completion</a><button class="button" id="levelModalSubmit" type="button">Submit a record</button><a class="button" id="levelModalYoutube" target="_blank" rel="noopener noreferrer" hidden>Open on YouTube ↗</a></div>
-      <div class="level-modal-stats">
-        <div class="level-modal-stat"><strong id="levelModalMinimum">—</strong><span>Record minimum</span></div>
-        <div class="level-modal-stat"><strong id="levelModalClears">0</strong><span>100% clears</span></div>
-        <div class="level-modal-stat"><strong id="levelModalRuns">0</strong><span>Runs / records</span></div>
-        <div class="level-modal-stat"><strong id="levelModalCategoryStat">Classic</strong><span>Category</span></div>
-      </div>
-      <nav class="level-modal-tabs" aria-label="Level details tabs">
-        <button class="level-modal-tab active" type="button" data-level-tab="records">Records</button>
-        <button class="level-modal-tab" type="button" data-level-tab="runs">Runs</button>
-        <button class="level-modal-tab" type="button" data-level-tab="history">History</button>
-        <button class="level-modal-tab" type="button" data-level-tab="discussion">Discussion</button>
-      </nav>
-      <div class="level-modal-tab-content" id="levelModalTabContent" aria-live="polite"></div>
-    </div>
   </section>
 </div>
 
@@ -3020,7 +3047,7 @@ contributeLink?.addEventListener("click", (event) => {
 const recordSubmissionCard = document.getElementById("recordSubmissionCard");
 const closeRecordSubmissionButton = document.getElementById("closeRecordSubmission");
 const cancelRecordSubmissionButton = document.getElementById("cancelRecordSubmission");
-const levelModalSubmitButton = document.getElementById("levelModalSubmit");
+
 
 const levelSuggestModal = document.getElementById("levelSuggestModal");
 const levelSuggestionForm = document.getElementById("levelSuggestionForm");
@@ -3381,11 +3408,6 @@ contributeChoiceButtons.forEach((button) => {
   });
 });
 
-levelModalSubmitButton?.addEventListener("click", () => {
-  const selectedLevelName = activeDetailRecord?.level_name || "";
-  closeLevelDetails();
-  openRecordSubmission(selectedLevelName);
-});
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && document.body.classList.contains("record-submit-open")) {
     closeRecordSubmission();
@@ -4497,7 +4519,7 @@ function setLoadingMessage(title, description = "") {
 
 function updateStatistics(filteredRecords) {
   const uniquePlayers = new Set(
-    records.map(record =>
+    records.filter(item => !isRdlLevelCatalogEntry(item)).map(record =>
       String(record.player_name || "").trim().toLowerCase()
     )
   );
@@ -4669,14 +4691,15 @@ function filterStandings() {
 playerSearch.addEventListener("input", filterStandings);
 
 function renderPlayerPointsLeaderboard() {
+  const playerResults = records.filter(item => !isRdlLevelCatalogEntry(item));
   const preview = document.getElementById("standingsPreview");
   preview.replaceChildren();
-  document.getElementById("topPlayersPanel").hidden = !records.length;
+  document.getElementById("topPlayersPanel").hidden = !playerResults.length;
   if (!playerPointsElement) return;
   playerPointsElement.replaceChildren();
 
-  standingTools.hidden = standingNote.hidden = records.length === 0;
-  if (records.length === 0) {
+  standingTools.hidden = standingNote.hidden = playerResults.length === 0;
+  if (playerResults.length === 0) {
     standingColumns.hidden = standingMissing.hidden = true;
     const empty = document.getElementById("noStandings").content.cloneNode(true);
     empty.querySelector("button").onclick = () => openRecordSubmission();
@@ -4687,7 +4710,7 @@ function renderPlayerPointsLeaderboard() {
   const displayRanks = getDisplayRanks(records);
   const totals = new Map();
 
-  records.forEach(record => {
+  playerResults.forEach(record => {
     const name = String(record.player_name || "Unknown").trim() || "Unknown";
     const key = name.toLocaleLowerCase();
     const rank = displayRanks.get(record.id);
@@ -4758,13 +4781,6 @@ function renderPlayerPointsLeaderboard() {
 }
 
 
-const levelModalBackdrop = document.getElementById("levelModalBackdrop");
-const levelModalTabContent = document.getElementById("levelModalTabContent");
-let activeDetailRecord = null;
-let activeDetailRecords = [];
-let activeDetailRank = "—";
-let activeDetailTab = "records";
-
 function submissionLines(record) {
   return String(record?.notes || "").split(/\\n|\r?\n/, 3);
 }
@@ -4825,163 +4841,111 @@ function getYouTubeVideoId(url) {
   } catch { return ""; }
 }
 
-function openLevelDetails(record, displayedRank) {
-  activeDetailRecord = record;
-  activeDetailRecords = getLevelGroup(record);
-  activeDetailRank = displayedRank || "—";
-  activeDetailTab = "records";
-  const safeName = String(record.level_name || "Untitled level");
-  const isCatalogEntry = isRdlLevelCatalogEntry(record);
-  document.getElementById("levelModalCategory").textContent = levelCategory(record);
-  document.getElementById("levelModalRank").textContent = "#" + activeDetailRank;
-  document.getElementById("levelModalPoints").textContent = pointsForRank(activeDetailRank).toFixed(2) + " pts";
-  document.getElementById("levelModalTitle").textContent = safeName;
-  const credit = document.getElementById("levelModalCreators");
-  credit.replaceChildren(...levelCredits(record));
-  const meta = document.getElementById("levelModalMeta");
-  meta.replaceChildren();
-  const hasRealRecords = activeDetailRecords.some(item => !isRdlLevelCatalogEntry(item));
-  const metaLabels = isCatalogEntry
-    ? [hasRealRecords ? "RDL level · player records available" : "Added to RDL · no player records yet", "Robot Demon List"]
-    : [isSectionRun(activeDetailRecord) ? progressLabel(activeDetailRecord) : progressLabel(activeDetailRecord) + " completion", "Robot Demon List"];
-  metaLabels.forEach(label => {
-    meta.appendChild(makeElement("span", "level-modal-chip", label));
-  });
-  document.getElementById("levelModalId").textContent = "RDL ID: " + String(record.id);
-  const favoriteButton = document.getElementById("levelModalFavorite");
-  let favorites = [];
-  try { favorites = JSON.parse(localStorage.getItem("rdl-favorite-levels") || "[]"); } catch { favorites = []; }
-  const isFavorite = favorites.includes(String(record.id));
-  favoriteButton.textContent = isFavorite ? "★ Favorited" : "☆ Favorite";
-  favoriteButton.setAttribute("aria-pressed", String(isFavorite));
-
-  const proofUrl = safeHttpUrl(String(record.proof_url || ""));
-  const videoId = getYouTubeVideoId(proofUrl);
-  const preview = document.getElementById("levelModalPreview");
-  const previewLink = document.getElementById("levelModalPreviewLink");
-  const watch = document.getElementById("levelModalWatch");
-  const youtube = document.getElementById("levelModalYoutube");
-  if (videoId) {
-    preview.src = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
-    preview.alt = "YouTube preview for " + safeName;
-    preview.hidden = false;
-    previewLink.href = proofUrl;
-    previewLink.hidden = false;
-    youtube.href = "https://www.youtube.com/watch?v=" + videoId;
-    youtube.hidden = false;
-  } else if (proofUrl) {
-    preview.hidden = true;
-    preview.removeAttribute("src");
-    previewLink.href = proofUrl;
-    previewLink.hidden = true;
-    youtube.href = proofUrl;
-    youtube.hidden = false;
-  } else {
-    preview.hidden = true;
-    preview.removeAttribute("src");
-    previewLink.hidden = true;
-    youtube.hidden = true;
+const levelPage = document.getElementById("levelPage");
+const lp = key => document.getElementById("lp"+key);
+const listTitle = document.title;
+let displayedLevel = null;
+const levelPath = record => "#level-" + encodeURIComponent(record.id);
+function renderLevelPage() {
+  const match = location.hash.match(/^#level-([\w-]+)$/);
+  levelPage.hidden = !match;
+  document.body.classList.toggle("on-level",Boolean(match));
+  displayedLevel = match && records.find(item => String(item.id) === match[1]);
+  lp("Video").replaceChildren();
+  document.title = listTitle;
+  if (!match) return;
+  lp("Layout").hidden = !displayedLevel;
+  lp("Missing").hidden = Boolean(displayedLevel);
+  lp("Copy").hidden = !displayedLevel;
+  if (!displayedLevel) return;
+  const item = displayedLevel;
+  const rank = getDisplayRanks(records).get(item.id);
+  document.title = item.level_name + " · Robot Demon List";
+  lp("Title").textContent = "#" + rank + " – " + item.level_name;
+  lp("Credits").replaceChildren(...levelCredits(item));
+  const proof = safeHttpUrl(item.proof_url);
+  const yt = getYouTubeVideoId(proof);
+  lp("Label").textContent = isRdlLevelCatalogEntry(item) ? "Verification video" : "Video proof";
+  lp("Watch").hidden = !proof;
+  lp("Watch").href = proof || "#";
+  lp("Watch").textContent = yt ? "Watch on YouTube ↗" : "Open video ↗";
+  if (yt) {
+    const video = document.createElement("iframe");
+    video.title = lp("Label").textContent + " · " + item.level_name;
+    video.referrerPolicy = "strict-origin-when-cross-origin";
+    video.allow = "encrypted-media; picture-in-picture; fullscreen";
+    video.allowFullscreen = true;
+    video.src = "https://www.youtube-nocookie.com/embed/" + yt;
+    lp("Video").append(video);
+  } else if (!proof) lp("Label").textContent = "Video unavailable";
+  const players = getLevelGroup(item).filter(row => !isRdlLevelCatalogEntry(row) && levelCategory(row) === levelCategory(item));
+  const runs = players.filter(isSectionRun);
+  const normal = players.filter(row => !isSectionRun(row));
+  const gd = String(item.notes || "").match(/\|\s*level_id\s*=\s*(\d+)/i)?.[1];
+  lp("Facts").replaceChildren();
+  for (const [label,value] of [["Level ID",gd],["List",levelCategory(item)],["Points",pointsForRank(rank).toFixed(2)],["Victors",new Set(normal.filter(isClear).map(r=>String(r.player_name).toLowerCase())).size],["Runs",runs.length]]) {
+    if (value != null) lp("Facts").append(makeElement("dt","",label),makeElement("dd","",value));
   }
-  watch.href = proofUrl || "#";
-  watch.hidden = !proofUrl;
-  const fromStart = activeDetailRecords.filter(item => !isRdlLevelCatalogEntry(item) && !isSectionRun(item));
-  document.getElementById("levelModalMinimum").textContent = fromStart.length ? Math.min(...fromStart.map(item => Number(item.percent) || 0)) + "%" : "—";
-  document.getElementById("levelModalClears").textContent = activeDetailRecords.filter(isClear).length.toLocaleString();
-  document.getElementById("levelModalRuns").textContent = activeDetailRecords.length.toLocaleString();
-  document.getElementById("levelModalCategoryStat").textContent = "Classic";
-  document.querySelectorAll("[data-level-tab]").forEach(button => {
-    button.classList.toggle("active", button.dataset.levelTab === activeDetailTab);
-  });
-  renderLevelDetailsTab();
-  levelModalBackdrop.classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-
-function renderLevelDetailsTab() {
-  if (!activeDetailRecord) return;
-  levelModalTabContent.replaceChildren();
-  if (activeDetailTab === "records") {
-    const realRecords = activeDetailRecords.filter(item => !isRdlLevelCatalogEntry(item));
-    if (!realRecords.length) {
-      levelModalTabContent.appendChild(makeElement("p", "level-modal-empty",
-        isRdlLevelCatalogEntry(activeDetailRecord)
-          ? "This level is on the RDL list. No player records have been submitted for it yet."
-          : "No approved records yet."));
-      return;
-    }
-    const ranks = getDisplayRanks(records);
-    realRecords.slice().sort((a, b) => Number(b.percent) - Number(a.percent)).forEach(item => {
-      const row = makeElement("div", "level-modal-record");
-      const info = makeElement("div");
-      info.append(
-        makeElement("strong", "", progressLabel(item)),
-        makeElement("small", "", String(item.player_name || "Unknown") + " · #" + (ranks.get(item.id) || "—"))
-      );
-      row.append(info);
-      const proof = safeHttpUrl(String(item.proof_url || ""));
-      if (proof) {
-        const link = makeElement("a", "proof-link", "Proof ↗");
-        link.href = proof; link.target = "_blank"; link.rel = "noopener noreferrer";
-        row.appendChild(link);
+  const tabs = levelPage.querySelectorAll("[data-result]");
+  function results(kind) {
+    tabs.forEach(b => b.setAttribute("aria-pressed",String(b.dataset.result === kind)));
+    const items = kind === "runs" ? runs : normal;
+    const out = lp("Results");
+    out.replaceChildren();
+    if (!items.length) out.append(makeElement("p","","No approved "+kind+" yet."));
+    items.sort((a,b)=>Number(b.percent)-Number(a.percent)).forEach(row => {
+      const result = makeElement("div","lp-result");
+      result.append(makeElement("strong","",row.player_name),makeElement("span","",progressLabel(row)));
+      const url = safeHttpUrl(row.proof_url);
+      if (url) {
+        const a = makeElement("a","","Proof ↗");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        result.append(a);
       }
-      levelModalTabContent.appendChild(row);
+      out.append(result);
     });
-  } else if (activeDetailTab === "runs") {
-    levelModalTabContent.appendChild(makeElement("p", "level-modal-empty", "RDL currently tracks submitted completion percentages, not individual in-game runs."));
-  } else if (activeDetailTab === "history") {
-    levelModalTabContent.appendChild(makeElement("p", "level-modal-empty", "Rank history is not stored yet. The current rank is #" + activeDetailRank + "."));
-  } else {
-    levelModalTabContent.appendChild(makeElement("p", "level-modal-empty", "Discussion is not available yet. Use the proof link or submit a record to contribute."));
   }
-}
-
-function closeLevelDetails() {
-  levelModalBackdrop.classList.remove("open");
-  document.body.style.overflow = "";
-  activeDetailRecord = null;
-}
-
-document.getElementById("levelModalClose").addEventListener("click", closeLevelDetails);
-levelModalBackdrop.addEventListener("click", event => {
-  if (event.target === levelModalBackdrop) closeLevelDetails();
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && levelModalBackdrop.classList.contains("open")) closeLevelDetails();
-});
-document.querySelectorAll("[data-level-tab]").forEach(button => {
-  button.addEventListener("click", () => {
-    activeDetailTab = button.dataset.levelTab;
-    document.querySelectorAll("[data-level-tab]").forEach(tab => tab.classList.toggle("active", tab === button));
-    renderLevelDetailsTab();
+  tabs.forEach(b => {
+    b.textContent = b.dataset.result === "runs" ? "Runs ("+runs.length+")" : "Records ("+normal.length+")";
+    b.onclick = () => results(b.dataset.result);
   });
-});
-document.getElementById("levelModalCopy").addEventListener("click", async event => {
-  if (!activeDetailRecord) return;
-  const link = window.location.origin + window.location.pathname + "#level-" + encodeURIComponent(activeDetailRecord.id);
+  results("records");
+  let saved = [];
   try {
-    await navigator.clipboard.writeText(link);
-    event.currentTarget.textContent = "Copied!";
-    setTimeout(() => { event.currentTarget.textContent = "Copy link"; }, 1400);
-  } catch {
-    window.prompt("Copy this level link:", link);
+    const data = JSON.parse(localStorage.getItem("rdl-favorite-levels") || "[]");
+    if (Array.isArray(data)) saved = data;
+  } catch {}
+  const id = String(item.id);
+  function showFavorite() {
+    lp("Favorite").textContent = saved.includes(id) ? "★ Favorited" : "☆ Favorite";
+    lp("Favorite").setAttribute("aria-pressed",String(saved.includes(id)));
   }
+  showFavorite();
+  lp("Favorite").onclick = () => {
+    saved = saved.includes(id) ? saved.filter(key=>key!==id) : [...saved,id];
+    try { localStorage.setItem("rdl-favorite-levels",JSON.stringify(saved)); } catch {}
+    showFavorite();
+  };
+  lp("Submit").onclick = () => {
+    openRecordSubmission(item.level_name);
+    document.getElementById("submissionList").value = levelCategory(item);
+  };
+  lp("Title").focus({preventScroll:true});
+}
+lp("Copy").onclick = async () => {
+  const url = location.href;
+  try {
+    await navigator.clipboard.writeText(url);
+    lp("Copy").textContent = "Copied!";
+    setTimeout(()=>lp("Copy").textContent="Copy link",1400);
+  } catch { window.prompt("Copy level link",url); }
+};
+window.addEventListener("hashchange", () => {
+  renderLevelPage();
+  if (!levelPage.hidden || location.hash === "#home") window.scrollTo(0,0);
 });
-document.getElementById("levelModalFavorite").addEventListener("click", event => {
-  if (!activeDetailRecord) return;
-  const id = String(activeDetailRecord.id);
-  let favorites = [];
-  try { favorites = JSON.parse(localStorage.getItem("rdl-favorite-levels") || "[]"); } catch { favorites = []; }
-  favorites = favorites.includes(id) ? favorites.filter(item => item !== id) : [...favorites, id];
-  try { localStorage.setItem("rdl-favorite-levels", JSON.stringify(favorites)); } catch {}
-  event.currentTarget.textContent = favorites.includes(id) ? "★ Favorited" : "☆ Favorite";
-  event.currentTarget.setAttribute("aria-pressed", String(favorites.includes(id)));
-});
-document.getElementById("levelModalSubmit").addEventListener("click", () => {
-  closeLevelDetails();
-  document.querySelector('.main-nav a[href="#submit"]')?.click();
-  document.getElementById("submit")?.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
 const navToggle = document.getElementById("navToggle");
 const primaryNav = document.getElementById("primaryNav");
 function closeMenus(except) {
@@ -5112,19 +5076,11 @@ function renderLeaderboard() {
     const meta = [pointsForRank(displayedRank).toFixed(2) + " points"];
     if (!isRdlLevelCatalogEntry(record)) meta.push(progressLabel(record));
     details.append(title, ...levelCredits(record), makeElement("div", "entry-meta", meta.join(" · ")));
-    row.tabIndex = 0;
-    row.setAttribute("role", "button");
-    row.setAttribute("aria-label", "Open details for " + String(record.level_name || "level"));
-    const openDetails = event => {
-      if (event.target.closest("a, button, input, select, textarea, .owner-tools")) return;
-      openLevelDetails(record, displayedRank);
-    };
-    row.addEventListener("click", openDetails);
-    row.addEventListener("keydown", event => {
-      if ((event.key === "Enter" || event.key === " ") && !event.target.closest("a, button, input, select, textarea, .owner-tools")) {
-        event.preventDefault();
-        openLevelDetails(record, displayedRank);
-      }
+    const pageLink = makeElement("a","",title.textContent);
+    pageLink.href = levelPath(record);
+    title.replaceChildren(pageLink);
+    row.addEventListener("click", event => {
+      if (!event.target.closest("a, button, input, select, textarea, .owner-tools")) location.hash = pageLink.hash;
     });
 
     const score = makeElement("details", "owner-tools");
@@ -5399,6 +5355,7 @@ async function loadRecords() {
     );
   } finally {
     loadingRecords = false;
+    renderLevelPage();
   }
 }
 
